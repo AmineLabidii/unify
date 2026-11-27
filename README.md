@@ -1,56 +1,68 @@
-# Welcome to your Expo app 👋
+# Unify
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A student-life app for Tunisian universities, with mental well-being at its centre. One
+Expo codebase for iOS, Android and the web. Built for the IEEE SIGHT "Vision 17.0" challenge
+(SDG 3, supporting SDG 4).
 
-## Get started
+Students get five sections: **Home**, **Health**, **Study**, **Campus** and **Announcements**.
+Health is a short daily check-in that stays private by default. A university psychologist sees
+a student only if that student opted in and their own check-ins cross a threshold the
+psychologist set. Nothing ever diagnoses or labels anyone, and admins never see health data.
 
-1. Install dependencies
+> **Status:** milestone 1 of 5 (skeleton) is built and waiting for review.
+> See [docs/HANDOFF.md](docs/HANDOFF.md) for exactly where things stand and what's next.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Quick start
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env     # then fill it in: docs/SETUP.md walks through it
+npm start                # w = web, or scan the QR code with Expo Go
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+No keys yet? Put `EXPO_PUBLIC_DEV_PREVIEW_ROLE=student` (or `signed-out`) in `.env` to look
+around the real screens without a backend. Development builds only.
 
-### Other setup steps
+## Stack
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Layer | Choice | Why |
+|---|---|---|
+| App | Expo SDK 58, Expo Router, TypeScript | One codebase for iOS, Android and web |
+| Styling | NativeWind 4 (Tailwind) with CSS-variable themes | Light and dark from one palette file |
+| Identity | Clerk (`@clerk/expo`), behind `src/lib/auth` | Email verification, sessions, 2FA, Organizations. Swappable. |
+| Data | Supabase (Postgres, Storage, RLS) | Open source and self-hostable. RLS keys off the Clerk user ID. |
+| Language | i18next + expo-localization | English, French and Arabic with full RTL |
 
-## Learn more
+## Scripts
 
-To learn more about developing your project with Expo, look at the following resources:
+| Command | What it does |
+|---|---|
+| `npm start` / `npm run web` | Dev server (all platforms / web only) |
+| `npm run typecheck` | TypeScript check |
+| `npm run test:db` | Runs the migrations in an in-process Postgres and tests the RLS policies |
+| `npm run check:contrast` | Checks every colour pairing against WCAG AA, light and dark |
+| `npm run db:seed` | Adds a university and its email domains from `.env` |
+| `npm run icons` | Regenerates the app icons from the logo mark |
+| `npm run export:web` | Static web build in `dist/` |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project map
 
-## Join the community
+- `src/app`: screens and routes (Expo Router)
+- `src/lib`: auth facade, Supabase client, profile and roles, env
+- `src/theme`: palette, tokens, theme provider, fonts
+- `src/i18n`: translations and RTL handling
+- `src/components`: the design system and shared pieces
+- `supabase/migrations`: the database, with tests in `supabase/tests`
+- `docs/`: [BRIEF](docs/BRIEF.md) (the original brief), [SETUP](docs/SETUP.md), [HANDOFF](docs/HANDOFF.md)
+- `PRODUCT.md`, `DESIGN.md`: product truth and the design system
 
-Join our community of developers creating universal apps.
+## Privacy, in one paragraph
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Check-ins belong to the student. Postgres row-level security means only the student can read
+them. If a student opts in, a psychologist can see their name and a summary, and only after
+the psychologist's own threshold is crossed. Every privileged action writes to an append-only
+audit log that even the database owner can't edit.
+
+## License
+
+Not chosen yet. Original work by the Unify team.

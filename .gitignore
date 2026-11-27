@@ -36,8 +36,22 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-example
+
 
 # generated native folders
 /ios
 /android
+
+# local env files (keys and secrets)
+.env
+.env.*
+!.env.example
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# design tooling scratch (impeccable runtime folders ignore themselves; keep surfaces/)
+.impeccable/review/
+.impeccable/mocks/
+.taste-skill/

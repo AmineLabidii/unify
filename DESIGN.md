@@ -1,0 +1,270 @@
+---
+name: Unify
+description: Campus life, with room to breathe. A warm student-life app with well-being at its centre.
+colors:
+  ground: "#F6F5F1"
+  surface: "#FFFFFF"
+  surface-2: "#EFEDE7"
+  tint: "#EAF5EE"
+  band: "#1F6B41"
+  band-ink: "#FFFFFF"
+  band-ink-2: "#CFE9D9"
+  line: "#E4E1D9"
+  outline: "#8F897E"
+  ink: "#23211D"
+  ink-2: "#5E5A51"
+  ink-3: "#6B665C"
+  primary: "#237848"
+  primary-pressed: "#1D6040"
+  on-primary: "#FFFFFF"
+  primary-soft: "#DCF1E3"
+  on-primary-soft: "#17482F"
+  primary-text: "#237848"
+  accent: "#F98733"
+  on-accent: "#2A1608"
+  accent-soft: "#FFE8D4"
+  on-accent-soft: "#7A3412"
+  danger: "#B03628"
+  danger-soft: "#FBE3DE"
+  pomegranate: "#A9372A"
+  pomegranate-soft: "#FBE3DE"
+  honey: "#8A5A10"
+  honey-soft: "#FAEFD8"
+  sea: "#28627D"
+  sea-soft: "#E1EEF4"
+  dark-ground: "#121310"
+  dark-surface: "#1B1C18"
+  dark-surface-2: "#24251F"
+  dark-tint: "#15261B"
+  dark-band: "#163A26"
+  dark-ink: "#F2F1EA"
+  dark-ink-2: "#BDB9AD"
+  dark-primary: "#5BBF86"
+  dark-on-primary: "#06210F"
+  dark-accent: "#FF9D52"
+typography:
+  display:
+    fontFamily: "Rubik_700Bold, Rubik, system-ui, sans-serif"
+    fontSize: "34px"
+    fontWeight: 700
+    lineHeight: "40px"
+    letterSpacing: "-0.6px"
+  title:
+    fontFamily: "Rubik_700Bold, Rubik, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+    lineHeight: "34px"
+    letterSpacing: "-0.4px"
+  heading:
+    fontFamily: "Rubik_600SemiBold, Rubik, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 600
+    lineHeight: "28px"
+    letterSpacing: "-0.2px"
+  subheading:
+    fontFamily: "Rubik_600SemiBold, Rubik, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: "24px"
+    letterSpacing: "-0.1px"
+  body:
+    fontFamily: "Rubik_400Regular, Rubik, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "24px"
+    letterSpacing: "0px"
+  body-strong:
+    fontFamily: "Rubik_500Medium, Rubik, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: "24px"
+    letterSpacing: "0px"
+  label:
+    fontFamily: "Rubik_500Medium, Rubik, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: "20px"
+    letterSpacing: "0px"
+  caption:
+    fontFamily: "Rubik_400Regular, Rubik, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: "18px"
+    letterSpacing: "0.1px"
+  micro:
+    fontFamily: "Rubik_500Medium, Rubik, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 500
+    lineHeight: "16px"
+    letterSpacing: "0.2px"
+rounded:
+  xs: "8px"
+  sm: "12px"
+  md: "16px"
+  lg: "20px"
+  xl: "24px"
+  2xl: "32px"
+  full: "999px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "20px"
+  2xl: "24px"
+  3xl: "32px"
+  4xl: "40px"
+  5xl: "48px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    padding: "0 24px"
+    height: "48px"
+  button-primary-pressed:
+    backgroundColor: "{colors.primary-pressed}"
+  button-outline:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    height: "48px"
+  button-secondary:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.on-primary-soft}"
+    rounded: "{rounded.md}"
+    height: "48px"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    height: "56px"
+    padding: "0 16px"
+  tab-indicator:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.on-primary-soft}"
+    rounded: "{rounded.full}"
+    size: "64px x 32px"
+  rail-item-active:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    height: "48px"
+  week-band:
+    backgroundColor: "{colors.band}"
+    textColor: "{colors.band-ink}"
+    rounded: "{rounded.2xl}"
+    padding: "20px"
+---
+
+# Design System: Unify
+
+## Overview
+
+Unify is a mosaic. Every day, club and student is one soft tile, and the app is where they fit together. The world is a Tunisian bitter-orange grove: fresh leaf green as the calm anchor, the warm orange of "zhar" for energy, and limestone neutrals underneath. The brief pinned a warm, friendly, rounded, never-childish personality with a green primary and a warm accent. Everything below is how that landed in the built app.
+
+The interface is an Operate surface: students come to get things done between classes. Navigation, controls and layout follow platform habits (bottom tab bar on phones, a side rail on wide screens, native stack headers for pushed screens). The brand lives in the palette, the type, the soft continuous corners and one signature move, the mosaic tile.
+
+Source of truth in code: `src/theme/palette.js` (colours), `src/theme/tokens.ts` (type, space, radius, motion, elevation), `tailwind.config.js` (classes), `src/components/ui/*` (components).
+
+## Colors
+
+The strategy is committed but calm: neutral limestone grounds, with green owning whole regions (the week band, the side rail tint, active states) instead of sprinkled accents. Every text pairing passes WCAG AA in both themes (`npm run check:contrast`).
+
+### Primary
+- **Leaf green** `primary #237848` fills buttons and marks active states. `primary-soft #DCF1E3` is the tab pill and icon tiles. `band #1F6B41` is the deep green field behind the week strip and the welcome mosaic.
+
+### Secondary
+- **Zhar orange** `accent #F98733` is used sparingly: the warm tile in the logo, the Health tile in the welcome mosaic, and avatars (`accent-soft`). Never for text on light grounds.
+
+### Tertiary
+- **Flags** for announcements: pomegranate (Important), honey (Deadline), leaf (Opportunity), sea (Info). Each has a `-soft` field. Icons and words always carry the meaning with the colour.
+
+### Neutral
+- Light: `ground #F6F5F1` (app background), `surface #FFFFFF` (cards, bars), `surface-2 #EFEDE7` (tracks, pressed states), `line #E4E1D9` (hairlines), `outline #8F897E` (input borders, 3:1), and ink at three levels (`ink`, `ink-2`, `ink-3`).
+- Dark: warm olive-black `#121310` ground and `#1B1C18` surfaces. Greens lighten (`#5BBF86`) and carry dark text. Never pure black, never cold grey.
+
+### Named Rules
+- **One anchor.** Green is the only colour that fills large regions. Orange is a spark, at most one per view.
+- **Tint from the hue.** Secondary text on the green band uses `band-ink-2`, never grey.
+- **Arabic, French and English share every colour.** Nothing in the palette depends on reading direction.
+
+## Typography
+
+Rubik, one family in four weights (400, 500, 600, 700), loaded per weight. It covers Latin (English, French accents) and Arabic, so all three languages share one voice. Its slightly rounded corners match the soft shape language.
+
+### Hierarchy
+- `display` 34/40 bold: welcome headline only.
+- `title` 28/34 bold: page titles and the Home greeting.
+- `heading` 21/28 semibold, `subheading` 17/24 semibold: section titles.
+- `body` 16/24 and `body-strong`: running text, list titles.
+- `label` 15/20 medium: buttons, fields, segmented options.
+- `caption` 13/18 and `micro` 12/16 medium: hints, tab labels, weekday letters. 12 is the floor.
+
+### Named Rules
+- **Arabic gets zero tracking** and about 15% more line height (tracking breaks joined letters). The `Text` component does this automatically.
+- **Text scales with the OS setting**, capped per variant (micro 1.3×, titles 1.6×, body 2×) so layouts survive.
+- **No all-caps labels, no eyebrows above headings, no single-word accents in headlines.**
+
+## Layout
+
+- 4-point rhythm (`spacing`). Page gutters are 20 px on phones, 28 px from 600 px, 32 px with the rail, 48 px at 1100 px and up.
+- Content columns cap at 1120 px (`max-w-content`), 680 px for reading screens (`max-w-reading`) and 440 px for forms (`max-w-form`).
+- Below 840 px: bottom tab bar. From 840 px: a 256 px side rail on the start side (it moves to the right in Arabic). From 1100 px: Home splits into two columns.
+- More space above a section title (32 px) than below it (12 px).
+- Layout uses logical properties (`ms-`, `pe-`, `start-`) so Arabic mirrors for free. The logo and the welcome mosaic never mirror.
+
+## Elevation & Depth
+
+Depth is soft and warm: offset shadows tinted with the palette's warm brown, never black halos. Only two levels exist.
+
+### Shadow Vocabulary
+- `raised`: `0 1px 2px rgba(43,36,24,.06), 0 3px 10px rgba(43,36,24,.06)` for cards, the selected segment and the active rail item.
+- `floating`: `0 2px 6px rgba(43,36,24,.08), 0 14px 32px rgba(43,36,24,.10)`, reserved for sheets and popovers.
+- The bottom tab bar casts a faint upward shadow in light mode and gets a hairline in dark mode.
+
+### Named Rules
+- **Never nest surfaces.** One raised panel per group. Empty states are text, not cards.
+- **Dark mode leans on lighter surfaces, not shadows.**
+
+## Shapes
+
+Generous, continuous corners (`borderCurve: continuous` on iOS): 12 px for small controls, 16 px for buttons and inputs, 24 px for cards, 32 px for the green bands. Pills (full radius) only for the tab indicator, avatars and banners. Mosaic tiles are rounded squares at 26% of their side.
+
+## Components
+
+### Buttons
+Primary (green fill, white label), secondary (soft green), outline (1.5 px outline border on surface), ghost (green text). 48 px tall, 56 px for main calls to action. They sink to 0.97 scale on a short spring when pressed (off under Reduce Motion) and darken. Loading keeps the label and adds a spinner.
+
+### Inputs / Fields
+The label is always visible above the field. 56 px tall, 1.5 px `outline` border. Focus turns the border green and adds a 3 px soft ring. Errors replace the hint with an icon and a sentence that says how to fix the problem. Passwords get a 48 px show/hide button. Every field supports autofill and paste.
+
+### Navigation
+- **Bottom bar:** five tabs with icon and label. The active tab gets a filled icon on a soft green pill that springs open, plus a semibold label. iOS and Android get a selection haptic.
+- **Side rail:** logo, five full-width rows (the active row is a white raised row with a filled green icon), and the account button pinned at the bottom.
+- The Announcements tab is labelled "News" on the narrow bar and "Announcements" on the rail. Screen readers always hear "Announcements".
+
+### Segmented control
+A `surface-2` track with the selected option raised in white. Used for theme, language and the announcement streams. Exposed as a radio group.
+
+### Week strip (signature)
+The deep green band on Home: a title, a privacy caption, and seven rounded tiles for Monday to Sunday. Today is outlined. In milestone 3 each tile fills with that day's check-in, and the trends view grows the same tiles into a month mosaic.
+
+### Welcome mosaic (signature)
+Soft tiles on the green band. Five white tiles carry the five sections' icons, and the Health tile is the warm one. On wide screens it becomes a panel on the start side of every auth screen.
+
+## Do's and Don'ts
+
+### Do:
+- Use palette tokens through classes (`bg-surface`, `text-ink-2`). Raw hex belongs only in `palette.js`.
+- Put new strings in `en.json` first, then `fr.json` and `ar.json`.
+- Use `Icon` names from the registry and add new glyphs there (Phosphor, one family).
+- Write empty states as an invitation, and write errors as what happened plus how to fix it.
+
+### Don't:
+- Don't use emoji, gradients on text, glassmorphism, purple, or a coloured border-left on cards.
+- Don't add eyebrow or kicker labels above headings, or numbered section markers.
+- Don't diagnose or label students anywhere in copy. Health language is gentle and descriptive.
+- Don't use `left` and `right` in layout. Use `start` and `end`.

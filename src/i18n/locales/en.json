@@ -1,0 +1,245 @@
+{
+  "app": {
+    "name": "Unify",
+    "tagline": "Campus life, with room to breathe."
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "continue": "Continue",
+    "loading": "Loading",
+    "retry": "Try again",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "previewBanner": "Preview mode. No backend is connected."
+  },
+  "roles": {
+    "student": "Student",
+    "club": "Club",
+    "admin": "Admin",
+    "psychologist": "Psychologist",
+    "owner": "Owner"
+  },
+  "tabs": {
+    "home": "Home",
+    "health": "Health",
+    "study": "Study",
+    "campus": "Campus",
+    "announcements": "Announcements",
+    "announcementsShort": "News",
+    "navigation": "Main sections"
+  },
+  "welcome": {
+    "headline": "Campus life, with room to breathe.",
+    "body": "Announcements, study groups and campus help in one place, plus a private daily check-in that stays yours.",
+    "createAccount": "Create student account",
+    "signIn": "Sign in",
+    "language": "Language"
+  },
+  "auth": {
+    "emailLabel": "University email",
+    "emailHint": "The address your university gave you.",
+    "passwordLabel": "Password",
+    "newPasswordHint": "At least 8 characters.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in with your university email.",
+      "submit": "Sign in",
+      "noAccount": "New here?",
+      "createAccount": "Create an account"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "subtitle": "Use your university email. We'll send a 6-digit code to confirm it's you.",
+      "submit": "Send my code",
+      "privacy": "Your health check-ins stay private to you unless you choose to share them.",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "acceptedDomains": "Accepted addresses: {{domains}}"
+    },
+    "verify": {
+      "title": "Check your inbox",
+      "body": "We sent a 6-digit code to {{email}}.",
+      "codeLabel": "Verification code",
+      "submit": "Confirm email",
+      "resend": "Send a new code",
+      "resent": "We sent a new code.",
+      "changeEmail": "Use a different email"
+    },
+    "errors": {
+      "email_required": "Enter your university email.",
+      "email_invalid": "Enter a valid email address.",
+      "domain_not_allowed": "Use the email address your university gave you.",
+      "password_required": "Enter your password.",
+      "password_short": "Use at least 8 characters.",
+      "code_required": "Enter the 6-digit code from the email.",
+      "form_identifier_not_found": "We couldn't find an account with that email.",
+      "form_password_incorrect": "That password doesn't match this account. Try again.",
+      "form_identifier_exists": "An account with this email already exists. Sign in instead.",
+      "form_password_pwned": "This password has appeared in a data breach. Choose a different one.",
+      "form_password_length_too_short": "Use at least 8 characters.",
+      "form_password_not_strong_enough": "Choose a stronger password: mix words, numbers or symbols.",
+      "form_code_incorrect": "That code isn't right. Check the email and try again.",
+      "verification_expired": "That code has expired. Send a new one.",
+      "verification_failed": "That code didn't work. Send a new one and try again.",
+      "too_many_requests": "Too many tries. Wait a minute, then try again.",
+      "second_factor_required": "This account needs a second verification step that this app can't complete yet. Contact your university admin.",
+      "not_ready": "Sign-in is still starting. Try again in a moment.",
+      "network": "You seem to be offline. Check your connection and try again.",
+      "unknown": "Something went wrong. Try again."
+    }
+  },
+  "greeting": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "night": "Still up",
+    "withName": "{{greeting}}, {{name}}"
+  },
+  "home": {
+    "accountButton": "Account and settings",
+    "week": {
+      "title": "Your week",
+      "caption": "One tile a day. Your check-ins are private to you.",
+      "today": "Today",
+      "dayLabel": "{{day}}, no check-in"
+    },
+    "important": {
+      "title": "Important",
+      "empty": "Nothing urgent right now."
+    },
+    "upcoming": {
+      "title": "Coming up",
+      "empty": "No events yet. Club workshops and deadlines will show up here."
+    },
+    "reports": {
+      "title": "Your reports",
+      "empty": "No open reports."
+    }
+  },
+  "health": {
+    "title": "Health",
+    "subtitle": "A short daily check-in about mood, sleep and stress.",
+    "privateTitle": "Private by default",
+    "privateBody": "Only you can see your check-ins. Nothing is shared unless you choose to, and you can change your mind at any time.",
+    "noLabelsTitle": "No scores, no labels",
+    "noLabelsBody": "Unify never diagnoses anyone. Your trends are there to help you notice how your weeks feel."
+  },
+  "study": {
+    "title": "Study",
+    "subtitle": "Resources, study groups and focus time.",
+    "resources": {
+      "title": "Resources",
+      "empty": "No shared folders yet."
+    },
+    "groups": {
+      "title": "Study groups",
+      "empty": "No study groups yet."
+    },
+    "focus": {
+      "title": "Focus timer",
+      "body": "A Pomodoro timer with your own sounds and backgrounds."
+    }
+  },
+  "campus": {
+    "title": "Campus",
+    "subtitle": "Lost something, or found something broken? Start here.",
+    "lostFound": {
+      "title": "Lost and found",
+      "empty": "Nothing reported lost or found yet."
+    },
+    "reports": {
+      "title": "Maintenance reports",
+      "empty": "No maintenance reports yet."
+    }
+  },
+  "announcements": {
+    "title": "Announcements",
+    "subtitle": "From the administration and from clubs.",
+    "streams": {
+      "label": "Stream",
+      "administration": "Administration",
+      "clubs": "Clubs"
+    },
+    "emptyAdministration": "No announcements from the administration yet.",
+    "emptyClubs": "No club posts yet."
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "theme": {
+      "label": "Theme",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": "Language",
+    "restartNote": "Unify restarts to switch reading direction.",
+    "account": "Account",
+    "email": "Email",
+    "role": "Role",
+    "university": "University"
+  },
+  "areas": {
+    "admin": {
+      "title": "Admin console",
+      "body": "Review account applications, moderate posts and keep the audit log for {{university}}."
+    },
+    "care": {
+      "title": "Care",
+      "body": "Students who opted in and whose check-ins cross your thresholds appear here, by name, for you to review."
+    },
+    "owner": {
+      "title": "Owner console",
+      "body": "Set up universities, appoint their first admin and read the full audit trail."
+    },
+    "club": {
+      "title": "Club studio",
+      "body": "Post hackathons, workshops and shows to the club stream."
+    },
+    "building": "Being built: this console's tools arrive in the next milestone."
+  },
+  "status": {
+    "notEligible": {
+      "title": "This email isn't on the list",
+      "body": "{{email}} doesn't belong to a university that uses Unify yet. Sign in with the email address your university gave you.",
+      "action": "Use a different email"
+    },
+    "pending": {
+      "title": "Your account is almost ready",
+      "body": "An administrator still needs to finish setting it up. You'll be able to sign in once they do."
+    },
+    "suspended": {
+      "title": "Your account is paused",
+      "body": "An administrator paused this account. If you think this is a mistake, contact your university's student office."
+    },
+    "revoked": {
+      "title": "This account is closed",
+      "body": "An administrator closed this account. Contact your university's student office if you need it back."
+    }
+  },
+  "problems": {
+    "offlineTitle": "Can't reach Unify",
+    "offlineBody": "Check your connection, then try again.",
+    "setupTitle": "Unify isn't fully set up",
+    "tokenRejected": "The database didn't accept the sign-in token. Add Clerk as a third-party auth provider in Supabase (docs/SETUP.md, step 3).",
+    "emailClaimMissing": "The sign-in token has no email. Add the email claim to the Clerk session token (docs/SETUP.md, step 2).",
+    "schemaMissing": "The database tables aren't there yet. Run the migrations in supabase/migrations (docs/SETUP.md, step 4).",
+    "unknownTitle": "Something went wrong",
+    "unknownBody": "Try again in a moment."
+  },
+  "setup": {
+    "title": "Add your keys to start",
+    "body": "Unify needs a few public keys before it can sign anyone in. Copy .env.example to .env, fill in these values, then restart the dev server.",
+    "previewHint": "Want to look around first? Set EXPO_PUBLIC_DEV_PREVIEW_ROLE=student in .env to preview the screens without a backend (development builds only).",
+    "guide": "Step-by-step setup: docs/SETUP.md"
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "body": "The link may be old, or the page moved.",
+    "action": "Go to Home"
+  }
+}

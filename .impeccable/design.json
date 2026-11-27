@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T23:59:00+01:00",
+  "title": "Design System: Unify",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Leaf green" },
+      "band": { "role": "primary", "displayName": "Grove band" },
+      "accent": { "role": "secondary", "displayName": "Zhar orange" },
+      "ground": { "role": "neutral", "displayName": "Limestone" },
+      "pomegranate": { "role": "tertiary", "displayName": "Pomegranate (Important)" },
+      "honey": { "role": "tertiary", "displayName": "Honey (Deadline)" },
+      "sea": { "role": "tertiary", "displayName": "Sea (Info)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Welcome headline only." },
+      "title": { "displayName": "Title", "purpose": "Page titles and the Home greeting." },
+      "micro": { "displayName": "Micro", "purpose": "Tab labels and weekday letters; the 12px floor." }
+    },
+    "shadows": [
+      { "name": "raised", "value": "0 1px 2px rgba(43,36,24,0.06), 0 3px 10px rgba(43,36,24,0.06)", "purpose": "Cards, selected segment, active rail item." },
+      { "name": "floating", "value": "0 2px 6px rgba(43,36,24,0.08), 0 14px 32px rgba(43,36,24,0.10)", "purpose": "Sheets and popovers." }
+    ],
+    "motion": [
+      { "name": "press", "value": "spring(damping 22, stiffness 420, mass 0.6) to scale 0.97", "purpose": "Every pressable; off under Reduce Motion." },
+      { "name": "indicator", "value": "spring(damping 20, stiffness 260, mass 0.8)", "purpose": "Tab pill opening on selection." },
+      { "name": "gentle", "value": "spring(damping 18, stiffness 160, mass 1)", "purpose": "Reserved for the check-in tile settling (milestone 3)." }
+    ],
+    "breakpoints": [
+      { "name": "rail", "value": "840px" },
+      { "name": "wide", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on a screen. Sinks on press.",
+      "html": "<button class=\"ds-btn-primary\">Create student account</button>",
+      "css": ".ds-btn-primary { background: #237848; color: #fff; height: 48px; padding: 0 24px; border: 0; border-radius: 16px; font: 500 15px/20px Rubik, system-ui, sans-serif; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background 160ms; } .ds-btn-primary:hover { background: #1D6040; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #237848; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Visible label, outline border, green focus ring.",
+      "html": "<label class=\"ds-field\"><span>University email</span><input placeholder=\"\" /></label>",
+      "css": ".ds-field { display: grid; gap: 8px; font: 500 15px/20px Rubik, system-ui, sans-serif; color: #23211D; } .ds-field input { height: 56px; padding: 0 16px; border: 1.5px solid #8F897E; border-radius: 16px; background: #fff; font: 400 16px/24px Rubik, system-ui, sans-serif; } .ds-field input:focus-visible { outline: none; border-color: #237848; box-shadow: 0 0 0 3px rgba(35,120,72,0.2); }"
+    },
+    {
+      "name": "Tab (active)",
+      "kind": "nav",
+      "refersTo": "tab-indicator",
+      "description": "Filled icon on a soft green pill, semibold label.",
+      "html": "<div class=\"ds-tab\"><span class=\"ds-tab-pill\">●</span><span>Home</span></div>",
+      "css": ".ds-tab { display: grid; justify-items: center; gap: 4px; font: 600 12px/16px Rubik, system-ui, sans-serif; color: #23211D; } .ds-tab-pill { width: 64px; height: 32px; border-radius: 999px; background: #DCF1E3; color: #17482F; display: grid; place-items: center; }"
+    },
+    {
+      "name": "Week Strip",
+      "kind": "custom",
+      "refersTo": "week-band",
+      "description": "Signature: seven day tiles on the deep green band; today outlined.",
+      "html": "<div class=\"ds-week\"><b>Your week</b><div class=\"ds-days\"><i>23</i><i>24</i><i>25</i><i>26</i><i class=\"today\">27</i><i>28</i><i>29</i></div></div>",
+      "css": ".ds-week { background: #1F6B41; color: #fff; border-radius: 32px; padding: 20px; font: 600 17px/24px Rubik, system-ui, sans-serif; display: grid; gap: 16px; } .ds-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; } .ds-days i { font-style: normal; aspect-ratio: 1; border-radius: 12px; background: rgba(255,255,255,0.10); display: grid; place-items: center; font: 500 15px/20px Rubik, system-ui, sans-serif; } .ds-days i.today { border: 2px solid #fff; background: rgba(255,255,255,0.15); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Unify is a mosaic",
+    "overview": "Every day, club and student is one soft tile; the app is where they fit together. A Tunisian bitter-orange grove: leaf green anchor, zhar orange spark, limestone neutrals. Operate surfaces with platform-native navigation; the brand lives in palette, type, soft corners and the mosaic tile.",
+    "keyCharacteristics": ["Green owns regions, orange is a spark", "Rubik across Latin and Arabic", "Soft continuous corners", "Mosaic tile as the signature move", "Full RTL mirroring except logo and mosaic"],
+    "rules": [
+      { "name": "One anchor", "body": "Only green fills large regions; at most one orange spark per view.", "section": "colors" },
+      { "name": "Arabic zero tracking", "body": "Letter-spacing is always 0 in Arabic, with ~15% more line height.", "section": "typography" },
+      { "name": "Never nest surfaces", "body": "One raised panel per group; empty states are text.", "section": "elevation" }
+    ],
+    "dos": ["Use palette tokens through classes", "Write strings in en.json first, then fr and ar", "Use logical start/end layout"],
+    "donts": ["No emoji, gradient text, glassmorphism or purple", "No eyebrow labels or numbered sections", "Never diagnose or label a student"]
+  }
+}

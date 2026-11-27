@@ -1,0 +1,245 @@
+{
+  "app": {
+    "name": "Unify",
+    "tagline": "La vie de campus, avec de l'air."
+  },
+  "common": {
+    "back": "Retour",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "continue": "Continuer",
+    "loading": "Chargement",
+    "retry": "Réessayer",
+    "settings": "Réglages",
+    "signOut": "Se déconnecter",
+    "previewBanner": "Mode aperçu. Aucun serveur n'est connecté."
+  },
+  "roles": {
+    "student": "Étudiant·e",
+    "club": "Club",
+    "admin": "Administration",
+    "psychologist": "Psychologue",
+    "owner": "Propriétaire"
+  },
+  "tabs": {
+    "home": "Accueil",
+    "health": "Santé",
+    "study": "Études",
+    "campus": "Campus",
+    "announcements": "Annonces",
+    "announcementsShort": "Annonces",
+    "navigation": "Sections principales"
+  },
+  "welcome": {
+    "headline": "La vie de campus, avec de l'air.",
+    "body": "Annonces, groupes d'étude et aide sur le campus au même endroit, avec un point du jour privé qui reste à toi.",
+    "createAccount": "Créer un compte étudiant",
+    "signIn": "Se connecter",
+    "language": "Langue"
+  },
+  "auth": {
+    "emailLabel": "E-mail universitaire",
+    "emailHint": "L'adresse donnée par ton université.",
+    "passwordLabel": "Mot de passe",
+    "newPasswordHint": "Au moins 8 caractères.",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "signIn": {
+      "title": "Content de te revoir",
+      "subtitle": "Connecte-toi avec ton e-mail universitaire.",
+      "submit": "Se connecter",
+      "noAccount": "Nouveau ici ?",
+      "createAccount": "Créer un compte"
+    },
+    "signUp": {
+      "title": "Crée ton compte",
+      "subtitle": "Utilise ton e-mail universitaire. On t'envoie un code à 6 chiffres pour confirmer que c'est bien toi.",
+      "submit": "Recevoir mon code",
+      "privacy": "Tes points santé restent privés, sauf si tu choisis de les partager.",
+      "haveAccount": "Tu as déjà un compte ?",
+      "signIn": "Se connecter",
+      "acceptedDomains": "Adresses acceptées : {{domains}}"
+    },
+    "verify": {
+      "title": "Regarde ta boîte mail",
+      "body": "On a envoyé un code à 6 chiffres à {{email}}.",
+      "codeLabel": "Code de vérification",
+      "submit": "Confirmer l'e-mail",
+      "resend": "Recevoir un nouveau code",
+      "resent": "Nouveau code envoyé.",
+      "changeEmail": "Utiliser un autre e-mail"
+    },
+    "errors": {
+      "email_required": "Saisis ton e-mail universitaire.",
+      "email_invalid": "Saisis une adresse e-mail valide.",
+      "domain_not_allowed": "Utilise l'adresse e-mail donnée par ton université.",
+      "password_required": "Saisis ton mot de passe.",
+      "password_short": "Utilise au moins 8 caractères.",
+      "code_required": "Saisis le code à 6 chiffres reçu par e-mail.",
+      "form_identifier_not_found": "Aucun compte ne correspond à cet e-mail.",
+      "form_password_incorrect": "Ce mot de passe ne correspond pas à ce compte. Réessaie.",
+      "form_identifier_exists": "Un compte existe déjà avec cet e-mail. Connecte-toi plutôt.",
+      "form_password_pwned": "Ce mot de passe est apparu dans une fuite de données. Choisis-en un autre.",
+      "form_password_length_too_short": "Utilise au moins 8 caractères.",
+      "form_password_not_strong_enough": "Choisis un mot de passe plus solide : mélange mots, chiffres ou symboles.",
+      "form_code_incorrect": "Ce code n'est pas le bon. Vérifie l'e-mail et réessaie.",
+      "verification_expired": "Ce code a expiré. Demande-en un nouveau.",
+      "verification_failed": "Ce code n'a pas fonctionné. Demande-en un nouveau et réessaie.",
+      "too_many_requests": "Trop d'essais. Attends une minute, puis réessaie.",
+      "second_factor_required": "Ce compte demande une deuxième vérification que l'app ne gère pas encore. Contacte l'administration de ton université.",
+      "not_ready": "La connexion démarre encore. Réessaie dans un instant.",
+      "network": "Tu sembles hors ligne. Vérifie ta connexion et réessaie.",
+      "unknown": "Un problème est survenu. Réessaie."
+    }
+  },
+  "greeting": {
+    "morning": "Bonjour",
+    "afternoon": "Bon après-midi",
+    "evening": "Bonsoir",
+    "night": "Encore debout",
+    "withName": "{{greeting}}, {{name}}"
+  },
+  "home": {
+    "accountButton": "Compte et réglages",
+    "week": {
+      "title": "Ta semaine",
+      "caption": "Une tuile par jour. Tes points santé ne sont visibles que par toi.",
+      "today": "Aujourd'hui",
+      "dayLabel": "{{day}}, pas de point"
+    },
+    "important": {
+      "title": "Important",
+      "empty": "Rien d'urgent pour le moment."
+    },
+    "upcoming": {
+      "title": "À venir",
+      "empty": "Aucun événement pour l'instant. Les ateliers des clubs et les échéances s'afficheront ici."
+    },
+    "reports": {
+      "title": "Tes signalements",
+      "empty": "Aucun signalement en cours."
+    }
+  },
+  "health": {
+    "title": "Santé",
+    "subtitle": "Un petit point quotidien sur l'humeur, le sommeil et le stress.",
+    "privateTitle": "Privé par défaut",
+    "privateBody": "Toi seul·e vois tes points santé. Rien n'est partagé sans ton choix, et tu peux changer d'avis à tout moment.",
+    "noLabelsTitle": "Ni note, ni étiquette",
+    "noLabelsBody": "Unify ne pose jamais de diagnostic. Tes tendances t'aident simplement à voir comment se passent tes semaines."
+  },
+  "study": {
+    "title": "Études",
+    "subtitle": "Ressources, groupes d'étude et temps de concentration.",
+    "resources": {
+      "title": "Ressources",
+      "empty": "Aucun dossier partagé pour l'instant."
+    },
+    "groups": {
+      "title": "Groupes d'étude",
+      "empty": "Aucun groupe d'étude pour l'instant."
+    },
+    "focus": {
+      "title": "Minuteur de concentration",
+      "body": "Un minuteur Pomodoro avec tes propres sons et fonds."
+    }
+  },
+  "campus": {
+    "title": "Campus",
+    "subtitle": "Un objet perdu, quelque chose de cassé ? C'est ici.",
+    "lostFound": {
+      "title": "Objets trouvés",
+      "empty": "Aucun objet perdu ou trouvé signalé pour l'instant."
+    },
+    "reports": {
+      "title": "Signalements de maintenance",
+      "empty": "Aucun signalement de maintenance pour l'instant."
+    }
+  },
+  "announcements": {
+    "title": "Annonces",
+    "subtitle": "De l'administration et des clubs.",
+    "streams": {
+      "label": "Flux",
+      "administration": "Administration",
+      "clubs": "Clubs"
+    },
+    "emptyAdministration": "Aucune annonce de l'administration pour l'instant.",
+    "emptyClubs": "Aucune publication de club pour l'instant."
+  },
+  "settings": {
+    "title": "Réglages",
+    "appearance": "Apparence",
+    "theme": {
+      "label": "Thème",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "language": "Langue",
+    "restartNote": "Unify redémarre pour changer le sens de lecture.",
+    "account": "Compte",
+    "email": "E-mail",
+    "role": "Rôle",
+    "university": "Université"
+  },
+  "areas": {
+    "admin": {
+      "title": "Console d'administration",
+      "body": "Examine les demandes de compte, modère les publications et tiens le journal d'audit de {{university}}."
+    },
+    "care": {
+      "title": "Accompagnement",
+      "body": "Les étudiant·es qui ont donné leur accord et dont les points dépassent tes seuils apparaissent ici, par leur nom, pour que tu les examines."
+    },
+    "owner": {
+      "title": "Console propriétaire",
+      "body": "Configure les universités, nomme leur premier administrateur et consulte tout le journal d'audit."
+    },
+    "club": {
+      "title": "Espace club",
+      "body": "Publie hackathons, ateliers et spectacles dans le flux des clubs."
+    },
+    "building": "En construction : les outils de cette console arrivent à la prochaine étape."
+  },
+  "status": {
+    "notEligible": {
+      "title": "Cet e-mail n'est pas sur la liste",
+      "body": "{{email}} n'appartient pas encore à une université qui utilise Unify. Connecte-toi avec l'adresse donnée par ton université.",
+      "action": "Utiliser un autre e-mail"
+    },
+    "pending": {
+      "title": "Ton compte est presque prêt",
+      "body": "Un administrateur doit encore finir de le configurer. Tu pourras te connecter dès que ce sera fait."
+    },
+    "suspended": {
+      "title": "Ton compte est en pause",
+      "body": "Un administrateur a mis ce compte en pause. Si c'est une erreur, contacte le service étudiant de ton université."
+    },
+    "revoked": {
+      "title": "Ce compte est fermé",
+      "body": "Un administrateur a fermé ce compte. Contacte le service étudiant de ton université si tu en as besoin."
+    }
+  },
+  "problems": {
+    "offlineTitle": "Impossible de joindre Unify",
+    "offlineBody": "Vérifie ta connexion, puis réessaie.",
+    "setupTitle": "Unify n'est pas complètement configuré",
+    "tokenRejected": "La base de données n'a pas accepté le jeton de connexion. Ajoute Clerk comme fournisseur d'authentification tiers dans Supabase (docs/SETUP.md, étape 3).",
+    "emailClaimMissing": "Le jeton de connexion ne contient pas d'e-mail. Ajoute l'e-mail au jeton de session Clerk (docs/SETUP.md, étape 2).",
+    "schemaMissing": "Les tables de la base de données n'existent pas encore. Lance les migrations de supabase/migrations (docs/SETUP.md, étape 4).",
+    "unknownTitle": "Un problème est survenu",
+    "unknownBody": "Réessaie dans un instant."
+  },
+  "setup": {
+    "title": "Ajoute tes clés pour démarrer",
+    "body": "Unify a besoin de quelques clés publiques avant de pouvoir connecter qui que ce soit. Copie .env.example vers .env, remplis ces valeurs, puis redémarre le serveur de développement.",
+    "previewHint": "Envie de jeter un œil d'abord ? Mets EXPO_PUBLIC_DEV_PREVIEW_ROLE=student dans .env pour prévisualiser les écrans sans serveur (versions de développement uniquement).",
+    "guide": "Configuration pas à pas : docs/SETUP.md"
+  },
+  "notFound": {
+    "title": "Cette page n'existe pas",
+    "body": "Le lien est peut-être ancien, ou la page a changé de place.",
+    "action": "Aller à l'accueil"
+  }
+}
