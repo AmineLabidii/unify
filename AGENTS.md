@@ -1,3 +1,6 @@
+> **Project docs first:** read `CLAUDE.md`, then `docs/HANDOFF.md`. The notes below are general Expo guidance.
+> Note: in restricted networks `npx expo install` can fail on a React Native Directory check; use `EXPO_OFFLINE=1 npx expo install <pkg>`.
+
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
 ## Expo has changed — do not trust your training data
