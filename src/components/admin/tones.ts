@@ -15,3 +15,10 @@ export const invitationStatusTone: Record<InvitationStatus, TagTone> = {
   accepted: 'leaf',
   revoked: 'neutral',
 };
+
+export const accountStatusTone: Record<'active' | 'pending' | 'suspended' | 'revoked', TagTone> = {
+  active: 'leaf',
+  pending: 'honey',
+  suspended: 'honey',
+  revoked: 'pomegranate',
+};

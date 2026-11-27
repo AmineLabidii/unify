@@ -14,5 +14,5 @@ export const ROLE_HOME: Record<Role, Href> = {
   club: '/club',
   admin: '/admin/applications',
   psychologist: '/care',
-  owner: '/owner',
+  owner: '/admin/applications', // the owner uses the admin console, across all universities
 };

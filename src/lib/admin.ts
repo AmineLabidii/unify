@@ -107,6 +107,13 @@ const CODES = [
   'application_not_found',
   'function_unavailable',
   'clerk_rejected',
+  'not_yourself',
+  'account_closed',
+  'account_not_found',
+  'slug_taken',
+  'domain_taken',
+  'domain_not_found',
+  'university_not_found',
 ];
 
 function toAdminError(error: { message?: string; name?: string }): AdminError {
@@ -288,4 +295,169 @@ export function useAuditLog() {
       }));
     },
   });
+}
+
+// ─── Accounts (pause, resume, close) ─────────────────────────────────────────
+
+export type AccountRole = 'student' | 'club' | 'admin' | 'psychologist' | 'owner';
+export type AccountStatus = 'active' | 'pending' | 'suspended' | 'revoked';
+
+export type Account = {
+  id: string;
+  role: AccountRole;
+  status: AccountStatus;
+  email: string;
+  realName: string | null;
+  createdAt: string;
+};
+
+function toAccount(r: Row): Account {
+  return {
+    id: r.id as string,
+    role: r.role as AccountRole,
+    status: r.status as AccountStatus,
+    email: r.email as string,
+    realName: (r.real_name as string | null) ?? null,
+    createdAt: r.created_at as string,
+  };
+}
+
+/** Accounts this admin can see (their university; everything for the owner). */
+export function useAccounts(search: string) {
+  const term = search.trim();
+  return useQuery<Account[]>({
+    queryKey: ['accounts', term],
+    queryFn: async () => {
+      if (!supabase) return [];
+      let query = supabase
+        .from('user_profiles')
+        .select('id, role, status, email, real_name, created_at')
+        .order('created_at', { ascending: false })
+        .limit(50);
+      if (term) {
+        const like = `%${term.replace(/[%_,()]/g, '')}%`;
+        query = query.or(`email.ilike.${like},real_name.ilike.${like}`);
+      }
+      const { data, error } = await query;
+      if (error) throw toAdminError(error);
+      return (data ?? []).map(toAccount);
+    },
+  });
+}
+
+export function useAccount(id: string | undefined) {
+  return useQuery<Account | null>({
+    queryKey: ['account', id],
+    enabled: Boolean(id),
+    queryFn: async () => {
+      if (!supabase || !id) return null;
+      const { data, error } = await supabase
+        .from('user_profiles')
+        .select('id, role, status, email, real_name, created_at')
+        .eq('id', id)
+        .maybeSingle();
+      if (error) throw toAdminError(error);
+      return data ? toAccount(data) : null;
+    },
+  });
+}
+
+export function useSetAccountStatus() {
+  const queryClient = useQueryClient();
+  return useMutation<void, AdminError, { id: string; status: 'active' | 'suspended' | 'revoked'; reason: string }>({
+    mutationFn: async ({ id, status, reason }) => {
+      if (!supabase) throw new AdminError('unknown');
+      const { error } = await supabase.rpc('set_account_status', {
+        p_user_id: id,
+        p_status: status,
+        p_reason: reason,
+      });
+      if (error) throw toAdminError(error);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      queryClient.invalidateQueries({ queryKey: ['account'] });
+      queryClient.invalidateQueries({ queryKey: ['audit'] });
+    },
+  });
+}
+
+// ─── Universities (owner) ────────────────────────────────────────────────────
+
+export type ManagedUniversity = {
+  id: string;
+  slug: string;
+  name: string;
+  shortName: string | null;
+  domains: { domain: string; kind: 'student' | 'staff' }[];
+  admins: number;
+  students: number;
+};
+
+export function useManagedUniversities(enabled: boolean) {
+  return useQuery<ManagedUniversity[]>({
+    queryKey: ['managed-universities'],
+    enabled,
+    queryFn: async () => {
+      if (!supabase) return [];
+      const { data, error } = await supabase.rpc('list_universities_with_domains');
+      if (error) throw toAdminError(error);
+      return ((data ?? []) as Row[]).map((u) => ({
+        id: u.id as string,
+        slug: u.slug as string,
+        name: u.name as string,
+        shortName: (u.short_name as string | null) ?? null,
+        domains: (u.domains as ManagedUniversity['domains']) ?? [],
+        admins: Number(u.admins ?? 0),
+        students: Number(u.students ?? 0),
+      }));
+    },
+  });
+}
+
+function useOwnerMutation<TInput>(run: (input: TInput) => Promise<{ error: { message?: string } | null }>) {
+  const queryClient = useQueryClient();
+  return useMutation<void, AdminError, TInput>({
+    mutationFn: async (input) => {
+      if (!supabase) throw new AdminError('unknown');
+      const { error } = await run(input);
+      if (error) throw toAdminError(error);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['managed-universities'] });
+      queryClient.invalidateQueries({ queryKey: ['universities'] });
+      queryClient.invalidateQueries({ queryKey: ['audit'] });
+    },
+  });
+}
+
+export function useCreateUniversity() {
+  return useOwnerMutation<{ slug: string; name: string; shortName: string }>(async (input) =>
+    requireClient().rpc('create_university', {
+      p_slug: input.slug,
+      p_name: input.name,
+      p_short_name: input.shortName || null,
+    }),
+  );
+}
+
+export function useAddDomain() {
+  return useOwnerMutation<{ universityId: string; domain: string; kind: 'student' | 'staff' }>(async (input) =>
+    requireClient().rpc('add_university_domain', {
+      p_university_id: input.universityId,
+      p_domain: input.domain,
+      p_kind: input.kind,
+    }),
+  );
+}
+
+export function useRemoveDomain() {
+  return useOwnerMutation<string>(async (domain) =>
+    requireClient().rpc('remove_university_domain', { p_domain: domain }),
+  );
+}
+
+function requireClient() {
+  if (!supabase) throw new AdminError('unknown');
+  return supabase;
 }

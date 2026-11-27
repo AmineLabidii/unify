@@ -3,21 +3,33 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
 
-import { invitationStatusTone } from '@/components/admin/tones';
+import { accountStatusTone, invitationStatusTone } from '@/components/admin/tones';
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
+import { PressableScale } from '@/components/ui/PressableScale';
+import { TextField } from '@/components/ui/TextField';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine, Section } from '@/components/ui/Section';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
-import { AdminError, useInvitations, useSendInvitation, type Invitation } from '@/lib/admin';
+import {
+  AdminError,
+  useAccounts,
+  useInvitations,
+  useSendInvitation,
+  type Account,
+  type Invitation,
+} from '@/lib/admin';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
 import { tx } from '@/i18n/tx';
 import { useProfile } from '@/lib/profile';
+import { useTheme } from '@/theme/ThemeProvider';
+import { type Href } from 'expo-router';
 
 /** Invitations to join this university's staff and club accounts. */
 export default function People() {
@@ -64,7 +76,74 @@ export default function People() {
           </Surface>
         )}
       </Section>
+
+      <AccountsSection />
     </Screen>
+  );
+}
+
+/** Search accounts, then open one to pause, resume or close it. */
+function AccountsSection() {
+  const { t } = useTranslation();
+  const [search, setSearch] = useState('');
+  const accounts = useAccounts(search);
+  return (
+    <Section title={t('admin.people.accounts')}>
+      <TextField
+        label={t('admin.people.search')}
+        value={search}
+        onChangeText={setSearch}
+        autoCapitalize="none"
+        autoCorrect={false}
+        returnKeyType="search"
+      />
+      {accounts.isPending ? (
+        <ActivityIndicator />
+      ) : accounts.isError ? (
+        <Notice tone="danger">{t('admin.errors.load')}</Notice>
+      ) : accounts.data.length === 0 ? (
+        <EmptyLine icon="search">{t('admin.people.noAccounts')}</EmptyLine>
+      ) : (
+        <Surface>
+          {accounts.data.map((account, index) => (
+            <AccountRow key={account.id} account={account} divider={index < accounts.data.length - 1} />
+          ))}
+        </Surface>
+      )}
+    </Section>
+  );
+}
+
+function AccountRow({ account, divider }: { account: Account; divider: boolean }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { colors } = useTheme();
+  const role = tx(t, `roles.${account.role}`);
+  const status = tx(t, `admin.account.status.${account.status}`);
+  return (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={`${account.realName ?? account.email}, ${role}, ${status}`}
+      onPress={() => router.push(`/admin/people/${account.id}` as Href)}
+      scaleTo={0.99}
+      className={cn('flex-row items-center gap-3 px-4 py-3.5 active:bg-surface-2', divider && 'border-b border-line')}
+    >
+      <View className="flex-1 gap-1">
+        <Text variant="body-strong" numberOfLines={1}>
+          {account.realName ?? account.email}
+        </Text>
+        {account.realName ? (
+          <Text variant="caption" tone="ink-2" numberOfLines={1}>
+            {account.email}
+          </Text>
+        ) : null}
+        <View className="flex-row flex-wrap gap-2">
+          <Tag label={role} tone="neutral" />
+          {account.status !== 'active' ? <Tag label={status} tone={accountStatusTone[account.status]} /> : null}
+        </View>
+      </View>
+      <Icon name="forward" size={18} color={colors['ink-3']} />
+    </PressableScale>
   );
 }
 

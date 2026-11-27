@@ -325,7 +325,8 @@
     "tabs": {
       "applications": "Demandes",
       "people": "Personnes",
-      "audit": "Journal d'audit"
+      "audit": "Journal d'audit",
+      "universities": "Universités"
     },
     "applications": {
       "title": "Demandes",
@@ -393,7 +394,10 @@
         "admin": "Administration",
         "psychologist": "Psychologue",
         "owner": "Propriétaire"
-      }
+      },
+      "accounts": "Comptes",
+      "search": "Chercher par e-mail ou nom",
+      "noAccounts": "Aucun compte ne correspond."
     },
     "invite": {
       "title": "Inviter un·e psychologue",
@@ -420,7 +424,13 @@
         "invitation.sent": "E-mail d'invitation envoyé",
         "invitation.accepted": "Invitation acceptée",
         "invitation.revoked": "Invitation retirée",
-        "university.seeded": "Université ajoutée"
+        "university.seeded": "Université ajoutée",
+        "account.suspended": "Compte mis en pause",
+        "account.reactivated": "Compte réactivé",
+        "account.closed": "Compte fermé",
+        "university.created": "Université ajoutée",
+        "university.domain_added": "Domaine e-mail ajouté",
+        "university.domain_removed": "Domaine e-mail retiré"
       }
     },
     "errors": {
@@ -437,7 +447,64 @@
       "clerk_rejected": "Le service de connexion a refusé l'invitation. Vérifie l'adresse e-mail.",
       "network": "Tu sembles hors ligne. Réessaie.",
       "unknown": "Un problème est survenu. Réessaie.",
-      "load": "Le chargement a échoué. Réessaie dans un instant."
+      "load": "Le chargement a échoué. Réessaie dans un instant.",
+      "not_yourself": "Tu ne peux pas modifier ton propre compte.",
+      "account_closed": "Ce compte est fermé. La fermeture est définitive.",
+      "account_not_found": "Ce compte n'existe pas.",
+      "slug_taken": "Ce code court est déjà pris. Choisis-en un autre.",
+      "domain_taken": "Ce domaine appartient déjà à une université.",
+      "domain_not_found": "Ce domaine n'est pas dans la liste.",
+      "university_not_found": "Cette université n'existe pas."
+    },
+    "universities": {
+      "title": "Universités",
+      "subtitle": "Qui peut rejoindre, selon le domaine de l'e-mail.",
+      "list": "Sur Unify",
+      "add": "Ajouter une université",
+      "name": "Nom complet",
+      "shortName": "Nom court (facultatif)",
+      "slug": "Code court",
+      "slugHint": "Lettres minuscules, chiffres et tirets, par exemple isi ou enit.",
+      "save": "Enregistrer l'université",
+      "counts": "{{admins}} admins, {{students}} étudiant·es",
+      "noDomains": "Aucun domaine pour l'instant, donc personne ne peut rejoindre.",
+      "domain": "Domaine e-mail",
+      "domainHint": "La partie après @, par exemple isi.utm.tn",
+      "domainKind": "Qui l'utilise",
+      "kind": {
+        "student": "Étudiant·es",
+        "staff": "Personnel"
+      },
+      "addDomain": "Ajouter le domaine",
+      "removeDomain": "Retirer {{domain}}",
+      "empty": "Aucune université pour l'instant. Ajoute la première ci-dessus."
+    },
+    "account": {
+      "title": "Compte",
+      "details": "Détails",
+      "joined": "Inscrit le",
+      "actions": "Changer l'accès",
+      "reason": "Motif",
+      "reasonHint": "Enregistré dans le journal d'audit. Reste factuel.",
+      "reasonRequired": "Écris le motif. Il va dans le journal d'audit.",
+      "pause": "Mettre le compte en pause",
+      "resume": "Réactiver le compte",
+      "close": "Fermer le compte",
+      "closeConfirmTitle": "Fermer ce compte définitivement ?",
+      "closeConfirmBody": "La personne perd l'accès et c'est irréversible. Pour couper l'accès un temps, mets plutôt le compte en pause.",
+      "closeConfirm": "Oui, le fermer",
+      "noActions": "Tu ne peux pas modifier ce compte. Seul le propriétaire modifie les comptes admin, et personne ne modifie le sien.",
+      "status": {
+        "active": "Actif",
+        "pending": "En attente",
+        "suspended": "En pause",
+        "revoked": "Fermé"
+      },
+      "done": {
+        "active": "Compte réactivé.",
+        "suspended": "Compte en pause. La personne ne peut plus utiliser Unify jusqu'à sa réactivation.",
+        "revoked": "Compte fermé."
+      }
     }
   }
 }

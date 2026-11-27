@@ -11,11 +11,11 @@ import { Notice } from '@/components/ui/Notice';
 import { Surface } from '@/components/ui/Surface';
 import { useProfile } from '@/lib/profile';
 
-export type Area = 'admin' | 'care' | 'owner' | 'club';
+export type Area = 'care' | 'club';
 
 /**
- * Landing screen for the staff areas. Milestone 1 confirms who is signed in and where;
- * milestone 2 (admin, owner, club) and milestone 3 (care) replace the notice with the tools.
+ * Landing screen for the care and club areas until their tools arrive (care in milestone 3,
+ * club posting in milestone 4). Admins and the owner use the admin console instead.
  */
 export function AreaHome({ area }: { area: Area }) {
   const { t } = useTranslation();

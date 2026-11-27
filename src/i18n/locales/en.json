@@ -325,7 +325,8 @@
     "tabs": {
       "applications": "Applications",
       "people": "People",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "universities": "Universities"
     },
     "applications": {
       "title": "Applications",
@@ -393,7 +394,10 @@
         "admin": "Administration",
         "psychologist": "Psychologist",
         "owner": "Owner"
-      }
+      },
+      "accounts": "Accounts",
+      "search": "Search by email or name",
+      "noAccounts": "No accounts match."
     },
     "invite": {
       "title": "Invite a psychologist",
@@ -420,7 +424,13 @@
         "invitation.sent": "Invitation email sent",
         "invitation.accepted": "Invitation accepted",
         "invitation.revoked": "Invitation withdrawn",
-        "university.seeded": "University added"
+        "university.seeded": "University added",
+        "account.suspended": "Account paused",
+        "account.reactivated": "Account resumed",
+        "account.closed": "Account closed",
+        "university.created": "University added",
+        "university.domain_added": "Email domain added",
+        "university.domain_removed": "Email domain removed"
       }
     },
     "errors": {
@@ -437,7 +447,64 @@
       "clerk_rejected": "The sign-in service refused the invitation. Check the email address.",
       "network": "You seem to be offline. Try again.",
       "unknown": "Something went wrong. Try again.",
-      "load": "This didn't load. Pull to refresh or try again in a moment."
+      "load": "This didn't load. Pull to refresh or try again in a moment.",
+      "not_yourself": "You can't change your own account.",
+      "account_closed": "This account is closed. Closing is final.",
+      "account_not_found": "This account doesn't exist.",
+      "slug_taken": "That short code is taken. Pick another.",
+      "domain_taken": "That domain already belongs to a university.",
+      "domain_not_found": "That domain isn't on the list.",
+      "university_not_found": "That university doesn't exist."
+    },
+    "universities": {
+      "title": "Universities",
+      "subtitle": "Who can join, decided by email domain.",
+      "list": "On Unify",
+      "add": "Add a university",
+      "name": "Full name",
+      "shortName": "Short name (optional)",
+      "slug": "Short code",
+      "slugHint": "Lowercase letters, digits and dashes, for example isi or enit.",
+      "save": "Save university",
+      "counts": "{{admins}} admins, {{students}} students",
+      "noDomains": "No email domains yet, so nobody can join.",
+      "domain": "Email domain",
+      "domainHint": "The part after @, for example isi.utm.tn",
+      "domainKind": "Who uses it",
+      "kind": {
+        "student": "Students",
+        "staff": "Staff"
+      },
+      "addDomain": "Add domain",
+      "removeDomain": "Remove {{domain}}",
+      "empty": "No universities yet. Add the first one above."
+    },
+    "account": {
+      "title": "Account",
+      "details": "Details",
+      "joined": "Joined",
+      "actions": "Change access",
+      "reason": "Reason",
+      "reasonHint": "Recorded in the audit log. Keep it factual.",
+      "reasonRequired": "Write the reason. It goes in the audit log.",
+      "pause": "Pause account",
+      "resume": "Resume account",
+      "close": "Close account",
+      "closeConfirmTitle": "Close this account for good?",
+      "closeConfirmBody": "The person loses access and this can't be undone. To stop access for a while, pause the account instead.",
+      "closeConfirm": "Yes, close it",
+      "noActions": "You can't change this account. Only the owner changes admin accounts, and nobody changes their own.",
+      "status": {
+        "active": "Active",
+        "pending": "Pending",
+        "suspended": "Paused",
+        "revoked": "Closed"
+      },
+      "done": {
+        "active": "Account resumed.",
+        "suspended": "Account paused. They can't use Unify until it's resumed.",
+        "revoked": "Account closed."
+      }
     }
   }
 }

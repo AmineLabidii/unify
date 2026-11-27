@@ -24,6 +24,7 @@ import { LeafIcon } from 'phosphor-react-native/src/icons/Leaf';
 import { MagnifyingGlassIcon } from 'phosphor-react-native/src/icons/MagnifyingGlass';
 import { MegaphoneIcon } from 'phosphor-react-native/src/icons/Megaphone';
 import { MoonIcon } from 'phosphor-react-native/src/icons/Moon';
+import { PauseCircleIcon } from 'phosphor-react-native/src/icons/PauseCircle';
 import { PlusIcon } from 'phosphor-react-native/src/icons/Plus';
 import { ScrollIcon } from 'phosphor-react-native/src/icons/Scroll';
 import { ShieldCheckIcon } from 'phosphor-react-native/src/icons/ShieldCheck';
@@ -70,6 +71,7 @@ const glyphs = {
   leaf: LeafIcon,
   mail: EnvelopeSimpleIcon,
   moon: MoonIcon,
+  pause: PauseCircleIcon,
   plus: PlusIcon,
   refresh: ArrowClockwiseIcon,
   scroll: ScrollIcon,
