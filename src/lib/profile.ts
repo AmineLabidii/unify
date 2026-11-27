@@ -16,6 +16,8 @@ export type Profile = {
   alias: string | null;
   useAlias: boolean;
   university: { id: string; name: string; shortName: string | null };
+  /** Set for club accounts: the club this account speaks for. */
+  club: { id: string; name: string } | null;
 };
 
 export type ProfileErrorCode =
@@ -45,6 +47,7 @@ type RawProfile = {
   alias: string | null;
   use_alias: boolean;
   university: { id: string; name: string; short_name: string | null };
+  club: { id: string; name: string } | null;
 };
 
 function classify(error: { message?: string; code?: string }): ProfileErrorCode {
@@ -69,6 +72,7 @@ function previewProfile(role: Role): Profile {
     alias: null,
     useAlias: false,
     university: { id: 'preview', name: 'Preview University', shortName: 'Preview' },
+    club: role === 'club' ? { id: 'preview-club', name: 'Preview Robotics Club' } : null,
   };
 }
 
@@ -99,6 +103,7 @@ async function fetchProfile(): Promise<Profile> {
       name: raw.university.name,
       shortName: raw.university.short_name,
     },
+    club: raw.club ? { id: raw.club.id, name: raw.club.name } : null,
   };
 }
 

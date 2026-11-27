@@ -29,6 +29,7 @@ export function TextField({
   error,
   passwordToggle = false,
   secureTextEntry,
+  multiline,
   onFocus,
   onBlur,
   ref,
@@ -49,7 +50,9 @@ export function TextField({
       <Text variant="label">{label}</Text>
       <View
         className={cn(
-          'h-14 flex-row items-center rounded-md border-[1.5px] bg-surface',
+          multiline
+            ? 'min-h-28 flex-row items-start rounded-md border-[1.5px] bg-surface'
+            : 'h-14 flex-row items-center rounded-md border-[1.5px] bg-surface',
           error ? 'border-danger' : focused ? 'border-primary' : 'border-outline',
         )}
         style={{ borderCurve: 'continuous', boxShadow: ring }}
@@ -60,6 +63,7 @@ export function TextField({
           accessibilityLabel={label}
           accessibilityHint={error ?? hint}
           secureTextEntry={passwordToggle ? hidden : secureTextEntry}
+          multiline={multiline}
           placeholderTextColor={colors['ink-3']}
           selectionColor={colors.primary}
           onFocus={(event) => {
@@ -70,9 +74,10 @@ export function TextField({
             setFocused(false);
             onBlur?.(event);
           }}
-          className="h-full flex-1 px-4 text-ink"
+          className={multiline ? 'flex-1 px-4 py-3 text-ink' : 'h-full flex-1 px-4 text-ink'}
           style={[
             typeScale.body,
+            multiline ? { minHeight: 104, textAlignVertical: 'top' } : null,
             language === 'ar' && { letterSpacing: 0 },
             { textAlign: isRTL ? 'right' : 'left' },
             Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null,

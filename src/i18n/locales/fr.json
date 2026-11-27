@@ -33,7 +33,7 @@
   "welcome": {
     "headline": "La vie de campus, avec de l'air.",
     "body": "Annonces, groupes d'étude et aide sur le campus au même endroit, avec un point du jour privé qui reste à toi.",
-    "createAccount": "Créer un compte étudiant",
+    "createAccount": "Créer un compte",
     "signIn": "Se connecter",
     "language": "Langue"
   },
@@ -241,5 +241,84 @@
     "title": "Cette page n'existe pas",
     "body": "Le lien est peut-être ancien, ou la page a changé de place.",
     "action": "Aller à l'accueil"
+  },
+  "accountType": {
+    "title": "Créer un compte",
+    "subtitle": "Choisis le type de compte qu'il te faut.",
+    "student": {
+      "title": "Étudiant·e",
+      "body": "Inscris-toi avec ton e-mail universitaire. C'est immédiat."
+    },
+    "club": {
+      "title": "Club",
+      "body": "Publie les événements de ton club. Ton université vérifie d'abord les comptes de club."
+    },
+    "admin": {
+      "title": "Administration",
+      "body": "Publie les actualités officielles. Pour le personnel avec une adresse officielle."
+    },
+    "haveAccount": "Tu as déjà un compte ?",
+    "signIn": "Se connecter"
+  },
+  "apply": {
+    "club": {
+      "title": "Demander un compte de club",
+      "intro": "Parle-nous de ton club. Un administrateur de ton université examine chaque demande, en général sous quelques jours.",
+      "organization": "Nom du club",
+      "role": "Ton rôle dans le club",
+      "roleHint": "Par exemple : président·e, secrétaire.",
+      "email": "E-mail du club",
+      "emailHint": "Ce sera l'identifiant du club. Utilise une adresse du club, pas ton e-mail étudiant.",
+      "description": "Que fait ton club ?",
+      "descriptionHint": "Événements, membres, ce que les étudiant·es y gagnent. Au moins 20 caractères.",
+      "proof": "Comment l'université peut-elle vérifier ton club ?",
+      "proofHint": "Un enseignant référent, une page officielle ou des événements passés."
+    },
+    "admin": {
+      "title": "Demander un compte administration",
+      "intro": "Les comptes administration publient les actualités officielles, alors on les vérifie d'abord. Fais ta demande avec ton e-mail universitaire officiel.",
+      "organization": "Service ou département",
+      "role": "Ton poste",
+      "roleHint": "Par exemple : responsable des affaires étudiantes.",
+      "email": "E-mail officiel",
+      "emailHint": "Utilise ton adresse professionnelle de l'université.",
+      "description": "Que vas-tu publier ?",
+      "descriptionHint": "Le type d'actualités que les étudiant·es recevront de toi. Au moins 20 caractères.",
+      "proof": "Autre chose qui nous aide à vérifier (facultatif)",
+      "proofHint": "Le téléphone de ton service, ou à qui demander à ton sujet."
+    },
+    "university": "Université",
+    "universityNone": "Aucune université n'est encore configurée. Demande à ton université de rejoindre Unify.",
+    "name": "Ton nom",
+    "link": "Lien (facultatif)",
+    "linkHint": "Une page qui montre que c'est bien toi, commençant par https://",
+    "submit": "Envoyer la demande",
+    "errors": {
+      "required": "Ce champ est nécessaire.",
+      "email": "Saisis une adresse e-mail valide.",
+      "short": "Écris au moins 20 caractères.",
+      "link": "Les liens commencent par https://",
+      "university": "Choisis ton université.",
+      "staff_email_required": "Utilise ton adresse professionnelle officielle de cette université.",
+      "club_exists": "Ce club a déjà un compte. Demande l'accès à la personne qui le gère.",
+      "duplicate_application": "Une demande à ce nom attend déjà d'être examinée.",
+      "too_many_applications": "Cet e-mail a déjà trois demandes en attente. Attends une réponse d'abord.",
+      "invalid_input": "Un champ du formulaire n'est pas valide. Vérifie chaque champ.",
+      "university_not_found": "Cette université n'est pas sur Unify. Actualise et réessaie.",
+      "network": "Tu sembles hors ligne. Vérifie ta connexion et réessaie.",
+      "unknown": "La demande n'est pas partie. Réessaie.",
+      "checkFields": "Certains champs sont à revoir. Ils sont signalés plus haut."
+    },
+    "sent": {
+      "title": "Demande envoyée",
+      "body": "Merci, {{name}}. Un administrateur de {{university}} va l'examiner, en général sous quelques jours.",
+      "nextTitle": "La suite",
+      "step1": "Un administrateur examine ta demande.",
+      "step2": "Si elle est acceptée, une invitation arrive à {{email}}.",
+      "step3": "Ouvre-la, choisis un mot de passe, et c'est parti.",
+      "reference": "Ta référence",
+      "referenceHint": "Garde-la au cas où tu aurais une question sur ta demande.",
+      "done": "Retour au début"
+    }
   }
 }

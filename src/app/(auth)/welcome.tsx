@@ -30,7 +30,7 @@ export default function Welcome() {
             label={t('welcome.createAccount')}
             size="lg"
             fullWidth
-            onPress={() => router.push('/sign-up')}
+            onPress={() => router.push('/create-account')}
           />
           <Button
             label={t('welcome.signIn')}

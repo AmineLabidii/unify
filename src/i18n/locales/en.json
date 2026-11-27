@@ -33,7 +33,7 @@
   "welcome": {
     "headline": "Campus life, with room to breathe.",
     "body": "Announcements, study groups and campus help in one place, plus a private daily check-in that stays yours.",
-    "createAccount": "Create student account",
+    "createAccount": "Create an account",
     "signIn": "Sign in",
     "language": "Language"
   },
@@ -241,5 +241,84 @@
     "title": "This page doesn't exist",
     "body": "The link may be old, or the page moved.",
     "action": "Go to Home"
+  },
+  "accountType": {
+    "title": "Create an account",
+    "subtitle": "Pick the kind of account you need.",
+    "student": {
+      "title": "Student",
+      "body": "Sign up with your university email. You're in straight away."
+    },
+    "club": {
+      "title": "Club",
+      "body": "Post your club's events. Your university checks club accounts first."
+    },
+    "admin": {
+      "title": "Administration",
+      "body": "Post official news. For university staff with an official email."
+    },
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "apply": {
+    "club": {
+      "title": "Apply for a club account",
+      "intro": "Tell us about your club. An administrator of your university reviews every application, usually within a few days.",
+      "organization": "Club name",
+      "role": "Your role in the club",
+      "roleHint": "For example: president, secretary.",
+      "email": "Club email",
+      "emailHint": "This becomes the club's sign-in. Use an address for the club, not your student email.",
+      "description": "What does your club do?",
+      "descriptionHint": "Events, members, what students get out of it. At least 20 characters.",
+      "proof": "How can the university check your club?",
+      "proofHint": "A faculty sponsor, an official page, or past events."
+    },
+    "admin": {
+      "title": "Apply for an administration account",
+      "intro": "Administration accounts post official news, so we check them first. Apply with your official university email.",
+      "organization": "Office or department",
+      "role": "Your position",
+      "roleHint": "For example: head of student affairs.",
+      "email": "Official email",
+      "emailHint": "Use your university staff address.",
+      "description": "What will you post?",
+      "descriptionHint": "The kind of news students will get from you. At least 20 characters.",
+      "proof": "Anything else that helps us check (optional)",
+      "proofHint": "Your office phone line, or who to ask about you."
+    },
+    "university": "University",
+    "universityNone": "No universities are set up yet. Ask your university to join Unify.",
+    "name": "Your name",
+    "link": "Link (optional)",
+    "linkHint": "A page that shows it's really you, starting with https://",
+    "submit": "Send application",
+    "errors": {
+      "required": "This field is needed.",
+      "email": "Enter a valid email address.",
+      "short": "Write at least 20 characters.",
+      "link": "Links start with https://",
+      "university": "Choose your university.",
+      "staff_email_required": "Use your official staff address for this university.",
+      "club_exists": "This club already has an account. Ask whoever runs it for access.",
+      "duplicate_application": "An application with this name is already waiting for review.",
+      "too_many_applications": "This email already has three applications waiting. Wait for a reply first.",
+      "invalid_input": "Something in the form isn't valid. Check each field.",
+      "university_not_found": "That university isn't on Unify. Refresh and try again.",
+      "network": "You seem to be offline. Check your connection and try again.",
+      "unknown": "The application didn't send. Try again.",
+      "checkFields": "Some fields need a look. They are marked above."
+    },
+    "sent": {
+      "title": "Application sent",
+      "body": "Thanks, {{name}}. An administrator of {{university}} will review it, usually within a few days.",
+      "nextTitle": "What happens next",
+      "step1": "An administrator reviews your application.",
+      "step2": "If it's approved, an invitation arrives at {{email}}.",
+      "step3": "Open it, set a password, and you're in.",
+      "reference": "Your reference",
+      "referenceHint": "Keep it in case you need to ask about your application.",
+      "done": "Back to the start"
+    }
   }
 }

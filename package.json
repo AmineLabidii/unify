@@ -58,7 +58,7 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "db:seed": "node --env-file=.env scripts/seed-university.mjs",
-    "test:db": "node supabase/tests/foundation.test.mjs"
+    "test:db": "node supabase/tests/run-all.mjs"
   },
   "private": true
 }
