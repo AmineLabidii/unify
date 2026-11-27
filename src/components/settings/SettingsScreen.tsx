@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
+import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { Button } from '@/components/ui/Button';
 import { ListRow } from '@/components/ui/ListRow';
 import { Section } from '@/components/ui/Section';
@@ -14,8 +15,11 @@ import { useSession } from '@/lib/auth';
 import { useProfile } from '@/lib/profile';
 import { useTheme, type ThemePreference } from '@/theme/ThemeProvider';
 
-/** Appearance, language and account. Shared by every role's area. */
-export function SettingsScreen() {
+/**
+ * Appearance, language and account. Shared by every role's area. `standalone` draws its own
+ * title, for areas where Settings is a screen of its own rather than a pushed page.
+ */
+export function SettingsScreen({ standalone = false }: { standalone?: boolean }) {
   const { t } = useTranslation();
   const { preference, setPreference } = useTheme();
   const { language, setLanguage } = useLanguage();
@@ -28,7 +32,8 @@ export function SettingsScreen() {
   const directionWillChange = (next: Language) => directionOf(next) !== directionOf(language);
 
   return (
-    <Screen width="reading" safeTop={false}>
+    <Screen width="reading" safeTop={standalone}>
+      {standalone ? <ScreenHeader title={t('settings.title')} /> : null}
       <Section title={t('settings.appearance')} first className="pt-6">
         <Segmented<ThemePreference>
           label={t('settings.theme.label')}

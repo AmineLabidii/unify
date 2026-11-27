@@ -65,6 +65,31 @@ npm start          # press w for web; scan the QR code with Expo Go on your phon
 
 Create an account with an allowlisted email, enter the code from the email, and you land on Home as a student.
 
+## 7. Invitation emails (club, administration and psychologist accounts)
+
+Approving an application creates an invitation. To have Clerk email it, deploy the small
+server function that holds your Clerk secret key:
+
+```bash
+npx supabase login
+npx supabase link --project-ref <your-project-ref>
+npx supabase functions deploy send-invitation --no-verify-jwt
+npx supabase secrets set CLERK_SECRET_KEY=sk_... APP_URL=https://<where the web app is hosted>
+```
+
+`--no-verify-jwt` is right here: the function forwards the admin's Clerk token to Postgres,
+which checks it on every query. Until the function is deployed, approved people can still
+sign up with the invited email address, and they get their account type automatically.
+
+## 8. The first admin of a university (owner bootstrap)
+
+The owner approves each university's first administration account. Create the owner's
+invitation once, then sign up with that email:
+
+```bash
+OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=isi npm run owner:invite
+```
+
 ## Troubleshooting
 
 | You see | Fix |
@@ -74,6 +99,8 @@ Create an account with an allowlisted email, enter the code from the email, and 
 | "The sign-in token has no email" | Step 2.2: add the `email` claim. Then sign out and back in. |
 | "The database tables aren't there yet" | Step 4. |
 | "This email isn't on the list" | The domain isn't seeded (step 5), or it's a typo. |
+| Approving works but "the email function isn't set up yet" | Step 7. Meanwhile the person can sign up with the invited email. |
+| An administration application says "Use your official staff address" | Add the university's staff domain: `insert into university_domains (domain, university_id, kind) values ('staff.example.tn', '<university id>', 'staff');` |
 | Arabic doesn't flip the layout on Android in Expo Go | Close Expo Go fully and reopen it. Native RTL switches on a cold start. |
 
 ## Previewing without keys (development only)

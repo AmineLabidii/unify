@@ -320,5 +320,124 @@
       "referenceHint": "Garde-la au cas où tu aurais une question sur ta demande.",
       "done": "Retour au début"
     }
+  },
+  "admin": {
+    "tabs": {
+      "applications": "Demandes",
+      "people": "Personnes",
+      "audit": "Journal d'audit"
+    },
+    "applications": {
+      "title": "Demandes",
+      "open": "En attente",
+      "decided": "Traitées",
+      "emptyOpen": "Aucune demande en attente. Les nouvelles apparaîtront ici.",
+      "emptyDecided": "Rien n'a encore été traité.",
+      "byOn": "{{name}}, {{date}}",
+      "submitted": "Envoyée le {{date}}",
+      "kind": {
+        "club": "Club",
+        "admin": "Administration"
+      },
+      "status": {
+        "pending": "Nouvelle",
+        "needs_info": "Infos demandées",
+        "approved": "Acceptée",
+        "rejected": "Refusée"
+      }
+    },
+    "review": {
+      "title": "Demande",
+      "contact": "Contact",
+      "name": "Nom",
+      "role": "Rôle",
+      "email": "E-mail",
+      "about": "À propos",
+      "verification": "Comment vérifier",
+      "noProof": "Rien d'ajouté.",
+      "noteTitle": "Ta note",
+      "decidedOn": "Traitée le {{date}}",
+      "decide": "Ta décision",
+      "note": "Note pour la personne",
+      "noteHint": "Nécessaire pour refuser ou demander des précisions. La personne peut la lire.",
+      "approve": "Accepter",
+      "askInfo": "Demander des précisions",
+      "decline": "Refuser",
+      "approved": "Acceptée. Une invitation pour {{email}} est prête.",
+      "askedInfo": "Enregistré. La personne peut lire ta question avec sa référence.",
+      "declined": "Refusée. La personne peut lire ta note."
+    },
+    "invitation": {
+      "title": "Invitation",
+      "send": "Envoyer l'e-mail d'invitation",
+      "resend": "Renvoyer l'e-mail",
+      "sent": "E-mail d'invitation envoyé à {{email}}.",
+      "withdraw": "Retirer l'invitation",
+      "withdrawn": "Invitation retirée.",
+      "fallback": "{{email}} peut aussi s'inscrire avec cette adresse et obtient ce compte.",
+      "status": {
+        "approved": "Prête à envoyer",
+        "sent": "E-mail envoyé",
+        "accepted": "A rejoint",
+        "revoked": "Retirée"
+      }
+    },
+    "people": {
+      "title": "Personnes",
+      "subtitle": "Invitations à rejoindre {{university}}.",
+      "invite": "Inviter un·e psychologue",
+      "invitations": "Invitations",
+      "empty": "Aucune invitation pour l'instant.",
+      "role": {
+        "club": "Club",
+        "admin": "Administration",
+        "psychologist": "Psychologue",
+        "owner": "Propriétaire"
+      }
+    },
+    "invite": {
+      "title": "Inviter un·e psychologue",
+      "intro": "Les psychologues sont fournis par l'université, ils ne font donc pas de demande. Ils reçoivent une invitation par e-mail et ne voient que les étudiant·es qui ont choisi de partager leurs points santé.",
+      "name": "Nom",
+      "email": "E-mail",
+      "submit": "Envoyer l'invitation",
+      "created": "Invitation créée pour {{email}}."
+    },
+    "audit": {
+      "title": "Journal d'audit",
+      "subtitle": "Chaque action sensible, de la plus récente à la plus ancienne. Personne ne peut le modifier ni le supprimer.",
+      "empty": "Rien d'enregistré pour l'instant.",
+      "system": "Système",
+      "byAt": "{{actor}}, {{time}}",
+      "actions": {
+        "profile.self_registered": "Un·e étudiant·e a rejoint",
+        "application.submitted": "Demande reçue",
+        "application.approved": "Demande acceptée",
+        "application.rejected": "Demande refusée",
+        "application.needs_info": "Précisions demandées",
+        "club.created": "Club créé",
+        "invitation.created": "Invitation créée",
+        "invitation.sent": "E-mail d'invitation envoyé",
+        "invitation.accepted": "Invitation acceptée",
+        "invitation.revoked": "Invitation retirée",
+        "university.seeded": "Université ajoutée"
+      }
+    },
+    "errors": {
+      "not_allowed": "Tu n'as pas l'autorisation pour ça.",
+      "already_decided": "Quelqu'un a déjà traité cette demande. Actualise pour la voir.",
+      "note_required": "Écris une courte note. La personne la lira.",
+      "invitation_exists": "Cet e-mail a déjà une invitation en cours.",
+      "email_has_account": "Cet e-mail a déjà un compte sur Unify.",
+      "club_exists": "Un club porte déjà ce nom.",
+      "invalid_input": "Vérifie l'adresse e-mail.",
+      "invitation_closed": "Cette invitation n'est plus ouverte.",
+      "application_not_found": "Cette demande n'existe pas.",
+      "function_unavailable": "L'e-mail d'invitation n'a pas pu partir : la fonction d'envoi n'est pas encore configurée (docs/SETUP.md, étape 7).",
+      "clerk_rejected": "Le service de connexion a refusé l'invitation. Vérifie l'adresse e-mail.",
+      "network": "Tu sembles hors ligne. Réessaie.",
+      "unknown": "Un problème est survenu. Réessaie.",
+      "load": "Le chargement a échoué. Réessaie dans un instant."
+    }
   }
 }

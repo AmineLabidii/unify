@@ -320,5 +320,124 @@
       "referenceHint": "Keep it in case you need to ask about your application.",
       "done": "Back to the start"
     }
+  },
+  "admin": {
+    "tabs": {
+      "applications": "Applications",
+      "people": "People",
+      "audit": "Audit log"
+    },
+    "applications": {
+      "title": "Applications",
+      "open": "Waiting",
+      "decided": "Decided",
+      "emptyOpen": "No applications waiting. New ones show up here.",
+      "emptyDecided": "Nothing decided yet.",
+      "byOn": "{{name}}, {{date}}",
+      "submitted": "Sent {{date}}",
+      "kind": {
+        "club": "Club",
+        "admin": "Administration"
+      },
+      "status": {
+        "pending": "New",
+        "needs_info": "Waiting for info",
+        "approved": "Approved",
+        "rejected": "Declined"
+      }
+    },
+    "review": {
+      "title": "Application",
+      "contact": "Contact",
+      "name": "Name",
+      "role": "Role",
+      "email": "Email",
+      "about": "About",
+      "verification": "How to check it",
+      "noProof": "Nothing added.",
+      "noteTitle": "Your note",
+      "decidedOn": "Decided {{date}}",
+      "decide": "Your decision",
+      "note": "Note to the applicant",
+      "noteHint": "Needed to decline or to ask for more information. The applicant can read it.",
+      "approve": "Approve",
+      "askInfo": "Ask for more info",
+      "decline": "Decline",
+      "approved": "Approved. An invitation for {{email}} is ready.",
+      "askedInfo": "Saved. The applicant can read your question with their reference.",
+      "declined": "Declined. The applicant can read your note."
+    },
+    "invitation": {
+      "title": "Invitation",
+      "send": "Send invitation email",
+      "resend": "Send the email again",
+      "sent": "Invitation email sent to {{email}}.",
+      "withdraw": "Withdraw invitation",
+      "withdrawn": "Invitation withdrawn.",
+      "fallback": "{{email}} can still sign up with that address and gets this account.",
+      "status": {
+        "approved": "Ready to send",
+        "sent": "Email sent",
+        "accepted": "Joined",
+        "revoked": "Withdrawn"
+      }
+    },
+    "people": {
+      "title": "People",
+      "subtitle": "Invitations to join {{university}}.",
+      "invite": "Invite a psychologist",
+      "invitations": "Invitations",
+      "empty": "No invitations yet.",
+      "role": {
+        "club": "Club",
+        "admin": "Administration",
+        "psychologist": "Psychologist",
+        "owner": "Owner"
+      }
+    },
+    "invite": {
+      "title": "Invite a psychologist",
+      "intro": "Psychologists are provided by the university, so they don't apply. They receive an invitation by email and only ever see students who chose to share their check-ins.",
+      "name": "Name",
+      "email": "Email",
+      "submit": "Send invitation",
+      "created": "Invitation created for {{email}}."
+    },
+    "audit": {
+      "title": "Audit log",
+      "subtitle": "Every privileged action, newest first. Nobody can edit or delete it.",
+      "empty": "Nothing recorded yet.",
+      "system": "System",
+      "byAt": "{{actor}}, {{time}}",
+      "actions": {
+        "profile.self_registered": "A student joined",
+        "application.submitted": "Application received",
+        "application.approved": "Application approved",
+        "application.rejected": "Application declined",
+        "application.needs_info": "More information requested",
+        "club.created": "Club created",
+        "invitation.created": "Invitation created",
+        "invitation.sent": "Invitation email sent",
+        "invitation.accepted": "Invitation accepted",
+        "invitation.revoked": "Invitation withdrawn",
+        "university.seeded": "University added"
+      }
+    },
+    "errors": {
+      "not_allowed": "You don't have permission for that.",
+      "already_decided": "Someone already decided this application. Refresh to see it.",
+      "note_required": "Write a short note. The applicant will read it.",
+      "invitation_exists": "This email already has an open invitation.",
+      "email_has_account": "This email already has an account on Unify.",
+      "club_exists": "A club with this name already exists.",
+      "invalid_input": "Check the email address.",
+      "invitation_closed": "This invitation is no longer open.",
+      "application_not_found": "This application doesn't exist.",
+      "function_unavailable": "The invitation email couldn't be sent because the email function isn't set up yet (docs/SETUP.md, step 7).",
+      "clerk_rejected": "The sign-in service refused the invitation. Check the email address.",
+      "network": "You seem to be offline. Try again.",
+      "unknown": "Something went wrong. Try again.",
+      "load": "This didn't load. Pull to refresh or try again in a moment."
+    }
   }
 }

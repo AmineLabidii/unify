@@ -1,3 +1,5 @@
 import { SettingsScreen } from '@/components/settings/SettingsScreen';
 
-export default SettingsScreen;
+export default function AdminSettings() {
+  return <SettingsScreen standalone />;
+}

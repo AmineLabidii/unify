@@ -1,0 +1,17 @@
+import type { TagTone } from '@/components/ui/Tag';
+import type { ApplicationStatus, InvitationStatus } from '@/lib/admin';
+
+/** Tag colours for review states. The words always say the state too. */
+export const applicationStatusTone: Record<ApplicationStatus, TagTone> = {
+  pending: 'leaf',
+  needs_info: 'honey',
+  approved: 'leaf',
+  rejected: 'pomegranate',
+};
+
+export const invitationStatusTone: Record<InvitationStatus, TagTone> = {
+  approved: 'honey',
+  sent: 'sea',
+  accepted: 'leaf',
+  revoked: 'neutral',
+};

@@ -439,3 +439,30 @@ create policy "Admins and the owner read applications they can decide"
 create policy "Admins and the owner read invitations they manage"
   on public.account_invitations for select to authenticated
   using (app.can_manage(university_id));
+
+-- ─── For the send-invitation Edge Function ────────────────────────────────────
+
+-- The details needed to email an invitation, if the caller may manage it. The Edge Function
+-- calls this as the signed-in admin, so permission checks stay in Postgres.
+create function public.invitation_for_sending(p_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_inv public.account_invitations;
+begin
+  select * into v_inv from public.account_invitations where id = p_id;
+  if not found or not app.can_manage(v_inv.university_id) then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
+  if v_inv.status not in ('approved', 'sent') then
+    raise exception 'invitation_closed' using errcode = 'P0001';
+  end if;
+  return jsonb_build_object(
+    'id', v_inv.id,
+    'email', v_inv.email,
+    'role', v_inv.role,
+    'display_name', v_inv.display_name,
+    'university', (select name from public.universities where id = v_inv.university_id));
+end $$;
+
+revoke all on function public.invitation_for_sending(uuid) from public, anon;
+grant execute on function public.invitation_for_sending(uuid) to authenticated;

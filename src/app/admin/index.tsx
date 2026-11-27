@@ -1,5 +1,5 @@
-import { AreaHome } from '@/components/area/AreaHome';
+import { Redirect } from 'expo-router';
 
-export default function AdminHome() {
-  return <AreaHome area="admin" />;
+export default function AdminIndex() {
+  return <Redirect href="/admin/applications" />;
 }

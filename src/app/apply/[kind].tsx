@@ -16,6 +16,7 @@ import {
   type ApplicationKind,
 } from '@/lib/applications';
 import { validateEmail } from '@/lib/auth';
+import { tx } from '@/i18n/tx';
 
 type Field =
   | 'university'
@@ -105,14 +106,14 @@ function ApplicationForm({ kind }: { kind: ApplicationKind }) {
       });
     } catch (error) {
       const code = error instanceof ApplicationError ? error.code : 'unknown';
-      const message = t(`apply.errors.${code}`);
+      const message = tx(t, `apply.errors.${code}`);
       if (code === 'staff_email_required') setErrors({ contactEmail: message });
       else if (code === 'club_exists') setErrors({ organizationName: message });
       else setErrors({ form: message });
     }
   }
 
-  const copy = (key: string) => t(`apply.${kind}.${key}` as 'apply.club.title');
+  const copy = (key: string) => tx(t, `apply.${kind}.${key}`);
 
   return (
     <AuthScaffold back>

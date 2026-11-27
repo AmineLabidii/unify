@@ -99,6 +99,10 @@ r = await user('admin_isi', "select invite_psychologist('dr.salma@gmail.com', 'D
 check('one open invitation per email', r.error?.includes('invitation_exists'), r.error);
 r = await user('student_1', 'select mark_invitation_sent($1, $2)', [psychInvite, 'inv_123']);
 check('only managers mark invitations as sent', r.error?.includes('not_allowed'), r.error);
+r = await user('student_1', 'select invitation_for_sending($1) as i', [psychInvite]);
+check('students cannot read invitation details', r.error?.includes('not_allowed'), r.error);
+r = await user('admin_isi', 'select invitation_for_sending($1) as i', [psychInvite]);
+check('the email function gets the details as the admin', r.rows?.[0]?.i?.email === 'dr.salma@gmail.com' && r.rows?.[0]?.i?.role === 'psychologist', JSON.stringify(r));
 r = await user('admin_isi', 'select mark_invitation_sent($1, $2)', [psychInvite, 'inv_123']);
 check('an admin marks an invitation as sent', !r.error, r.error);
 r = await user('psych_user', 'select ensure_my_profile() as p', [], 'dr.salma@gmail.com');

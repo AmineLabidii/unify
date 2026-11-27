@@ -12,7 +12,7 @@ export function isRole(value: unknown): value is Role {
 export const ROLE_HOME: Record<Role, Href> = {
   student: '/home',
   club: '/club',
-  admin: '/admin',
+  admin: '/admin/applications',
   psychologist: '/care',
   owner: '/owner',
 };
