@@ -67,7 +67,16 @@
       "submit": "Confirmer l'e-mail",
       "resend": "Recevoir un nouveau code",
       "resent": "Nouveau code envoyé.",
-      "changeEmail": "Utiliser un autre e-mail"
+      "changeEmail": "Utiliser un autre e-mail",
+      "totpTitle": "Saisis le code de ton application",
+      "totpBody": "Ouvre ton application d'authentification et saisis le code à 6 chiffres pour Unify.",
+      "backupTitle": "Utiliser un code de secours",
+      "backupBody": "Saisis l'un des codes de secours enregistrés quand tu as activé la connexion en deux étapes. Chacun ne sert qu'une fois.",
+      "backupLabel": "Code de secours",
+      "useBackup": "Utiliser plutôt un code de secours",
+      "useTotp": "Utiliser mon application d'authentification",
+      "submitCode": "Continuer",
+      "backToSignIn": "Retour à la connexion"
     },
     "errors": {
       "email_required": "Saisis ton e-mail universitaire.",
@@ -506,5 +515,28 @@
         "revoked": "Compte fermé."
       }
     }
+  },
+  "acceptInvite": {
+    "title": "Configure ton compte",
+    "body": "Tu as été invité·e sur Unify. Choisis un mot de passe pour terminer, et ton compte est prêt.",
+    "bodySignIn": "Tu as déjà un compte avec cet e-mail. Continue pour te connecter et utiliser ton invitation.",
+    "submit": "Terminer la configuration",
+    "continue": "Continuer",
+    "missing": "Ce lien ne contient pas d'invitation. Rouvre le lien depuis ton e-mail."
+  },
+  "twoStep": {
+    "title": "Active la connexion en deux étapes",
+    "body": "Les comptes admin veillent sur toute une université : la connexion demande donc un code d'application d'authentification en plus du mot de passe.",
+    "apps": "Il te faut une application d'authentification sur ton téléphone, comme Google Authenticator, Microsoft Authenticator, 2FAS ou Aegis.",
+    "start": "Configurer",
+    "qrLabel": "QR code pour ajouter Unify à ton application d'authentification",
+    "manual": "Scanne le code avec ton application, ou saisis-y cette clé :",
+    "openApp": "Ouvrir mon application d'authentification",
+    "codeLabel": "Code à 6 chiffres de l'application",
+    "confirm": "L'activer",
+    "codesTitle": "Garde tes codes de secours",
+    "codesBody": "Si tu perds ton téléphone, chacun de ces codes permet de te connecter une fois. Range-les en lieu sûr, loin de ton téléphone.",
+    "noCodes": "Les codes de secours n'ont pas pu être créés pour l'instant. Tu pourras les créer plus tard depuis ton compte.",
+    "done": "Je les ai gardés"
   }
 }

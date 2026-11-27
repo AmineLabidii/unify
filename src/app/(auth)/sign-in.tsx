@@ -33,7 +33,10 @@ export default function SignIn() {
 
     const result = await auth.signIn(email, password);
     if (result.kind === 'verify') {
-      router.push({ pathname: '/verify-email', params: { flow: 'sign-in', email: email.trim() } });
+      router.push({
+        pathname: '/verify-email',
+        params: { flow: 'sign-in', email: email.trim(), channel: result.channel },
+      });
     } else if (result.kind === 'error') {
       setErrors({ form: authErrorText(t, result) });
     }

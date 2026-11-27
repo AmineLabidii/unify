@@ -1,6 +1,10 @@
 import { Tabs } from 'expo-router/js-tabs';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { TwoStepSetup } from '@/components/admin/TwoStepSetup';
+import { SplashView } from '@/components/system/SplashView';
+import { useTwoStep } from '@/lib/auth';
 import { RoleGate } from '@/components/auth/RoleGate';
 import { useLayout } from '@/components/layout/useLayout';
 import { AccountButton } from '@/components/navigation/AccountButton';
@@ -11,9 +15,22 @@ import { useTheme } from '@/theme/ThemeProvider';
 export default function AdminLayout() {
   return (
     <RoleGate role={['admin', 'owner']}>
-      <AdminTabs />
+      <TwoStepGate>
+        <AdminTabs />
+      </TwoStepGate>
     </RoleGate>
   );
+}
+
+/** Admins and the owner must have two-step sign-in on before the console opens. */
+function TwoStepGate({ children }: { children: ReactNode }) {
+  const twoStep = useTwoStep();
+  const [settingUp, setSettingUp] = useState(false);
+  if (!twoStep.loaded) return <SplashView />;
+  if (!twoStep.enabled || settingUp) {
+    return <TwoStepSetup onStart={() => setSettingUp(true)} onDone={() => setSettingUp(false)} />;
+  }
+  return <>{children}</>;
 }
 
 /**

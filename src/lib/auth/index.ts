@@ -14,7 +14,17 @@ export const AuthProvider = impl.AuthProvider;
 export const useSession = impl.useSession;
 export const usePasswordSignIn = impl.usePasswordSignIn;
 export const useEmailSignUp = impl.useEmailSignUp;
+export const useInvitationAcceptance = impl.useInvitationAcceptance;
+export const useTwoStep = impl.useTwoStep;
 
 export { getAccessToken } from './token';
 export { authErrorText, emailDomain, validateEmail } from './errors';
-export type { AuthResult, EmailSignUp, PasswordSignIn, Session } from './types';
+export type {
+  AuthResult,
+  EmailSignUp,
+  InvitationAcceptance,
+  PasswordSignIn,
+  Session,
+  TwoStep,
+  VerifyChannel,
+} from './types';

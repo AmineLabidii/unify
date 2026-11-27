@@ -3,7 +3,7 @@ import { type ReactNode } from 'react';
 import { env } from '@/lib/env';
 
 import { setAccessTokenGetter } from './token';
-import type { AuthResult, EmailSignUp, PasswordSignIn, Session } from './types';
+import type { AuthResult, EmailSignUp, InvitationAcceptance, PasswordSignIn, Session, TwoStep } from './types';
 
 /**
  * Development-only stand-in for the auth provider (EXPO_PUBLIC_DEV_PREVIEW_ROLE).
@@ -40,4 +40,19 @@ export function usePasswordSignIn(): PasswordSignIn {
 
 export function useEmailSignUp(): EmailSignUp {
   return { busy: false, start: done, verifyCode: done, resendCode: done };
+}
+
+export function useInvitationAcceptance(): InvitationAcceptance {
+  return { busy: false, accept: done };
+}
+
+export function useTwoStep(): TwoStep {
+  return {
+    loaded: true,
+    // EXPO_PUBLIC_DEV_PREVIEW_TWO_STEP=off shows the admin two-step setup in the preview.
+    enabled: process.env.EXPO_PUBLIC_DEV_PREVIEW_TWO_STEP !== 'off',
+    start: async () => ({ secret: 'PREVIEW0SECRET0KEY', uri: 'otpauth://totp/Unify:preview?secret=PREVIEW0SECRET0KEY&issuer=Unify' }),
+    confirm: done,
+    backupCodes: async () => [],
+  };
 }

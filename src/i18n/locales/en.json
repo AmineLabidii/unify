@@ -67,7 +67,16 @@
       "submit": "Confirm email",
       "resend": "Send a new code",
       "resent": "We sent a new code.",
-      "changeEmail": "Use a different email"
+      "changeEmail": "Use a different email",
+      "totpTitle": "Enter your authenticator code",
+      "totpBody": "Open your authenticator app and type the 6-digit code for Unify.",
+      "backupTitle": "Use a backup code",
+      "backupBody": "Type one of the backup codes you saved when you turned on two-step sign-in. Each works once.",
+      "backupLabel": "Backup code",
+      "useBackup": "Use a backup code instead",
+      "useTotp": "Use my authenticator app",
+      "submitCode": "Continue",
+      "backToSignIn": "Back to sign in"
     },
     "errors": {
       "email_required": "Enter your university email.",
@@ -506,5 +515,28 @@
         "revoked": "Account closed."
       }
     }
+  },
+  "acceptInvite": {
+    "title": "Set up your account",
+    "body": "You've been invited to Unify. Choose a password to finish, and your account is ready.",
+    "bodySignIn": "You already have an account with this email. Continue to sign in and use your invitation.",
+    "submit": "Finish setting up",
+    "continue": "Continue",
+    "missing": "This link is missing its invitation. Open the link from your email again."
+  },
+  "twoStep": {
+    "title": "Turn on two-step sign-in",
+    "body": "Admin accounts look after a whole university, so signing in needs a code from an authenticator app as well as your password.",
+    "apps": "You need an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, 2FAS or Aegis.",
+    "start": "Set it up",
+    "qrLabel": "QR code to add Unify to your authenticator app",
+    "manual": "Scan the code with your authenticator app, or type this key into it:",
+    "openApp": "Open my authenticator app",
+    "codeLabel": "6-digit code from the app",
+    "confirm": "Turn it on",
+    "codesTitle": "Save your backup codes",
+    "codesBody": "If you lose your phone, each of these codes lets you sign in once. Keep them somewhere safe, away from your phone.",
+    "noCodes": "Backup codes couldn't be created right now. You can make them later from your account.",
+    "done": "I've saved them"
   }
 }

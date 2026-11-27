@@ -8,7 +8,7 @@ every milestone: status, decisions, gotchas, next steps.
 | Milestone | State |
 |---|---|
 | 1. Skeleton (Expo on web + phone, Clerk login, role routing, i18n/RTL shell, design system, five tabs) | **Built, waiting for the owner's approval.** Verified on the web in a real browser. Not yet run against real Clerk/Supabase keys or on a phone in Expo Go. |
-| 2. Trust layer | **In progress** (the owner said to keep going). See "Milestone 2 progress" below. |
+| 2. Trust layer | **Built** (the owner said to keep going). Not yet run against real keys. See "Milestone 2 progress" below. |
 | 3. Health core | Not started. Notes below. |
 | 4. Other tabs on the real backend | Not started. |
 | 5. Finish (a11y pass, full AR/FR, seed data, README, handover) | Not started. |
@@ -117,7 +117,12 @@ docs/                         BRIEF, SETUP, HANDOFF
 - [x] Application form for clubs and administration, plus a confirmation with a reference (`src/app/apply/`). Administration must use a `kind = 'staff'` domain of the university.
 - [x] Admin console (`src/app/admin/`): tabs Applications / People / Audit log on the bottom bar or rail; review queue (Waiting / Decided); application detail with approve, ask for more info and decline (a note is required for the last two, and the applicant can read it); invitations list with send / resend / withdraw; invite a psychologist; audit log with readable labels. Data hooks live in `src/lib/admin.ts`.
 - [x] `supabase/functions/send-invitation` (Deno): forwards the admin's Clerk token to Postgres (`invitation_for_sending`, `mark_invitation_sent`), then calls the Clerk Invitations API with the secret key. Deploy steps: docs/SETUP.md step 7. Not deployable or testable from a cloud session (no network to Supabase or Clerk). Until it's deployed, invitees can simply sign up with the invited email.
-- [ ] Owner console (universities and domains, every application), suspend and revoke, admin 2FA, accept-invite route.
+- [x] Owner: uses the admin console across all universities, plus a **Universities** tab (add universities, add or remove student and staff email domains). Bootstrap: `npm run owner:invite` (docs/SETUP.md step 8).
+- [x] Accounts: People → search → account page to **pause / resume / close**, with a required reason (in the audit log). Closing is final. Admins can't act on admins; only the owner can (migration `20261128000200_owner_and_status.sql`, 21 tests in `owner.test.mjs`).
+- [x] Accept-invite route `/accept-invite?__clerk_ticket=…` (set a password; existing users continue to sign in).
+- [x] Admin two-step sign-in: the admin console won't open until an authenticator app is set up (QR code + key, then backup codes). Sign-in asks for the authenticator code (or a backup code) when the account has two-step on.
+- [ ] **Follow-up (security):** enforce two-step server-side too. Clerk session tokens carry `fva` (factor-verification age); add a check in `app.can_manage()` that the second factor was verified (`(auth.jwt()->'fva'->>1)::int >= 0`), once the claim is confirmed in real tokens. Today the console is gated client-side, and Clerk requires the code at every sign-in once it's enabled.
+- [ ] Verify end to end with real keys: apply → approve → invitation email → accept → role; two-step setup on a real phone.
 
 How an approved account gets its role: approval creates an `account_invitations` row for the applicant's email. The first time anyone signs in with that verified email, `ensure_my_profile()` turns the invitation into a profile with that role (and `club_id` for clubs). Club accounts need their own email address (the club's), separate from any student account.
 
