@@ -93,3 +93,21 @@ CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABA
 
 ## Rules
 Keep it runnable at every milestone (npm install, then a documented start command). Prefer clarity and maintainability — students will maintain this. If something is ambiguous, make the reasonable choice, state it, and continue. Ask me for the environment values when you reach the milestone that needs them.
+
+---
+
+## Owner additions (2026-11-28, after milestone 1)
+
+The owner's message, verbatim:
+
+> ALSO we can create whether student club or administration account
+> for clubs they post their new events hackatons competiotons ect and students can follow them and for administration they sign in and post what is new and everything
+
+How the build reads it (a stated choice; the owner can change it):
+
+1. **Three account types at sign-up.** "Create account" opens a chooser: **Student**, **Club**, **Administration**, each with one line on what happens next.
+   - **Student:** self-signup with a university email (already built).
+   - **Club** and **Administration:** verified before they can post, as the original brief requires ("Club/Admin are NOT self-service"). The choice opens the application form, the university approves it, and approval sends the invitation. Without that check, anyone could post as "the administration".
+2. **Clubs post events:** hackathons, competitions, workshops, shows, talks and more, each with a date and time, a place or "online", and an optional sign-up link.
+3. **Students follow clubs.** A club profile has a Follow button, Announcements gets a "Following" filter, and Home's "Coming up" shows upcoming events from followed clubs first.
+4. **Administration signs in and posts news** with the brief's flags (Important, Opportunity, Deadline, Info).

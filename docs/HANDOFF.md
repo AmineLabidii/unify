@@ -110,10 +110,20 @@ docs/                         BRIEF, SETUP, HANDOFF
 
 **Not verified yet:** a real Clerk sign-up and sign-in round trip (no keys yet), iOS and Android in Expo Go, the largest OS text size, VoiceOver/TalkBack. Do these first once keys arrive.
 
+## Owner additions after milestone 1 (2026-11-28)
+
+The owner asked for three account types (Student, Club, Administration), clubs posting events
+that students can follow, and Administration posting news. The exact message and how it's read
+are in `docs/BRIEF.md` → "Owner additions". In short: club and administration accounts stay
+verified (apply, then approval, then invitation), as the original brief says. Tell the owner
+this, and switch to open sign-up only if they explicitly ask for it. The work slots into
+milestone 2 (account types) and milestone 4 (posting, following), as below.
+
 ## Milestone 2 plan: trust layer
 
 - **Tables:** `account_applications` (kind club|admin|psychologist, university, organisation, contact name and email, proof text + a private Storage path, status pending|needs_info|approved|rejected, reviewer, notes, timestamps) and `account_invitations` (email, role, university, club org ID, Clerk invitation ID, status, expiry). All with RLS. Writes go through security-definer RPCs that call `app.audit()`.
-- **Public application form** (signed out): `submit_application` RPC for anon, proof upload to a private bucket, basic rate limiting.
+- **Account-type chooser (owner addition):** Welcome → "Create account" → choose **Student** (the existing sign-up), **Club** or **Administration** (the application form, kind preset). Every card says what happens next, e.g. "Your university checks club accounts before they can post".
+- **Public application form** (signed out): `submit_application` RPC for anon, proof upload to a private bucket, basic rate limiting. Administration applicants must use an email on a `kind = 'staff'` domain. After submitting, show a "pending" screen that explains the review.
 - **Admin console**: queue → detail → approve / reject / request more info. Approval calls a Supabase Edge Function (`approve-application`, Deno) that checks the caller is an active admin (forward the JWT, call an `assert_admin` RPC), creates the Clerk invitation through the Backend API (`CLERK_SECRET_KEY` as an Edge Function secret), creates the Clerk Organization for clubs, records the invitation, and writes the audit event.
 - **Accepting an invitation**: the Clerk link carries `__clerk_ticket`. Add an `/accept-invite` route using `signUp.ticket()` plus a password (forced password setup). Extend `ensure_my_profile()` to claim a pending invitation by email and assign its role (the comment in the migration marks the spot).
 - **Admin 2FA**: if the role is admin and TOTP isn't set up, route to a setup screen (`user.createTOTP()` / `verifyTOTP`) before the console. Edge Functions also check the token's factor-verification claim for admin actions.
@@ -121,6 +131,13 @@ docs/                         BRIEF, SETUP, HANDOFF
 - **Suspend / revoke**: an admin action that updates `user_profiles.status`, bans or locks the user in Clerk, and writes an audit event. The account-status screen already handles both states.
 - **Audit log viewer** for admins (their university) and the owner (everything). Policies already exist.
 - **Tests**: extend `supabase/tests` for every new policy and RPC.
+
+## Milestone 4 notes: posting and following (owner addition)
+
+- **Tables:** `clubs` (university, Clerk Organization ID, name, short description, logo in Storage, created_at); `club_follows` (student, club, created_at; unique pair); `announcements` (author kind admin|club, club_id, university, title, body, admin flag Important|Opportunity|Deadline|Info, club category hackathon|competition|workshop|show|talk|other, optional event start/end, place or online, sign-up link, status published|hidden, created_at).
+- **RLS:** students read published posts from their own university; club members (through `club_org_id` on their profile) create and edit their club's posts; admins create admin posts and hide anything (post-moderation, audited); students insert and delete only their own follows.
+- **Screens:** Announcements gets the two streams plus a "Following" filter; a club profile with a Follow button and its events; a composer for clubs and admins (title, body, category or flag, optional date, place and link) with a preview; Home's "Coming up" lists upcoming events from followed clubs first, then everything else.
+- **Later (milestone 5, optional):** push notifications when a followed club posts (`expo-notifications`).
 
 ## Milestone 3 notes: health core
 
@@ -134,5 +151,6 @@ docs/                         BRIEF, SETUP, HANDOFF
 ## Open questions for the owner
 
 - The final name: Unify or CampusNest?
+- Club and administration accounts: keep verification (current plan) or allow open sign-up?
 - The first university and its student email domains (`UNIVERSITY_EMAIL_DOMAINS`), plus a staff domain for admin invitations.
 - Default threshold values for psychologists to start from (milestone 3).

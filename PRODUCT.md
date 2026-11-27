@@ -17,8 +17,8 @@ Brief-pinned: Expo (latest SDK, currently 58) + Expo Router + TypeScript, Native
 ## Users
 
 - **Students** at Tunisian universities (primary). They sign up with a verified university email, use all five tabs, and pick an alias or their real name outside Health. They live between Arabic, French and English, mostly on Android phones *(inferred)*, often on campus Wi-Fi or mobile data.
-- **Clubs**: one account per club (a Clerk Organization). They post to the club announcement stream.
-- **Admins**: university staff who approve accounts, moderate, and manage announcements. 2FA required. Never see health data.
+- **Clubs**: one account per club (a Clerk Organization). They post events (hackathons, competitions, workshops, shows) to the club stream, and students can follow them.
+- **Admins ("Administration")**: university staff who post the administration's news, approve accounts, moderate, and manage announcements. 2FA required. Never see health data.
 - **Psychologists**: university-provided. They see only opted-in students whose check-ins cross a threshold that the psychologist configures.
 - **Owner**: bootstraps the first admin for each university and is the root of the audit trail.
 
@@ -39,6 +39,8 @@ Well-being is the core, and the privacy model is the mechanism: check-ins are pr
 ## Capabilities and Constraints
 
 - Five tabs: Home, Health, Study, Campus, Announcements.
+- Account types at sign-up: Student (self-signup with a university email), Club and Administration (apply, the university verifies, then an invitation). Added by the owner on 2026-11-28; see docs/BRIEF.md → Owner additions.
+- Students follow clubs. Followed clubs' events lead Home's "Coming up" and get a "Following" filter in Announcements.
 - Health: daily check-in → personal weekly and monthly trends (visible only to the student) → opt-in consent → threshold set by the psychologist → psychologist dashboard with named flags and reach-out or booking.
 - The consent screen must state exactly: "If your check-ins suggest you're struggling, a university psychologist will see your name and summary and may reach out to you."
 - No diagnosis, ever. Optional anonymized aggregates only for groups of 20 or more, behind a flag.

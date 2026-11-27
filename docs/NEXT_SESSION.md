@@ -20,7 +20,7 @@ session.
 **What to do now:**
 1. `npm install`, then run `npm run typecheck`, `npm run test:db` and `npm run check:contrast` to confirm the baseline is green.
 2. Fix anything from my milestone 1 feedback first.
-3. Then build **milestone 2 (trust layer)** following the plan in `docs/HANDOFF.md`.
+3. Then build **milestone 2 (trust layer)** following the plan in `docs/HANDOFF.md`, including my additions from 2026-11-28 (the account-type chooser: Student, Club, Administration). Club posting and following come in milestone 4; see `docs/BRIEF.md` → Owner additions.
 
 **Keep the brief's rules:**
 - Before UI work, load the skills the brief lists: taste-skill:design-taste-frontend, anthropic-skills:impeccable, anthropic-skills:ui-ux-pro-max, anthropic-skills:emil-design-eng, anthropic-skills:frontend-design, dataviz (health charts), and anthropic-skills:webapp-testing (check the web build in a real browser).
