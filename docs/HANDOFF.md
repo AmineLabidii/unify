@@ -8,7 +8,7 @@ every milestone: status, decisions, gotchas, next steps.
 | Milestone | State |
 |---|---|
 | 1. Skeleton (Expo on web + phone, Clerk login, role routing, i18n/RTL shell, design system, five tabs) | **Built, waiting for the owner's approval.** Verified on the web in a real browser. Not yet run against real Clerk/Supabase keys or on a phone in Expo Go. |
-| 2. Trust layer | Not started. Plan below. Start only after milestone 1 is approved. |
+| 2. Trust layer | **In progress** (the owner said to keep going). See "Milestone 2 progress" below. |
 | 3. Health core | Not started. Notes below. |
 | 4. Other tabs on the real backend | Not started. |
 | 5. Finish (a11y pass, full AR/FR, seed data, README, handover) | Not started. |
@@ -109,6 +109,17 @@ docs/                         BRIEF, SETUP, HANDOFF
 - Both `expo export -p web` and `expo export -p android` bundle successfully.
 
 **Not verified yet:** a real Clerk sign-up and sign-in round trip (no keys yet), iOS and Android in Expo Go, the largest OS text size, VoiceOver/TalkBack. Do these first once keys arrive.
+
+## Milestone 2 progress
+
+- [x] Database: `clubs`, `account_applications`, `account_invitations`, plus the RPCs `submit_application`, `get_application_status`, `review_application`, `invite_psychologist`, `revoke_invitation` and `mark_invitation_sent`. `ensure_my_profile()` now claims an open invitation by email (migration `20261128000100_trust_layer.sql`, 36 tests in `supabase/tests/trust.test.mjs`).
+- [x] Welcome → **Create an account** → Student / Club / Administration (`src/app/(auth)/create-account.tsx`).
+- [x] Application form for clubs and administration, plus a confirmation with a reference (`src/app/apply/`). Administration must use a `kind = 'staff'` domain of the university.
+- [ ] Admin console: review queue, application detail (approve / ask for info / decline), invite a psychologist, audit log.
+- [ ] `send-invitation` Edge Function (Clerk invitation email); until it's deployed, invitees can simply sign up with the invited email, and `ensure_my_profile()` gives them their role.
+- [ ] Owner console (universities and domains, every application), suspend and revoke, admin 2FA, accept-invite route.
+
+How an approved account gets its role: approval creates an `account_invitations` row for the applicant's email. The first time anyone signs in with that verified email, `ensure_my_profile()` turns the invitation into a profile with that role (and `club_id` for clubs). Club accounts need their own email address (the club's), separate from any student account.
 
 ## Owner additions after milestone 1 (2026-11-28)
 
