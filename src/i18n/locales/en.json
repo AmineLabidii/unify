@@ -452,6 +452,7 @@
       "ambience": "Background sound",
       "ambiences": {
         "none": "Silence",
+        "keys": "Calm keys",
         "rain": "Rain",
         "waves": "Waves",
         "brown": "Soft noise"

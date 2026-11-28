@@ -43,7 +43,7 @@ export type StudyGroup = {
 };
 
 export type Sound = 'chime' | 'bell' | 'none';
-export type Ambience = 'none' | 'rain' | 'waves' | 'brown';
+export type Ambience = 'none' | 'keys' | 'rain' | 'waves' | 'brown';
 export type Background = 'grove' | 'sea' | 'dusk' | 'paper';
 export type FocusPrefs = {
   focusMinutes: number;

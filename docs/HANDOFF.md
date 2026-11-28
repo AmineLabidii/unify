@@ -116,7 +116,7 @@ to preview the real screens. Production builds ignore it.
 24. **Maintenance reports** go open → in progress → resolved or closed, with a staff note the reporter can read. The university's admins handle them, so the owner's console has no Reports tab.
 25. **Study files live in the private Storage bucket `resources`** at `<university>/<folder>/<time>-<file name>`, at most 50 MB. Storage policies mirror the folder's rules, and files open through signed links that last an hour. The bucket and its policies are created by the study migration (skipped where Supabase Storage doesn't exist, as in the tests).
 26. **Study groups:** anyone at the university can browse them; the contact line (a chat link, a room) is shown only to members. When the last member leaves, the group is deleted.
-27. **Focus-timer sounds are generated** by `scripts/generate-sounds.mjs` (a chime, a bell, rain, waves and soft brown noise), so there are no licences to track. The timer counts down to a clock time, so it stays right if the phone sleeps; the screen stays awake while it runs; each person's settings are saved in `pomodoro_prefs`.
+27. **Focus-timer sounds are generated** by `scripts/generate-sounds.mjs` (a chime, a bell, rain, waves, soft brown noise, and "calm keys", a 12-second music loop of four slow chords for the brief's "music"), so there are no licences to track. The timer counts down to a clock time, so it stays right if the phone sleeps; the screen stays awake while it runs; each person's settings are saved in `pomodoro_prefs`.
 
 ## Gotchas found the hard way
 

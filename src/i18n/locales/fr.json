@@ -452,6 +452,7 @@
       "ambience": "Son d'ambiance",
       "ambiences": {
         "none": "Silence",
+        "keys": "Piano calme",
         "rain": "Pluie",
         "waves": "Vagues",
         "brown": "Bruit doux"

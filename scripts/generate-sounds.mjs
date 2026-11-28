@@ -1,6 +1,7 @@
 // Generates the focus timer's sounds as small mono WAV files in assets/sounds/:
-// two end-of-session cues (a soft chime and a bell) and three seamless ambience loops (rain,
-// waves, brown noise). Everything is synthesised here, so there are no licences to track.
+// two end-of-session cues (a soft chime and a bell), three seamless ambience loops (rain,
+// waves, brown noise) and one music loop (calm keys). Everything is synthesised here, so there
+// are no licences to track.
 // Run: npm run sounds
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -88,4 +89,29 @@ const waves = Array.from({ length: N }, (_, i) => {
   return low * swell;
 });
 writeFileSync(join(out, 'waves.wav'), wav(normalise(seamless(waves), 0.4)));
+
+// Music: calm keys. Four slow chords (Cmaj7, Am7, Fmaj7, G6), three seconds each, played as a
+// soft electric piano, with a quiet arpeggio on top. 12 seconds, seamless.
+const midi = (note) => 440 * Math.pow(2, (note - 69) / 12);
+const CHORD = 3;
+const LOOP = 4 * CHORD;
+const keys = new Array(LOOP * RATE).fill(0);
+const addNote = (startSeconds, note, amp, decay, length = 2.8) => {
+  const f = midi(note);
+  const start = Math.floor(startSeconds * RATE);
+  const n = Math.floor(length * RATE);
+  for (let i = 0; i < n; i++) {
+    const t = i / RATE;
+    const env = Math.min(1, t / 0.02) * Math.exp(-t / decay) * Math.min(1, (length - t) / 0.3);
+    const tone = Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(4 * Math.PI * f * t) + 0.08 * Math.sin(6 * Math.PI * f * t);
+    keys[(start + i) % keys.length] += amp * env * tone;  // wraps, so the last chord rings into the first
+  }
+};
+const chords = [[48, 55, 59, 64], [45, 52, 55, 60], [41, 48, 52, 57], [43, 50, 52, 59]];
+chords.forEach((chord, c) => {
+  chord.forEach((note) => addNote(c * CHORD, note, 0.22, 1.6));
+  // Arpeggio: the chord's upper notes an octave up, one every half second, softly.
+  [chord[1], chord[2], chord[3], chord[2], chord[3], chord[1]].forEach((note, k) => addNote(c * CHORD + 0.5 * k, note + 12, 0.07, 0.6, 1.2));
+});
+writeFileSync(join(out, 'keys.wav'), wav(normalise(keys, 0.45)));
 console.log('sounds written to', out);

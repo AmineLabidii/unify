@@ -291,7 +291,7 @@ function Settings({
       <Stepper label={t('study.focus.longLength')} value={value.longBreak} min={5} max={60} step={5} format={minutes} onChange={(longBreak) => set({ longBreak })} />
       <Stepper label={t('study.focus.rounds')} value={value.rounds} min={2} max={8} format={(n) => t('study.focus.roundsValue', { count: n })} onChange={(rounds) => set({ rounds })} />
       <Chips<Sound> label={t('study.focus.sound')} value={value.sound} options={['chime', 'bell', 'none']} word={(v) => tx(t, `study.focus.sounds.${v}`)} onChange={(sound) => set({ sound })} />
-      <Chips<Ambience> label={t('study.focus.ambience')} value={value.ambience} options={['none', 'rain', 'waves', 'brown']} word={(v) => tx(t, `study.focus.ambiences.${v}`)} onChange={(ambience) => set({ ambience })} />
+      <Chips<Ambience> label={t('study.focus.ambience')} value={value.ambience} options={['none', 'keys', 'rain', 'waves', 'brown']} word={(v) => tx(t, `study.focus.ambiences.${v}`)} onChange={(ambience) => set({ ambience })} />
       <Chips<Background> label={t('study.focus.background')} value={value.background} options={['grove', 'sea', 'dusk', 'paper']} word={(v) => tx(t, `study.focus.backgrounds.${v}`)} onChange={(background) => set({ background })} />
       {saved ? <Notice tone="success">{t('study.focus.saved')}</Notice> : null}
       <Button label={t('study.focus.save')} fullWidth loading={saving} onPress={onSave} />

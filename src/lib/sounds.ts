@@ -10,4 +10,5 @@ export const AMBIENCE: Record<Exclude<Ambience, 'none'>, number> = {
   rain: require('../../assets/sounds/rain.wav'),
   waves: require('../../assets/sounds/waves.wav'),
   brown: require('../../assets/sounds/brown.wav'),
+  keys: require('../../assets/sounds/keys.wav'),
 };

@@ -70,6 +70,8 @@ check('when the last member leaves, the group goes', r.rows[0].n === 0, JSON.str
 // Focus timer
 r = await user('student_1', "insert into pomodoro_prefs (focus_minutes, ambience, background) values (50, 'rain', 'sea')");
 check('a student saves focus settings', !r.error, r.error);
+r = await user('student_1', "update pomodoro_prefs set ambience = 'keys' returning ambience");
+check('…including the calm keys music', value(r, 'ambience') === 'keys', JSON.stringify(r));
 r = await user('student_1', 'update pomodoro_prefs set focus_minutes = 95');
 check('settings stay in range', r.error?.includes('check constraint'), r.error);
 r = await user('student_2', 'select count(*)::int as n from pomodoro_prefs');
