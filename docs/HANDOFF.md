@@ -49,7 +49,8 @@ Work top to bottom. Each item says where to look.
    - [x] Admin moderation: Reports tab → Moderation → **Lost and found** and **Shared folders**, each with Remove and a required reason (audited). Removing a shared folder also deletes its files (new Storage rule "Admins delete files at their university" in the study migration).
    - [ ] The anonymous campus-trends card (`campus_wellbeing()`) only if the owner says yes (open question).
    - [ ] Server-side admin two-step check (see "Milestone 2 progress" → follow-up), once a real token shows the `fva` claim.
-   - [ ] App icon and splash check, `eas.json` for store builds, `npm run export:web` check.
+   - [x] Builds: icons and splash are set in `app.json`; `eas.json` has `preview` (internal APK) and `production` profiles; the audio plugin asks for no microphone and no background audio; `npm run export:web` passes. To build: `npx eas-cli login`, `npx eas-cli init`, set the `EXPO_PUBLIC_*` values with `eas env:create` for each environment, then `npx eas-cli build --profile preview`.
+   - [ ] Optional: a notification when a focus session ends while the app is in the background (`expo-notifications`); today the end sound plays only while the timer is open.
    - [ ] **End-to-end with real keys** (needs the owner's public values; secret keys go into their local `.env` and Supabase secrets, never into chat): sign-up → approval → invitation → check-in → sharing → flag → outreach → booking; a club posts an event, a student follows and sees it on Home; a file upload and download.
    - [ ] Final README and handover.
 
