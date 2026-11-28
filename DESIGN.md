@@ -252,7 +252,7 @@ The label is always visible above the field. 56 px tall, 1.5 px `outline` border
 - The Announcements tab is labelled "News" on the narrow bar and "Announcements" on the rail. Screen readers always hear "Announcements".
 
 ### Segmented control
-A `surface-2` track with the selected option raised in white. Used for theme, language and the announcement streams. Exposed as a radio group.
+A `surface-2` track with the selected option raised in white. Used for theme, language, the announcement streams, Campus and Study sections, and form choices. Exposed as a radio group. An option whose label won't fit on a phone gives a `shortLabel` (shown below 600 px); screen readers always hear the full label.
 
 ### Week strip (signature)
 The deep green band on Home and Health: a title, a caption, seven rounded tiles for Monday to Sunday, and one action (Check in, or Open Health). A day with a check-in becomes a framed tile glazed in its mood colour; open days stay translucent; today is outlined until it is filled. The trends view grows the same tiles into a month mosaic.
@@ -265,6 +265,20 @@ The month (or week, or a case's four weeks) as rounded tiles: a day with a check
 
 ### Welcome mosaic (signature)
 Soft tiles on the green band. Five white tiles carry the five sections' icons, and the Health tile is the warm one. On wide screens it becomes a panel on the start side of every auth screen.
+
+### Posts and events
+A post row leads with a 44 px tile: the flag's icon for administration posts (Important is pomegranate with a warning sign, Opportunity leaf green with a sparkle, Deadline honey with an hourglass, Info sea blue), the category's icon for club posts. Then the title, the club or "Administration", and for events only the start time, so the row never wraps into a third line. Flags and categories are tags with a word as well as a colour. The post page puts the event's when, where and sign-up link in a framed block above the body. Hidden posts show their author why, in a notice.
+
+### Campus rows
+Lost and found and reports share one row shape: a 44 px tile with the category or kind icon, the title, and a caption line with the place and date. Report status is a tag (open in sea blue, in progress in honey, resolved in leaf green, closed in neutral), and the staff note sits in a framed block on the report page.
+
+### Study
+- **Folders:** green folder tile for shared, grey lock tile for private, then the name, the tags (Shared or Private, Yours), and "course, date" on its own line.
+- **Files:** a file-type icon, the name, size and date; Open (soft green) and Download (ghost) on one line, and for the owner a red bin at the end of the name row.
+- **Focus timer:** a full-screen field in the chosen background (Grove is the band green, Sea and Dusk come from `palette.focus`, Paper is the ground) with a 2-colour ring that empties as time passes, round tiles (done ones filled, the current one outlined), and three round controls. Media controls keep their order and don't mirror in Arabic.
+
+### Destructive actions
+Every delete starts as a red outline button (`danger`) and asks once in place before it acts. Small inline deletes (a file in a list) are a 44 px red bin with a label for screen readers.
 
 ## Do's and Don'ts
 

@@ -10,8 +10,8 @@ every milestone: status, decisions, gotchas, next steps.
 | 1. Skeleton (Expo on web + phone, Clerk login, role routing, i18n/RTL shell, design system, five tabs) | **Built, waiting for the owner's approval.** Verified on the web in a real browser. Not yet run against real Clerk/Supabase keys or on a phone in Expo Go. |
 | 2. Trust layer | **Built** (the owner said to keep going). Not yet run against real keys. See "Milestone 2 progress" below. |
 | 3. Health core | **Built** (the owner said to keep going until the session limit). Verified in the dev preview and with 106 database tests; not yet run against real keys. See "Milestone 3 progress" below. |
-| 4. Other tabs on the real backend | **Built in the dev preview:** Announcements (two streams, clubs, following, moderation, admin news), Campus (lost and found, maintenance reports), Study (shared and private folders, study groups, focus timer). 264 database tests pass. Polish and docs are left; see "Next steps". |
-| 5. Finish (a11y pass, full AR/FR, seed data, README, handover) | Not started. See "Next steps". |
+| 4. Other tabs on the real backend | **Built** and checked in the dev preview: Announcements (two streams, clubs, following, moderation, admin news), Campus (lost and found, maintenance reports), Study (shared and private folders, study groups, focus timer). 264 database tests pass. Not yet run against real keys. |
+| 5. Finish (a11y pass, full AR/FR, seed data, README, handover) | **In progress.** See "Next steps" → 5. |
 
 **Working rule:** the brief says to stop for approval after each milestone, but the owner has
 since said to keep working without stopping, until the session's limit. Commit and push after
@@ -40,7 +40,7 @@ Work top to bottom. Each item says where to look.
    - [x] `focus.tsx`: in round 1 the four round tiles look identical. Outline the current round's tile.
 2. [x] **Back button on deep links.** Opening a form directly (for example `/study/folder/new`) shows no back arrow, because the stack has nothing under it. Export the stack's anchor from every layout whose first screen is a list: `(student)/home`, `health`, `study`, `campus`, `announcements`; `admin/applications`, `people`, `news`, `reports`; `care/people`, `care/settings`; `club`. Expo Router 58 reads it in `node_modules/expo-router/build/layoutAnchor.js`; check there whether the key is `unstable_settings.initialRouteName` or `anchor`. Done with `unstable_settings = { anchor: 'index' }` (Expo Router 58 warns on `initialRouteName`).
 3. [x] Re-run the Study screenshots (phone and desktop, light and dark, English and Arabic) and fix what they show.
-4. [ ] **Milestone 4 wrap-up:** tick the list in "Milestone 4 progress", README status, DESIGN.md notes for posts, campus and study. Commit and push.
+4. [x] **Milestone 4 wrap-up:** the list in "Milestone 4 progress", README status, DESIGN.md notes for posts, campus rows, Study and destructive actions.
 5. **Milestone 5 (Finish):**
    - [ ] Accessibility pass on every screen: roles and labels for VoiceOver/TalkBack, focus order, 44 px touch targets, reduced motion, and the largest text size at 390 px wide. Use the checklist in the ui-ux-pro-max skill (`references/pro-rules.md`).
    - [ ] French and Arabic: review every string (French and Arabic were written alongside English; the Arabic plural of "days" in the care strings is simplified), then look at every screen in Arabic for RTL mistakes.
