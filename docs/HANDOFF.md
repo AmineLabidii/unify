@@ -10,12 +10,46 @@ every milestone: status, decisions, gotchas, next steps.
 | 1. Skeleton (Expo on web + phone, Clerk login, role routing, i18n/RTL shell, design system, five tabs) | **Built, waiting for the owner's approval.** Verified on the web in a real browser. Not yet run against real Clerk/Supabase keys or on a phone in Expo Go. |
 | 2. Trust layer | **Built** (the owner said to keep going). Not yet run against real keys. See "Milestone 2 progress" below. |
 | 3. Health core | **Built** (the owner said to keep going until the session limit). Verified in the dev preview and with 106 database tests; not yet run against real keys. See "Milestone 3 progress" below. |
-| 4. Other tabs on the real backend | Not started. |
-| 5. Finish (a11y pass, full AR/FR, seed data, README, handover) | Not started. |
+| 4. Other tabs on the real backend | **Built in the dev preview:** Announcements (two streams, clubs, following, moderation, admin news), Campus (lost and found, maintenance reports), Study (shared and private folders, study groups, focus timer). 264 database tests pass. Polish and docs are left; see "Next steps". |
+| 5. Finish (a11y pass, full AR/FR, seed data, README, handover) | Not started. See "Next steps". |
 
-**Working rule from the brief:** after each milestone, stop and summarize for approval before
-starting the next. Ask the owner for environment values when a milestone needs them. When
-something is ambiguous, make the reasonable choice, state it, and continue.
+**Working rule:** the brief says to stop for approval after each milestone, but the owner has
+since said to keep working without stopping, until the session's limit. Commit and push after
+every finished step, and keep "Next steps" below current in the same commit (tick what's done,
+add what you found), so the next session can start from wherever you stop. Ask the owner for
+environment values only when a step needs them. When something is ambiguous, make the
+reasonable choice, state it, and continue.
+
+**Pushing:** the Claude GitHub app on the owner's account must have access to
+`AmineLabidii/unify` (GitHub → Settings → Applications → Installed GitHub Apps → Claude →
+Configure → Repository access). Without it, the git proxy answers 403; then make a bundle
+(`git bundle create unify.bundle --all`) and send it to the owner with the push commands.
+
+## Next steps (in order)
+
+Work top to bottom. Each item says where to look.
+
+1. **Study polish** (found in the screenshot review on 2026-11-28, `src/app/(student)/study/`):
+   - [ ] `folder/[id].tsx`: the folder name shows twice (header and page title). Keep the page title; give the header the section name (`study.resources.title`).
+   - [ ] `components/study/StudyRows.tsx` → `FileRow`: Open / Download / Delete wrap onto two lines at 390 px, and Delete is green. Make Delete a red icon button at the end of the file's name row; keep Open and Download on one line.
+   - [ ] `folder/[id].tsx`: "Delete this folder" is a green ghost button. Make it red (destructive), still quiet.
+   - [ ] `groups/new.tsx`: the third "How you meet" segment ("In person and online") is cut off on phones. Give it a `shortLabel` ("Both", "Les deux", "كلاهما").
+   - [ ] `index.tsx` focus card: "25 min focus, 5 min break" wraps beside the button on phones. Put the button under the text on narrow screens.
+   - [ ] `index.tsx` → `GroupCard`: a full group the student hasn't joined shows a faded Join button. Hide it; the "Full" tag already says so.
+   - [ ] `FolderRow`: the tags and the "course, date" line wrap differently from row to row. Keep the tags on one line and "course, date" on its own line.
+   - [ ] `focus.tsx`: in round 1 the four round tiles look identical. Outline the current round's tile.
+2. [ ] **Back button on deep links.** Opening a form directly (for example `/study/folder/new`) shows no back arrow, because the stack has nothing under it. Export the stack's anchor from every layout whose first screen is a list: `(student)/home`, `health`, `study`, `campus`, `announcements`; `admin/applications`, `people`, `news`, `reports`; `care/people`, `care/settings`; `club`. Expo Router 58 reads it in `node_modules/expo-router/build/layoutAnchor.js`; check there whether the key is `unstable_settings.initialRouteName` or `anchor`. Verify in the browser.
+3. [ ] Re-run the Study screenshots (phone and desktop, light and dark, English and Arabic) and fix what they show.
+4. [ ] **Milestone 4 wrap-up:** tick the list in "Milestone 4 progress", README status, DESIGN.md notes for posts, campus and study. Commit and push.
+5. **Milestone 5 (Finish):**
+   - [ ] Accessibility pass on every screen: roles and labels for VoiceOver/TalkBack, focus order, 44 px touch targets, reduced motion, and the largest text size at 390 px wide. Use the checklist in the ui-ux-pro-max skill (`references/pro-rules.md`).
+   - [ ] French and Arabic: review every string (French and Arabic were written alongside English; the Arabic plural of "days" in the care strings is simplified), then look at every screen in Arabic for RTL mistakes.
+   - [ ] Demo seed: `supabase/seed.sql` with one demo university, clubs, posts, events, lost items, reports, folders and study groups, plus how to create demo users in Clerk. Document it in SETUP.
+   - [ ] Admin: a "Remove shared folder" action (the `remove_resource_folder` RPC exists and is tested). The anonymous campus-trends card (`campus_wellbeing()`) only if the owner says yes (open question).
+   - [ ] Server-side admin two-step check (see "Milestone 2 progress" → follow-up), once a real token shows the `fva` claim.
+   - [ ] App icon and splash check, `eas.json` for store builds, `npm run export:web` check.
+   - [ ] **End-to-end with real keys** (needs the owner's public values; secret keys go into their local `.env` and Supabase secrets, never into chat): sign-up → approval → invitation → check-in → sharing → flag → outreach → booking; a club posts an event, a student follows and sees it on Home; a file upload and download.
+   - [ ] Final README and handover.
 
 ## Read before you change anything
 
@@ -40,6 +74,7 @@ npm run typecheck        # tsc --noEmit (keep it clean)
 npm run test:db          # runs every migration in an in-process Postgres and tests RLS
 npm run check:contrast   # WCAG AA for every palette pairing, both themes
 npm run icons            # regenerates app icons from the mark
+npm run sounds           # regenerates the focus-timer sounds in assets/sounds/
 npm run db:seed          # adds a university + email domains from .env (service-role key)
 npm run export:web       # static web build in dist/ (any static host, with SPA fallback)
 ```
@@ -69,6 +104,13 @@ to preview the real screens. Production builds ignore it.
 18. **Sharing asks for the name the psychologist will see** (the brief: "will see your name"), since student sign-up doesn't collect one. Psychologists also get the university email, so they can reach out outside the app.
 19. **"Assigned psychologist"** = the psychologist who takes the case (or reaches out first). Unassigned cases are visible to every psychologist of the university; taken ones only to their owner.
 20. **Turning sharing off:** open cases close (reason `sharing_off`), summaries are erased, unanswered offers are withdrawn, and the student leaves every psychologist's list. A chat the student already booked stays booked; either side can cancel it.
+21. **One `announcements` table with two streams.** Administration posts carry a flag (Important, Opportunity, Deadline, Info); club posts carry a category (hackathon, competition, workshop, show, talk, other) and can be events (start, end, place, sign-up link). Moderation happens after publishing, as the brief says: posts appear at once, admins hide one with a reason (audited), and the author sees why.
+22. **Following:** students follow clubs (`club_follows`). The "Following" stream shows followed clubs' posts; Home's "Coming up" lists upcoming events, followed clubs first.
+23. **Lost and found has no photos yet.** A post has a title, description, place and a contact line. Photos need Storage plus moderation of images; left for the owner to decide (open question).
+24. **Maintenance reports** go open → in progress → resolved or closed, with a staff note the reporter can read. The university's admins handle them, so the owner's console has no Reports tab.
+25. **Study files live in the private Storage bucket `resources`** at `<university>/<folder>/<time>-<file name>`, at most 50 MB. Storage policies mirror the folder's rules, and files open through signed links that last an hour. The bucket and its policies are created by the study migration (skipped where Supabase Storage doesn't exist, as in the tests).
+26. **Study groups:** anyone at the university can browse them; the contact line (a chat link, a room) is shown only to members. When the last member leaves, the group is deleted.
+27. **Focus-timer sounds are generated** by `scripts/generate-sounds.mjs` (a chime, a bell, rain, waves and soft brown noise), so there are no licences to track. The timer counts down to a clock time, so it stays right if the phone sleeps; the screen stays awake while it runs; each person's settings are saved in `pomodoro_prefs`.
 
 ## Gotchas found the hard way
 
@@ -85,7 +127,10 @@ to preview the real screens. Production builds ignore it.
 - **NativeWind classes don't reach `Animated.View`** from Reanimated. Put layout classes on a plain `View` around it and style the animated view with `style` (see `WeekStrip.tsx` → `BandTile`).
 - **i18n keys can't contain dots** (i18next splits on them). Database actions like `flag.viewed` map to keys like `flag_viewed`.
 - **In PL/pgSQL, `text_array || 'mood'` is read as array concatenation** and fails; use `array_append()`.
-- **Browser checks:** start `CI=1 EXPO_OFFLINE=1 npx expo start --web` once in the background and point Playwright at it; the first page load can take a while, so wait until the page has text before acting. CI mode doesn't reload, so restart the server after code changes. RN Web exposes tab-bar items with role `tab`.
+- **Browser checks:** start `CI=1 EXPO_OFFLINE=1 npx expo start --web` once in the background and point Playwright at it; the first page load can take a while, so wait until the page has text before acting. CI mode doesn't reload, so restart the server after code changes. RN Web exposes tab-bar items with role `tab`. Playwright matches accessible names by substring: use `exact=True` ("Start" also matches "Start over").
+- **RLS and `insert … returning`:** the new row must also pass a SELECT policy. A SELECT policy that calls a function which queries the same table can't see the new row yet, so write the column checks inline in the policy (see `resource_folders`, `study_groups`).
+- **Subqueries inside a policy are filtered by the other table's RLS.** If the other table hides the rows, the policy quietly fails.
+- **A `*.preview.ts` file may only `import type` from its main module.** A value import makes a require cycle, and the web bundle crashes with "Cannot access … before initialization".
 
 ## What's in the repo
 
@@ -95,16 +140,22 @@ src/app/                      Expo Router routes
   index.tsx                   the gate: session + profile → role home, or an explanation
   (auth)/                     welcome, sign-in, sign-up, verify-email (signed-out only)
   (student)/                  five tabs: home (+settings), health (+trends, sharing, support,
-                              outreach/[id]), study, campus, announcements
+                              outreach/[id]), study (+folder/[id], folder/new, groups/new, focus),
+                              campus (+item/[id], post, report/new, report/[id]),
+                              announcements (+[id], clubs, club/[id])
   check-in.tsx                the daily check-in (full screen, students only)
   apply/                      club and administration applications (signed out)
-  admin/                      admin and owner console (applications, people, universities, audit)
+  admin/                      admin and owner console (applications, people, news, reports,
+                              universities, audit)
   care/                       psychologists: people (+case, reach), chats, rule, settings (+service)
-  club/                       club studio (posting arrives in milestone 4)
+  club/                       club studio: its posts, compose, edit
   not-eligible.tsx, account-status.tsx, +not-found.tsx
 src/lib/
   auth/                       the auth facade (index.ts) + Clerk implementation + dev preview
   health.ts, care.ts          Health data for students and psychologists (+ *.preview.ts stand-ins)
+  announcements.ts            posts, clubs, following, moderation (+ preview)
+  campus.ts                   lost and found, maintenance reports (+ preview)
+  study.ts, sounds.ts         folders, files, study groups, focus-timer settings and sounds (+ preview)
   days.ts                     calendar days as YYYY-MM-DD in the device's time zone
   supabase.ts                 one client; sends the Clerk token on every request
   profile.ts                  useProfile(): ensure_my_profile RPC, typed errors
@@ -114,10 +165,13 @@ src/i18n/                     i18next setup, LanguageProvider (RTL), locales/en|
 src/components/               ui/ (Text, Button, TextField, Segmented, ListRow, Notice…),
                               layout/, navigation/ (TabBar: bottom bar + rail), brand/ (Logo, Mosaic),
                               health/ (WeekStrip, LevelOption, MonthMosaic, TrendChart, scales),
+                              posts/ (PostRow, PostDetail, PostComposer, FollowButton…),
+                              campus/ (CampusRows), study/ (StudyRows),
                               care/, admin/, auth/, area/, settings/, system/
 supabase/migrations/          SQL migrations (run in order)
 supabase/tests/               PGlite harness + RLS tests (npm run test:db)
-scripts/                      seed-university, generate-icons, check-contrast
+scripts/                      seed-university, generate-icons, generate-sounds, check-contrast
+assets/sounds/                generated focus-timer sounds (npm run sounds)
 docs/                         BRIEF, SETUP, HANDOFF
 ```
 
@@ -159,6 +213,17 @@ How an approved account gets its role: approval creates an `account_invitations`
 **Verified for milestone 3:** `npm run typecheck` clean; `npm run test:db` 185/185 (20 foundation, 38 trust, 21 owner, 106 health); `npm run check:contrast` passes, including the label on every mood colour. In the dev preview, checked in Chrome with Playwright at 390×844 and 1440×900, light and dark, English and Arabic (RTL): the whole check-in (each step, the tile landing, the done screen), Health, trends by week and month, sharing, "Need to talk?", booking a time, Home, and the psychologist's People, case, reach out, Chats, Rule and Service details. No console errors.
 
 **How the threshold works:** within the last `window_days` days (default 7), a sharing student appears when any enabled condition is met: mood at or below `mood_at_most` (default "Low") on at least `mood_days` days (4), sleep at or below `sleep_at_most` ("Restless") on at least 5 days, or stress at or above `stress_at_least` ("Very stressed") on at least 5 days. After a psychologist closes a case, the same student can't reappear for `cooldown_days` (14). These are the brief's "sensible placeholders"; psychologists change them in the Rule tab, and changes apply from each student's next check-in.
+
+## Milestone 4 progress
+
+- [x] **Announcements** (`20261130000100_announcements.sql`, 34 tests): the two streams with flags and categories, events with time, place and sign-up link, clubs and following, post-moderation (hide with a reason, audited). Students: News tab (Administration / Clubs / Following), post page, club directory and club pages. Clubs: a studio at `/club` (their posts, compose with preview, edit, delete, club description). Admins: a News tab (their posts, moderation of club posts).
+- [x] **Campus** (`20261130000200_campus.sql`, 23 tests): Lost and found (lost or found, place, contact, mark resolved; admins can remove a post with a reason) and maintenance reports (category, place, description; status and staff note from the admins' Reports tab).
+- [x] **Study** (`20261130000300_study.sql`, 22 tests): private and shared folders with upload, open, download and delete (Storage bucket `resources`); the study-group finder (start, join, leave, members-only contact); the focus timer (lengths, rounds, end sound, background sound, four backgrounds, saved per person).
+- [x] Home: important posts, upcoming events (followed clubs first) and the student's open reports.
+- [x] English, French and Arabic strings for all of the above.
+- [ ] The polish items in "Next steps" 1–3.
+
+**Verified for milestone 4 so far:** `npm run typecheck` clean; `npm run test:db` 264/264 (20 foundation, 38 trust, 21 owner, 106 health, 34 announcements, 23 campus, 22 study); in the dev preview, checked in Chrome with Playwright at 390 px and 1440 px, light and dark, English and Arabic, for News, club pages, the club studio, admin news and moderation, Campus, admin reports and Study. No console errors.
 
 ## Owner additions after milestone 1 (2026-11-28)
 
@@ -206,3 +271,5 @@ milestone 2 (account types) and milestone 4 (posting, following), as below.
 - Default threshold values for psychologists to start from (milestone 3). Placeholders are in place (see "How the threshold works"); send real ones if the university has them.
 - The university's wellbeing service details (name, place, hours, contact) to pre-fill, if psychologists shouldn't type them in themselves.
 - Should the administration get the anonymous campus trends (groups of 20+), and should that card be built? It's off by default and the care team controls the switch.
+- Lost and found: should posts take photos? It needs image moderation; today a post is text with a contact line.
+- Charts: the brief named victory-native; the app uses react-native-svg (decision 14). Confirm that's fine.

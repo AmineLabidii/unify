@@ -99,6 +99,14 @@ Health runs entirely in Postgres (migration `20261129000100_health_core.sql`, ap
 
 Admins never see anything about health. If the care team turns on "Anonymous campus trends", admins can read weekly averages for weeks with at least 20 students (the `campus_wellbeing()` function; there is no admin screen for it yet).
 
+## 10. News, Campus and Study (nothing to deploy)
+
+These run on the migrations from step 4 (`20261130000100_announcements.sql`, `…0200_campus.sql`, `…0300_study.sql`).
+
+- **File storage:** the study migration creates a private Storage bucket named `resources` (50 MB per file) and its access rules. Check in Supabase → Storage that the bucket exists. If you applied the migrations through a tool that skipped Storage, run the last block of `20261130000300_study.sql` again in the SQL editor.
+- **Clubs** appear once an approved club account signs in for the first time (step 7). Students follow them from News → Clubs.
+- **Focus-timer sounds** are already in `assets/sounds/`. To regenerate them: `npm run sounds`.
+
 ## Troubleshooting
 
 | You see | Fix |

@@ -1,37 +1,42 @@
 # Prompt for the next Claude session
 
-Paste this into a new Claude session (Claude Code or a cloud session) to continue exactly where the
-last one stopped. Edit the two bracketed parts first.
+Paste the text between the lines into a new Claude session (Claude Code, or a cloud session with
+the repo attached). It continues exactly where the last session stopped.
 
 ---
 
 I'm continuing a project that another Claude session started. Pick it up as if you were that
-session.
+session, with the same judgement and the same standards.
 
-**Repo:** https://github.com/AmineLabidii/unify (attach it with push access and clone it).
+**Repo:** https://github.com/AmineLabidii/unify. Attach it with push access, clone it, and work on `main`.
 
 **Read these first, in order, before writing any code:**
-1. `docs/HANDOFF.md`: status, decisions, gotchas, and the plan for the next milestones.
-2. `docs/BRIEF.md`: my original brief, word for word. It's the source of truth and wins over everything else.
-3. `PRODUCT.md`, `DESIGN.md` and `.impeccable/surfaces/src-app.md`: product truth, the design system, and the direction contract. New screens extend this visual world; don't invent a new one.
+1. `docs/HANDOFF.md`: the status, "Next steps (in order)", decisions, gotchas and repo map.
+2. `docs/BRIEF.md`: my original brief, word for word. It wins over everything else, except where I've changed my mind since (HANDOFF says where).
+3. `PRODUCT.md`, `DESIGN.md` and `.impeccable/surfaces/src-app.md`: product truth, the design system and the direction contract. New screens extend this visual world; don't invent a new one.
 
-**Where we are:** milestones 1 (skeleton) and 2 (trust layer) are built and pushed; `docs/HANDOFF.md` → Status says exactly where milestone 3 (health core) stands. [Write "I approve milestones 1 and 2", or list your feedback.]
-
-**What to do now:**
-1. `npm install`, then run `npm run typecheck`, `npm run test:db` and `npm run check:contrast` to confirm the baseline is green.
-2. Fix anything from my feedback first.
-3. Then continue with the first unfinished milestone in `docs/HANDOFF.md` → Status (milestone 3, health core, unless it says otherwise), following its plan and checklist. Club posting and following come in milestone 4; see `docs/BRIEF.md` → Owner additions.
+**Then:**
+1. `npm install`, then `npm run typecheck`, `npm run test:db` and `npm run check:contrast`. All three must be green before you change anything.
+2. Work through `docs/HANDOFF.md` → "Next steps (in order)" from the first unticked item, top to bottom.
+3. Don't stop to ask me to approve milestones. Keep going until your session's limit.
+4. After every finished step: run the three checks above, look at the changed screens in a real browser (below), then commit and push. In the same commit, tick the step in "Next steps" and add anything new you found, so the next session can start from wherever you stop.
+5. Before you stop, push. If pushing fails, make a bundle (`git bundle create unify.bundle --all`), send it to me and tell me the push commands.
 
 **Keep the brief's rules:**
-- Before UI work, load the skills the brief lists: taste-skill:design-taste-frontend, anthropic-skills:impeccable, anthropic-skills:ui-ux-pro-max, anthropic-skills:emil-design-eng, anthropic-skills:frontend-design, dataviz (health charts), and anthropic-skills:webapp-testing (check the web build in a real browser).
-- Stop after each milestone and summarize for my approval before starting the next.
-- At the end of each milestone, update `docs/HANDOFF.md` and this file, commit, and push to the repo.
-- If something is ambiguous, make the reasonable choice, state it, and continue.
-- Ask me for environment values when a milestone needs them. Public values (Clerk publishable key, Supabase URL, Supabase anon key) are fine to give you. Secret keys go into my local `.env` and into Supabase Edge Function secrets, not into chat.
+- Before UI work, load these skills: taste-skill:design-taste-frontend, anthropic-skills:impeccable, anthropic-skills:ui-ux-pro-max, anthropic-skills:emil-design-eng, anthropic-skills:frontend-design, dataviz (any chart), and anthropic-skills:webapp-testing (checking the web build).
+- Warm, green primary with the bitter-orange accent, no emoji, WCAG AA, full RTL, dynamic type.
+- Health privacy is absolute: admins never see health data. Any change near health needs a database test proving it.
+- When something is ambiguous, make the reasonable choice, state it, and continue.
+- Ask me for environment values only when a step needs them. Public values (Clerk publishable key, Supabase URL, Supabase anon key) are fine in chat. Secret keys go into my local `.env` and into Supabase Edge Function secrets, never into chat.
+
+**Checking screens in a browser (no keys needed):**
+- Put `EXPO_PUBLIC_DEV_PREVIEW_ROLE=student` in `.env` (or `admin`, `psychologist`, `club`, `owner`, `signed-out`). Each domain has an in-memory `*.preview.ts` stand-in.
+- Start `CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081` in the background. It doesn't hot-reload, so restart it after code changes.
+- With Playwright, wait until `document.body.innerText.length > 40` before acting, use tall viewports instead of `full_page`, and check 390 px and 1440 px, light and dark (`localStorage['unify.theme']`), English and Arabic (`localStorage['unify.language']`). Report console errors.
 
 **Environment notes:**
-- A cloud workspace can usually reach npm and GitHub but **not** Supabase or Clerk, so it can't apply migrations or deploy Edge Functions itself. Give me the exact steps (SQL editor or `npx supabase db push`) or, if the session is linked to my computer, run them there.
+- A cloud workspace can usually reach npm and GitHub but **not** Supabase or Clerk, so it can't apply migrations or deploy Edge Functions. Give me the exact steps (SQL editor or `npx supabase db push`), or run them on my computer if the session is linked to it.
 - Use `EXPO_OFFLINE=1 npx expo install …` if `expo install` fails on the network.
-- To preview screens without keys: `EXPO_PUBLIC_DEV_PREVIEW_ROLE=student` (or `signed-out`) in `.env`.
+- After adding routes, start the dev server once so the typed routes regenerate before `npm run typecheck`.
 
-[Optional: paste your public keys here: EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY, EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY, plus UNIVERSITY_EMAIL_DOMAINS.]
+---

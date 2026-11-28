@@ -9,7 +9,7 @@ Health is a short daily check-in that stays private by default. A university psy
 a student only if that student opted in and their own check-ins cross a threshold the
 psychologist set. Nothing ever diagnoses or labels anyone, and admins never see health data.
 
-> **Status:** milestones 1 (skeleton), 2 (trust layer) and 3 (health core) are built and waiting for review. See `docs/HANDOFF.md`.
+> **Status:** milestones 1 (skeleton), 2 (trust layer) and 3 (health core) are built; milestone 4 (News, Campus, Study) is built in the dev preview and being polished. Milestone 5 (finish) is next.
 > See [docs/HANDOFF.md](docs/HANDOFF.md) for exactly where things stand and what's next.
 
 ## Quick start
