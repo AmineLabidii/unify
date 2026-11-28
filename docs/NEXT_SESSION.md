@@ -20,7 +20,7 @@ session, with the same judgement and the same standards.
 2. Work through `docs/HANDOFF.md` → "Next steps (in order)" from the first unticked item, top to bottom.
 3. Don't stop to ask me to approve milestones. Keep going until your session's limit.
 4. After every finished step: run the four checks above, look at the changed screens in a real browser (below) and run `python3 scripts/a11y-scan.py <role>` for the roles you touched, then commit and push. In the same commit, tick the step in "Next steps" and add anything new you found, so the next session can start from wherever you stop.
-5. Before you stop, push. If pushing fails, make a bundle (`git bundle create unify.bundle --all`), send it to me and tell me the push commands.
+5. Before you stop, push. If pushing fails, make a bundle (`git bundle create unify.bundle main`), send it to me and tell me the push commands.
 
 **Keep the brief's rules:**
 - Before UI work, load these skills: taste-skill:design-taste-frontend, anthropic-skills:impeccable, anthropic-skills:ui-ux-pro-max, anthropic-skills:emil-design-eng, anthropic-skills:frontend-design, dataviz (any chart), and anthropic-skills:webapp-testing (checking the web build).
