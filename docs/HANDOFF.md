@@ -45,7 +45,7 @@ Work top to bottom. Each item says where to look.
    - [x] Accessibility pass, automated part: `scripts/a11y-scan.py` (axe-core, WCAG 2.2 A and AA) is clean for every screen of every role, and nothing overflows at 320 px in English, French or Arabic. See "Accessibility" below.
    - [ ] Accessibility pass, by hand: VoiceOver and TalkBack on a real phone (reading order, the adjustable steppers, the check-in), the largest OS text size, and Reduce Motion. Needs a device; do it with the real-key run.
    - [ ] French and Arabic: review every string (French and Arabic were written alongside English; the Arabic plural of "days" in the care strings is simplified), then look at every screen in Arabic for RTL mistakes.
-   - [ ] Demo seed: `supabase/seed.sql` with one demo university, clubs, posts, events, lost items, reports, folders and study groups, plus how to create demo users in Clerk. Document it in SETUP.
+   - [x] Demo seed: `supabase/seed/demo.sql` and `remove-demo.sql` (25 checks in `supabase/tests/seed.test.mjs`), documented in SETUP step 11. No shared folders are seeded, because files need real Storage objects; add some by hand in a demo.
    - [ ] Admin: a "Remove shared folder" action (the `remove_resource_folder` RPC exists and is tested). The anonymous campus-trends card (`campus_wellbeing()`) only if the owner says yes (open question).
    - [ ] Server-side admin two-step check (see "Milestone 2 progress" → follow-up), once a real token shows the `fva` claim.
    - [ ] App icon and splash check, `eas.json` for store builds, `npm run export:web` check.
@@ -171,6 +171,7 @@ src/components/               ui/ (Text, Button, TextField, Segmented, ListRow, 
                               care/, admin/, auth/, area/, settings/, system/
 supabase/migrations/          SQL migrations (run in order)
 supabase/tests/               PGlite harness + RLS tests (npm run test:db)
+supabase/seed/                demo.sql and remove-demo.sql (SETUP step 11)
 scripts/                      seed-university, generate-icons, generate-sounds, check-contrast
 assets/sounds/                generated focus-timer sounds (npm run sounds)
 docs/                         BRIEF, SETUP, HANDOFF

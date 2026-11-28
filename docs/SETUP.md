@@ -107,6 +107,16 @@ These run on the migrations from step 4 (`20261130000100_announcements.sql`, `�
 - **Clubs** appear once an approved club account signs in for the first time (step 7). Students follow them from News → Clubs.
 - **Focus-timer sounds** are already in `assets/sounds/`. To regenerate them: `npm run sounds`.
 
+## 11. Demo data (optional, for a presentation)
+
+`supabase/seed/demo.sql` creates **Demo University of Tunis** with everything a demo needs: administration news (one post per flag), four clubs with upcoming events, lost-and-found posts, maintenance reports, study groups, and three students who share their check-ins. Two of them had a hard week, so a psychologist at the demo university sees them by name. Everything is fictional, and the seeded people can't sign in.
+
+1. In Supabase → SQL editor, paste `supabase/seed/demo.sql` and run it.
+2. Sign up to the demo university with any `@example.org` address (student). With a Clerk **development** instance, use test addresses like `amira+clerk_test@example.org`: Clerk sends no email and the code is always `424242`.
+3. For the staff side, invite yourself from the admin console with a `@staff.example.org` address (for example `care+clerk_test@staff.example.org` as a psychologist), or make the first admin with `npm run owner:invite` (step 8).
+
+To start over, or to take the demo out, run `supabase/seed/remove-demo.sql`. It removes everything seeded, including follows, group memberships and messages that real accounts made with seeded ones. The demo university stays only if real accounts have joined it.
+
 ## Troubleshooting
 
 | You see | Fix |
