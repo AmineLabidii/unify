@@ -9,8 +9,18 @@ Health is a short daily check-in that stays private by default. A university psy
 a student only if that student opted in and their own check-ins cross a threshold the
 psychologist set. Nothing ever diagnoses or labels anyone, and admins never see health data.
 
-> **Status:** milestones 1 (skeleton), 2 (trust layer) and 3 (health core) are built; milestone 4 (News, Campus, Study) is built in the dev preview and being polished. Milestone 5 (finish) is next.
-> See [docs/HANDOFF.md](docs/HANDOFF.md) for exactly where things stand and what's next.
+> **Status:** milestones 1 to 4 are built and checked in the dev preview, and most of milestone 5
+> (accessibility, translations check, demo data, admin moderation, server-side two-step, build
+> profiles) is done. What's left needs real Clerk and Supabase keys, a phone, or the owner's
+> decision. See [docs/HANDOFF.md](docs/HANDOFF.md) → "Next steps".
+
+## What's inside
+
+- **Students:** a daily check-in (mood, sleep, stress) with private trends; opt-in sharing with the university's psychologists, in the brief's exact words; "Need to talk?" with emergency numbers; News from the administration and clubs (follow clubs, upcoming events on Home); Lost and found and maintenance reports; shared and private study folders, a study-group finder and a focus timer with sounds.
+- **Clubs:** a studio to post events (hackathons, competitions, workshops, shows, talks).
+- **Administration:** applications and invitations, accounts (pause, resume, close), news, moderation of club posts, lost-and-found posts and shared folders, maintenance reports, and the audit log. Two-step sign-in required. No health data, ever.
+- **Psychologists:** the students who share and meet the rule (which they set), by name; reach out with times to choose from; booked chats; private notes.
+- **Owner:** universities and their email domains, across the whole platform.
 
 ## Quick start
 
@@ -41,6 +51,9 @@ around the real screens without a backend. Development builds only.
 | `npm run typecheck` | TypeScript check |
 | `npm run test:db` | Runs the migrations in an in-process Postgres and tests the RLS policies |
 | `npm run check:contrast` | Checks every colour pairing against WCAG AA, light and dark |
+| `npm run check:i18n` | Checks French and Arabic against English (keys, variables, Arabic plurals) |
+| `python3 scripts/a11y-scan.py <role>` | axe-core accessibility scan of every screen of a role (dev preview) |
+| `npm run sounds` | Regenerates the focus-timer sounds |
 | `npm run db:seed` | Adds a university and its email domains from `.env` |
 | `npm run icons` | Regenerates the app icons from the logo mark |
 | `npm run export:web` | Static web build in `dist/` |
@@ -52,7 +65,7 @@ around the real screens without a backend. Development builds only.
 - `src/theme`: palette, tokens, theme provider, fonts
 - `src/i18n`: translations and RTL handling
 - `src/components`: the design system and shared pieces
-- `supabase/migrations`: the database, with tests in `supabase/tests`
+- `supabase/migrations`: the database, with tests in `supabase/tests` and demo data in `supabase/seed`
 - `docs/`: [BRIEF](docs/BRIEF.md) (the original brief), [SETUP](docs/SETUP.md), [HANDOFF](docs/HANDOFF.md)
 - `PRODUCT.md`, `DESIGN.md`: product truth and the design system
 
