@@ -12,7 +12,7 @@ One Expo codebase ships to iOS, Android and the web. One brand language across a
 
 ## Stack
 
-Brief-pinned: Expo (latest SDK, currently 58) + Expo Router + TypeScript, NativeWind, Clerk (`@clerk/expo`, the renamed `@clerk/clerk-expo`), Supabase (Postgres, Storage, RLS), i18next with expo-localization, victory-native for health charts. Auth calls sit behind one internal module so the provider can be swapped.
+Brief-pinned: Expo (latest SDK, currently 58) + Expo Router + TypeScript, NativeWind, Clerk (`@clerk/expo`, the renamed `@clerk/clerk-expo`), Supabase (Postgres, Storage, RLS), i18next with expo-localization, victory-native for health charts (built with react-native-svg instead, see docs/HANDOFF.md, decision 14). Auth calls sit behind one internal module so the provider can be swapped.
 
 ## Users
 

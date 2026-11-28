@@ -186,8 +186,13 @@ The strategy is committed but calm: neutral limestone grounds, with green owning
 - Light: `ground #F6F5F1` (app background), `surface #FFFFFF` (cards, bars), `surface-2 #EFEDE7` (tracks, pressed states), `line #E4E1D9` (hairlines), `outline #8F897E` (input borders, 3:1), and ink at three levels (`ink`, `ink-2`, `ink-3`).
 - Dark: warm olive-black `#121310` ground and `#1B1C18` surfaces. Greens lighten (`#5BBF86`) and carry dark text. Never pure black, never cold grey.
 
+### Data colour: mood
+- Health has exactly one data scale, mood, as a **diverging** scale: very low `#256583` → low `#77A6BC` → okay `#EFEAE2` → good `#FDB270` → great `#D27830` (dark theme: `#4EB8E9`, `#47768A`, `#3B3731`, `#90633C`, `#F49752`). Rainy sea blue for harder days, warm limestone for "okay", sunny zhar for good days.
+- Chosen and validated with the dataviz method (`palette.js → mood`): adjacent steps clear CVD ΔE 14.7 and normal-vision ΔE 16 on light, 18.3 and 20.9 on dark. Each fill has its own label ink (white or near-black), checked at 4.5:1.
+- On the green band the tiles are framed in `band-ink` and use the light steps inside the frame. Sleep and stress are never coloured; they are drawn as lines in `primary`.
+
 ### Named Rules
-- **One anchor.** Green is the only colour that fills large regions. Orange is a spark, at most one per view.
+- **One anchor.** Green is the only colour that fills large regions. Orange is a spark, at most one per view. (The mood scale is data, not decoration: it appears only where check-ins are shown.)
 - **Tint from the hue.** Secondary text on the green band uses `band-ink-2`, never grey.
 - **Arabic, French and English share every colour.** Nothing in the palette depends on reading direction.
 
@@ -250,7 +255,13 @@ The label is always visible above the field. 56 px tall, 1.5 px `outline` border
 A `surface-2` track with the selected option raised in white. Used for theme, language and the announcement streams. Exposed as a radio group.
 
 ### Week strip (signature)
-The deep green band on Home: a title, a privacy caption, and seven rounded tiles for Monday to Sunday. Today is outlined. In milestone 3 each tile fills with that day's check-in, and the trends view grows the same tiles into a month mosaic.
+The deep green band on Home and Health: a title, a caption, seven rounded tiles for Monday to Sunday, and one action (Check in, or Open Health). A day with a check-in becomes a framed tile glazed in its mood colour; open days stay translucent; today is outlined until it is filled. The trends view grows the same tiles into a month mosaic.
+
+### Check-in
+Full screen, one question per screen, three tiny progress pills. Each answer is a 64 px row: a 44 px tile with its glyph (mood is weather from rain to sun, sleep a battery, stress wind from a feather to a whirlwind), the word, and a radio mark. Mood tiles wear the mood colours, so students learn the scale where they choose it. Picking an answer moves on after a 260 ms beat; the next question slides in from the reading direction (240 ms, strong ease-out). The last answer saves, then today's tile drops into the week on the "gentle" spring with a success haptic. Harder days get a softer message and a "Need to talk?" button. No confetti, no streaks, no scores.
+
+### Mosaic calendar and trend charts
+The month (or week, or a case's four weeks) as rounded tiles: a day with a check-in is glazed in its mood colour with the date on it; a day without one is just its number. A legend of the five words sits underneath. Trends add three small line charts (mood, sleep, stress): hairline grid at 1, 3 and 5, a 2 px `primary` line that breaks where a day was missed, 8 px dots with a 2 px surface ring, the two end glyphs instead of axis words, and higher always meaning an easier day. Tap or hover finds the nearest day; a list view gives every value without the charts.
 
 ### Welcome mosaic (signature)
 Soft tiles on the green band. Five white tiles carry the five sections' icons, and the Health tile is the warm one. On wide screens it becomes a panel on the start side of every auth screen.
@@ -266,5 +277,6 @@ Soft tiles on the green band. Five white tiles carry the five sections' icons, a
 ### Don't:
 - Don't use emoji, gradients on text, glassmorphism, purple, or a coloured border-left on cards.
 - Don't add eyebrow or kicker labels above headings, or numbered section markers.
-- Don't diagnose or label students anywhere in copy. Health language is gentle and descriptive.
+- Don't diagnose or label students anywhere in copy. Health language is gentle and descriptive. Say "harder days", never "bad", "at risk" or "flagged" to a student.
+- Don't use faces for moods.
 - Don't use `left` and `right` in layout. Use `start` and `end`.

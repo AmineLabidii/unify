@@ -9,7 +9,7 @@ every milestone: status, decisions, gotchas, next steps.
 |---|---|
 | 1. Skeleton (Expo on web + phone, Clerk login, role routing, i18n/RTL shell, design system, five tabs) | **Built, waiting for the owner's approval.** Verified on the web in a real browser. Not yet run against real Clerk/Supabase keys or on a phone in Expo Go. |
 | 2. Trust layer | **Built** (the owner said to keep going). Not yet run against real keys. See "Milestone 2 progress" below. |
-| 3. Health core | Not started. Notes below. |
+| 3. Health core | **Built** (the owner said to keep going until the session limit). Verified in the dev preview and with 106 database tests; not yet run against real keys. See "Milestone 3 progress" below. |
 | 4. Other tabs on the real backend | Not started. |
 | 5. Finish (a11y pass, full AR/FR, seed data, README, handover) | Not started. |
 
@@ -62,6 +62,13 @@ to preview the real screens. Production builds ignore it.
 11. **Data fetching: TanStack Query.** The cache is cleared whenever the signed-in user changes.
 12. **Dates:** weeks start on Monday, and formatting goes through `Intl` with `en-GB`, `fr-TN` and `ar-TN` (Latin digits in Arabic, as in Tunisia).
 13. **Device language is the default**, then the saved choice. Strings missing in fr/ar fall back to English until milestone 5 fills them.
+14. **Health charts use react-native-svg directly, not victory-native.** Current victory-native draws with Skia, which needs CanvasKit (a multi-megabyte WebAssembly download) on the web, and the charts here are small (three small multiples and a mosaic). `src/components/health/TrendChart.tsx` and `MonthMosaic.tsx` follow the dataviz skill: one axis, higher always means an easier day (stress is flipped for the chart only), gaps where a day was missed, a hover/tap crosshair, and a list view as the table-view twin. **Tell the owner**, since the brief named victory-native.
+15. **Mood colours are a diverging scale** (rainy sea blue → warm limestone "okay" → sunny zhar orange), validated with the dataviz validator: adjacent CVD ΔE 14.7 / normal-vision ΔE 16 on light, 18.3 / 20.9 on dark. They live in `palette.js → mood` and are checked for label contrast by `npm run check:contrast`.
+16. **Answers are words with glyphs, never faces:** mood is weather (rain to sun), sleep a battery, stress wind (a feather to a whirlwind). Scales are 1 to 5; stress 5 is the hardest answer.
+17. **Care actions are logged in `care_events`, not `audit_events`,** because admins can read the audit trail. The only care entries in `audit_events` are rule changes and the anonymous-trends switch, which contain no personal data. Students see their own care history (shared, opened by whom, messages); psychologists see a case's history.
+18. **Sharing asks for the name the psychologist will see** (the brief: "will see your name"), since student sign-up doesn't collect one. Psychologists also get the university email, so they can reach out outside the app.
+19. **"Assigned psychologist"** = the psychologist who takes the case (or reaches out first). Unassigned cases are visible to every psychologist of the university; taken ones only to their owner.
+20. **Turning sharing off:** open cases close (reason `sharing_off`), summaries are erased, unanswered offers are withdrawn, and the student leaves every psychologist's list. A chat the student already booked stays booked; either side can cancel it.
 
 ## Gotchas found the hard way
 
@@ -75,6 +82,10 @@ to preview the real screens. Production builds ignore it.
 - **Native RTL switches on reload.** `LanguageProvider` calls `I18nManager.forceRTL` and then `Updates.reloadAsync()`, with a 30-second guard against reload loops.
 - **For browser screenshots use `expo start --web`**, not `expo export --dev` served statically (lazy modules break).
 - **`gen_random_uuid()` is core Postgres**, so no pgcrypto extension is needed.
+- **NativeWind classes don't reach `Animated.View`** from Reanimated. Put layout classes on a plain `View` around it and style the animated view with `style` (see `WeekStrip.tsx` → `BandTile`).
+- **i18n keys can't contain dots** (i18next splits on them). Database actions like `flag.viewed` map to keys like `flag_viewed`.
+- **In PL/pgSQL, `text_array || 'mood'` is read as array concatenation** and fails; use `array_append()`.
+- **Browser checks:** start `CI=1 EXPO_OFFLINE=1 npx expo start --web` once in the background and point Playwright at it; the first page load can take a while, so wait until the page has text before acting. CI mode doesn't reload, so restart the server after code changes. RN Web exposes tab-bar items with role `tab`.
 
 ## What's in the repo
 
@@ -83,11 +94,18 @@ src/app/                      Expo Router routes
   _layout.tsx                 providers: fonts → language → theme → auth → query → navigation
   index.tsx                   the gate: session + profile → role home, or an explanation
   (auth)/                     welcome, sign-in, sign-up, verify-email (signed-out only)
-  (student)/                  five tabs: home (+settings), health, study, campus, announcements
-  admin/ care/ owner/ club/   staff areas (guarded by role), each with settings
+  (student)/                  five tabs: home (+settings), health (+trends, sharing, support,
+                              outreach/[id]), study, campus, announcements
+  check-in.tsx                the daily check-in (full screen, students only)
+  apply/                      club and administration applications (signed out)
+  admin/                      admin and owner console (applications, people, universities, audit)
+  care/                       psychologists: people (+case, reach), chats, rule, settings (+service)
+  club/                       club studio (posting arrives in milestone 4)
   not-eligible.tsx, account-status.tsx, +not-found.tsx
 src/lib/
   auth/                       the auth facade (index.ts) + Clerk implementation + dev preview
+  health.ts, care.ts          Health data for students and psychologists (+ *.preview.ts stand-ins)
+  days.ts                     calendar days as YYYY-MM-DD in the device's time zone
   supabase.ts                 one client; sends the Clerk token on every request
   profile.ts                  useProfile(): ensure_my_profile RPC, typed errors
   roles.ts, env.ts, query.tsx, storage.ts, universities.ts
@@ -95,7 +113,8 @@ src/theme/                    palette.js (colour truth), tokens.ts, ThemeProvide
 src/i18n/                     i18next setup, LanguageProvider (RTL), locales/en|fr|ar.json
 src/components/               ui/ (Text, Button, TextField, Segmented, ListRow, Notice…),
                               layout/, navigation/ (TabBar: bottom bar + rail), brand/ (Logo, Mosaic),
-                              home/WeekStrip, auth/, area/, settings/, system/
+                              health/ (WeekStrip, LevelOption, MonthMosaic, TrendChart, scales),
+                              care/, admin/, auth/, area/, settings/, system/
 supabase/migrations/          SQL migrations (run in order)
 supabase/tests/               PGlite harness + RLS tests (npm run test:db)
 scripts/                      seed-university, generate-icons, check-contrast
@@ -126,6 +145,21 @@ docs/                         BRIEF, SETUP, HANDOFF
 
 How an approved account gets its role: approval creates an `account_invitations` row for the applicant's email. The first time anyone signs in with that verified email, `ensure_my_profile()` turns the invitation into a profile with that role (and `club_id` for clubs). Club accounts need their own email address (the club's), separate from any student account.
 
+## Milestone 3 progress
+
+- [x] Database (`20261129000100_health_core.sql`, 106 tests in `supabase/tests/health.test.mjs`): `health_checkins`, `health_consent` (versioned, revocable), `burnout_thresholds` (one row per university, placeholder defaults), `care_settings` (the service students see + the anonymous-trends switch), `psych_flags`, `care_outreach` + `care_slots`, and `care_events` (append-only care trail). The threshold check runs in a trigger after every check-in and when sharing is turned on.
+- [x] **Privacy proven in tests:** admins and the owner get zero rows and `not_allowed` from every health table and function; nothing about a student's health reaches `audit_events`; psychologists only see sharing students at their university, and a case taken by one psychologist leaves the others' lists; turning sharing off closes open cases, erases their summaries and withdraws unanswered offers at once; "delete my check-ins" deletes everything.
+- [x] Student: Health tab (week band with today's question, any message from the wellbeing team, the last four weeks as a mood mosaic, privacy and support), the check-in at `/check-in` (three one-tap questions, the tile settles into the week, success haptic, a gentler message on harder days), trends (week/month, mosaic, three small SVG charts, list view), sharing (the brief's exact sentence, what is and isn't seen, history, delete everything), "Need to talk?" (SAMU 190, police 197, the university's service), and the message screen (book a time, not now, cancel).
+- [x] Home: the week band shows real check-ins with a Check in button, and a card when a psychologist reached out or a chat is booked.
+- [x] Psychologist (`/care`): People (open/closed cases by name with the condition they met), the case page (why they appeared, four weeks of answers, messages, private note, take/close), reaching out with one to three times, Chats (booked times), the Rule editor, and Service details (with the anonymous-trends switch).
+- [x] English, French and Arabic strings for everything above.
+- [ ] Optional, not built: the admin view of anonymous campus trends. The function exists and is tested (`campus_wellbeing()`: completed weeks only, groups of 20 or more, off until the care team turns it on); it needs a small card in the admin console.
+- [ ] Verify with real keys: a check-in round trip, sharing on, a flag raised for a seeded psychologist, outreach and booking end to end.
+
+**Verified for milestone 3:** `npm run typecheck` clean; `npm run test:db` 185/185 (20 foundation, 38 trust, 21 owner, 106 health); `npm run check:contrast` passes, including the label on every mood colour. In the dev preview, checked in Chrome with Playwright at 390×844 and 1440×900, light and dark, English and Arabic (RTL): the whole check-in (each step, the tile landing, the done screen), Health, trends by week and month, sharing, "Need to talk?", booking a time, Home, and the psychologist's People, case, reach out, Chats, Rule and Service details. No console errors.
+
+**How the threshold works:** within the last `window_days` days (default 7), a sharing student appears when any enabled condition is met: mood at or below `mood_at_most` (default "Low") on at least `mood_days` days (4), sleep at or below `sleep_at_most` ("Restless") on at least 5 days, or stress at or above `stress_at_least` ("Very stressed") on at least 5 days. After a psychologist closes a case, the same student can't reappear for `cooldown_days` (14). These are the brief's "sensible placeholders"; psychologists change them in the Rule tab, and changes apply from each student's next check-in.
+
 ## Owner additions after milestone 1 (2026-11-28)
 
 The owner asked for three account types (Student, Club, Administration), clubs posting events
@@ -155,7 +189,7 @@ milestone 2 (account types) and milestone 4 (posting, following), as below.
 - **Screens:** Announcements gets the two streams plus a "Following" filter; a club profile with a Follow button and its events; a composer for clubs and admins (title, body, category or flag, optional date, place and link) with a preview; Home's "Coming up" lists upcoming events from followed clubs first, then everything else.
 - **Later (milestone 5, optional):** push notifications when a followed club posts (`expo-notifications`).
 
-## Milestone 3 notes: health core
+## Milestone 3 notes: health core (the plan it was built from)
 
 - **Tables:** `health_checkins` (one per user per day: mood, sleep, stress), `health_consent` (opt-in, timestamped, revocable, stores the version of the consent text), `burnout_thresholds` (per university, editable by psychologists: window days, low-day count, cut-offs; seeded with gentle placeholders), `psych_flags` (student, summary JSON, status open|reviewed|contacted|closed, notes), and a small outreach/appointments table.
 - **RLS:** check-ins are readable and writable only by their owner. Psychologists get summaries only through a security-definer function, and only for students who are consented, flagged and in their university. **Admins: no policy at all.** Add tests proving admins get zero rows.
@@ -169,4 +203,6 @@ milestone 2 (account types) and milestone 4 (posting, following), as below.
 - The final name: Unify or CampusNest?
 - Club and administration accounts: keep verification (current plan) or allow open sign-up?
 - The first university and its student email domains (`UNIVERSITY_EMAIL_DOMAINS`), plus a staff domain for admin invitations.
-- Default threshold values for psychologists to start from (milestone 3).
+- Default threshold values for psychologists to start from (milestone 3). Placeholders are in place (see "How the threshold works"); send real ones if the university has them.
+- The university's wellbeing service details (name, place, hours, contact) to pre-fill, if psychologists shouldn't type them in themselves.
+- Should the administration get the anonymous campus trends (groups of 20+), and should that card be built? It's off by default and the care team controls the switch.

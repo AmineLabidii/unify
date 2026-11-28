@@ -90,6 +90,15 @@ invitation once, then sign up with that email:
 OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=isi npm run owner:invite
 ```
 
+## 9. Health (nothing to deploy)
+
+Health runs entirely in Postgres (migration `20261129000100_health_core.sql`, applied with the others in step 4). Every university starts with placeholder values for the rule that decides when a sharing student appears to the psychologists (the last 7 days; low mood on 4, poor sleep on 5 or high stress on 5 of them). Once a psychologist account exists (invite one from the admin console: People → Invite a psychologist), they:
+
+1. open **Rule** and adjust the values to how their service works;
+2. open **Settings → Service details** and fill in the service's name, place, hours and contact, which students see on "Need to talk?".
+
+Admins never see anything about health. If the care team turns on "Anonymous campus trends", admins can read weekly averages for weeks with at least 20 students (the `campus_wellbeing()` function; there is no admin screen for it yet).
+
 ## Troubleshooting
 
 | You see | Fix |
