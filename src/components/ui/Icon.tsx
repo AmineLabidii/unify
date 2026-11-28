@@ -1,6 +1,7 @@
 import type { IconWeight } from 'phosphor-react-native';
 import { ArrowClockwiseIcon } from 'phosphor-react-native/src/icons/ArrowClockwise';
 import { ArrowLeftIcon } from 'phosphor-react-native/src/icons/ArrowLeft';
+import { ArrowSquareOutIcon } from 'phosphor-react-native/src/icons/ArrowSquareOut';
 import { BatteryEmptyIcon } from 'phosphor-react-native/src/icons/BatteryEmpty';
 import { BatteryFullIcon } from 'phosphor-react-native/src/icons/BatteryFull';
 import { BatteryHighIcon } from 'phosphor-react-native/src/icons/BatteryHigh';
@@ -11,6 +12,7 @@ import { BookOpenIcon } from 'phosphor-react-native/src/icons/BookOpen';
 import { BuildingsIcon } from 'phosphor-react-native/src/icons/Buildings';
 import { CalendarBlankIcon } from 'phosphor-react-native/src/icons/CalendarBlank';
 import { CalendarCheckIcon } from 'phosphor-react-native/src/icons/CalendarCheck';
+import { CalendarPlusIcon } from 'phosphor-react-native/src/icons/CalendarPlus';
 import { CaretLeftIcon } from 'phosphor-react-native/src/icons/CaretLeft';
 import { CaretRightIcon } from 'phosphor-react-native/src/icons/CaretRight';
 import { ChartLineIcon } from 'phosphor-react-native/src/icons/ChartLine';
@@ -23,14 +25,17 @@ import { ClockIcon } from 'phosphor-react-native/src/icons/Clock';
 import { CloudIcon } from 'phosphor-react-native/src/icons/Cloud';
 import { CloudRainIcon } from 'phosphor-react-native/src/icons/CloudRain';
 import { CloudSunIcon } from 'phosphor-react-native/src/icons/CloudSun';
+import { CodeIcon } from 'phosphor-react-native/src/icons/Code';
 import { EnvelopeSimpleIcon } from 'phosphor-react-native/src/icons/EnvelopeSimple';
 import { EyeIcon } from 'phosphor-react-native/src/icons/Eye';
 import { EyeSlashIcon } from 'phosphor-react-native/src/icons/EyeSlash';
 import { FeatherIcon } from 'phosphor-react-native/src/icons/Feather';
 import { FolderIcon } from 'phosphor-react-native/src/icons/Folder';
 import { GearIcon } from 'phosphor-react-native/src/icons/Gear';
+import { GlobeIcon } from 'phosphor-react-native/src/icons/Globe';
 import { HandHeartIcon } from 'phosphor-react-native/src/icons/HandHeart';
 import { HeartIcon } from 'phosphor-react-native/src/icons/Heart';
+import { HourglassIcon } from 'phosphor-react-native/src/icons/Hourglass';
 import { HouseIcon } from 'phosphor-react-native/src/icons/House';
 import { InfoIcon } from 'phosphor-react-native/src/icons/Info';
 import { KeyIcon } from 'phosphor-react-native/src/icons/Key';
@@ -41,18 +46,22 @@ import { ListBulletsIcon } from 'phosphor-react-native/src/icons/ListBullets';
 import { LockSimpleIcon } from 'phosphor-react-native/src/icons/LockSimple';
 import { MagnifyingGlassIcon } from 'phosphor-react-native/src/icons/MagnifyingGlass';
 import { MapPinIcon } from 'phosphor-react-native/src/icons/MapPin';
+import { MaskHappyIcon } from 'phosphor-react-native/src/icons/MaskHappy';
 import { MegaphoneIcon } from 'phosphor-react-native/src/icons/Megaphone';
+import { MicrophoneIcon } from 'phosphor-react-native/src/icons/Microphone';
 import { MinusIcon } from 'phosphor-react-native/src/icons/Minus';
 import { MoonIcon } from 'phosphor-react-native/src/icons/Moon';
 import { NotePencilIcon } from 'phosphor-react-native/src/icons/NotePencil';
 import { PaperPlaneTiltIcon } from 'phosphor-react-native/src/icons/PaperPlaneTilt';
 import { PauseCircleIcon } from 'phosphor-react-native/src/icons/PauseCircle';
+import { PencilSimpleIcon } from 'phosphor-react-native/src/icons/PencilSimple';
 import { PhoneIcon } from 'phosphor-react-native/src/icons/Phone';
 import { PlusIcon } from 'phosphor-react-native/src/icons/Plus';
 import { ScrollIcon } from 'phosphor-react-native/src/icons/Scroll';
 import { ShieldCheckIcon } from 'phosphor-react-native/src/icons/ShieldCheck';
 import { SignOutIcon } from 'phosphor-react-native/src/icons/SignOut';
 import { SlidersHorizontalIcon } from 'phosphor-react-native/src/icons/SlidersHorizontal';
+import { SparkleIcon } from 'phosphor-react-native/src/icons/Sparkle';
 import { SunIcon } from 'phosphor-react-native/src/icons/Sun';
 import { SunDimIcon } from 'phosphor-react-native/src/icons/SunDim';
 import { TagIcon } from 'phosphor-react-native/src/icons/Tag';
@@ -60,6 +69,7 @@ import { TimerIcon } from 'phosphor-react-native/src/icons/Timer';
 import { TornadoIcon } from 'phosphor-react-native/src/icons/Tornado';
 import { TranslateIcon } from 'phosphor-react-native/src/icons/Translate';
 import { TrashIcon } from 'phosphor-react-native/src/icons/Trash';
+import { TrophyIcon } from 'phosphor-react-native/src/icons/Trophy';
 import { UserCircleIcon } from 'phosphor-react-native/src/icons/UserCircle';
 import { UsersThreeIcon } from 'phosphor-react-native/src/icons/UsersThree';
 import { VideoCameraIcon } from 'phosphor-react-native/src/icons/VideoCamera';
@@ -147,6 +157,16 @@ const glyphs = {
   video: VideoCameraIcon,
   waves: WavesIcon,
   wind: WindIcon,
+  trophy: TrophyIcon,
+  code: CodeIcon,
+  mask: MaskHappyIcon,
+  mic: MicrophoneIcon,
+  sparkle: SparkleIcon,
+  hourglass: HourglassIcon,
+  external: ArrowSquareOutIcon,
+  edit: PencilSimpleIcon,
+  globe: GlobeIcon,
+  calendarPlus: CalendarPlusIcon,
 } as const;
 
 export type IconName = keyof typeof glyphs;

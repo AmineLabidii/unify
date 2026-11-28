@@ -9,6 +9,9 @@ export default function AnnouncementsStack() {
   return (
     <Stack screenOptions={options}>
       <Stack.Screen name="index" options={{ headerShown: false, title: t('announcements.title') }} />
+      <Stack.Screen name="[id]" options={{ title: t('announcements.title') }} />
+      <Stack.Screen name="clubs" options={{ title: t('announcements.clubs.title') }} />
+      <Stack.Screen name="club/[id]" options={{ title: t('announcements.clubs.title') }} />
     </Stack>
   );
 }

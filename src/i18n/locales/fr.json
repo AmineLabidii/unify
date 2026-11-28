@@ -363,14 +363,61 @@
   },
   "announcements": {
     "title": "Annonces",
-    "subtitle": "De l'administration et des clubs.",
+    "subtitle": "Les nouvelles de l'administration et les événements des clubs.",
     "streams": {
       "label": "Flux",
       "administration": "Administration",
-      "clubs": "Clubs"
+      "clubs": "Clubs",
+      "following": "Suivis",
+      "administrationShort": "Admin"
     },
-    "emptyAdministration": "Aucune annonce de l'administration pour l'instant.",
-    "emptyClubs": "Aucune publication de club pour l'instant."
+    "emptyAdministration": "Pas encore de nouvelles de l'administration.",
+    "emptyClubs": "Pas encore d'événements. Les clubs publient ici hackathons, ateliers et spectacles.",
+    "emptyFollowing": "Tu ne suis encore aucun club. Suis-en quelques-uns pour voir leurs événements ici en premier.",
+    "browseClubs": "Parcourir les clubs",
+    "administration": "Administration",
+    "flags": {
+      "important": "Important",
+      "opportunity": "Opportunité",
+      "deadline": "Échéance",
+      "info": "Info"
+    },
+    "categories": {
+      "hackathon": "Hackathon",
+      "competition": "Compétition",
+      "workshop": "Atelier",
+      "show": "Spectacle",
+      "talk": "Conférence",
+      "other": "Événement"
+    },
+    "online": "En ligne",
+    "when": "Quand",
+    "where": "Où",
+    "deadline": "Échéance",
+    "signUp": "Ouvrir le lien",
+    "posted": "Publié le {{date}}",
+    "clubs": {
+      "title": "Clubs",
+      "subtitle": "Suis des clubs pour voir leurs événements en premier.",
+      "followers_one": "{{count}} abonné·e",
+      "followers_other": "{{count}} abonné·es",
+      "upcoming_one": "{{count}} événement à venir",
+      "upcoming_other": "{{count}} événements à venir",
+      "empty": "Pas encore de club dans ton université."
+    },
+    "follow": "Suivre",
+    "following": "Suivi",
+    "unfollow": "Ne plus suivre {{club}}",
+    "followClub": "Suivre {{club}}",
+    "club": {
+      "upcoming": "À venir",
+      "past": "Plus tôt",
+      "none": "Pas encore d'événement."
+    },
+    "hidden": "Masqué par l'administration",
+    "hiddenReason": "Masqué par l'administration : {{reason}}",
+    "notFound": "Cette publication n'est plus disponible.",
+    "loadError": "Les publications n'ont pas pu être chargées. Vérifie ta connexion et réessaie."
   },
   "settings": {
     "title": "Réglages",
@@ -531,7 +578,8 @@
       "applications": "Demandes",
       "people": "Personnes",
       "audit": "Journal d'audit",
-      "universities": "Universités"
+      "universities": "Universités",
+      "news": "Nouvelles"
     },
     "applications": {
       "title": "Demandes",
@@ -710,6 +758,15 @@
         "suspended": "Compte en pause. La personne ne peut plus utiliser Unify jusqu'à sa réactivation.",
         "revoked": "Compte fermé."
       }
+    },
+    "news": {
+      "title": "Nouvelles",
+      "subtitle": "Publie les nouvelles de {{university}} et garde les deux flux propres.",
+      "streams": "Flux",
+      "administration": "Nouvelles de l'administration",
+      "clubs": "Publications des clubs",
+      "empty": "Rien de publié pour l'instant.",
+      "moderationHint": "Les publications sont visibles tout de suite. Masque ce qui enfreint les règles ; l'auteur verra ta raison."
     }
   },
   "acceptInvite": {
@@ -908,5 +965,69 @@
       }
     },
     "loadError": "Le chargement a échoué. Vérifie ta connexion et réessaie."
+  },
+  "posts": {
+    "newPost": "Nouvelle publication",
+    "newNews": "Publier une nouvelle",
+    "newEvent": "Publier un événement",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer cette publication ? Elle disparaîtra pour tout le monde.",
+    "deleteConfirm": "Supprimer la publication",
+    "title": "Titre",
+    "titleHint": "Court et clair, comme un titre de journal.",
+    "body": "Détails",
+    "flag": "Étiquette",
+    "category": "Type d'événement",
+    "date": "Date",
+    "dateOptional": "Date (facultatif)",
+    "deadlineDate": "Échéance (facultatif)",
+    "noDate": "Pas de date",
+    "time": "Heure",
+    "place": "Lieu",
+    "placeHint": "Salle, bâtiment ou adresse",
+    "onlineToggle": "C'est en ligne",
+    "link": "Lien (facultatif)",
+    "linkHint": "Formulaire d'inscription, diffusion en direct ou plus d'informations. Commence par https://",
+    "publish": "Publier",
+    "save": "Enregistrer les modifications",
+    "published": "Publié.",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "pickDate": "Choisir un jour",
+    "clearDate": "Retirer la date",
+    "status": {
+      "published": "Publié",
+      "hidden": "Masqué"
+    },
+    "moderation": {
+      "hide": "Masquer cette publication",
+      "restore": "La rendre visible",
+      "reason": "Raison (l'auteur la verra)",
+      "hideConfirm": "Masquer",
+      "hidden": "Masqué le {{date}}"
+    },
+    "errors": {
+      "invalid_input": "Vérifie le titre (au moins 3 caractères), les détails, l'étiquette ou le type, et que le lien commence par https://.",
+      "note_required": "Écris une raison que l'auteur pourra lire.",
+      "not_allowed": "Ce compte ne peut pas publier.",
+      "not_found": "Cette publication n'est plus disponible.",
+      "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+      "unknown": "Un problème est survenu. Réessaie dans un instant."
+    }
+  },
+  "clubStudio": {
+    "title": "Studio du club",
+    "subtitle": "Publie tes événements pour toute la communauté de {{university}}.",
+    "posts": "Tes publications",
+    "empty": "Rien de publié pour l'instant. Ton premier événement prend une minute.",
+    "profile": "Profil du club",
+    "description": "À propos du club",
+    "descriptionHint": "Ce que vous faites, quand vous vous retrouvez. Les étudiant·es le voient sur la page du club.",
+    "saveProfile": "Enregistrer le profil",
+    "saved": "Enregistré.",
+    "followers_one": "{{count}} abonné·e",
+    "followers_other": "{{count}} abonné·es",
+    "edit": "Modifier la publication"
   }
 }

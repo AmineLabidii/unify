@@ -363,14 +363,61 @@
   },
   "announcements": {
     "title": "Announcements",
-    "subtitle": "From the administration and from clubs.",
+    "subtitle": "News from the administration and events from clubs.",
     "streams": {
       "label": "Stream",
       "administration": "Administration",
-      "clubs": "Clubs"
+      "clubs": "Clubs",
+      "following": "Following",
+      "administrationShort": "Admin"
     },
-    "emptyAdministration": "No announcements from the administration yet.",
-    "emptyClubs": "No club posts yet."
+    "emptyAdministration": "No news from the administration yet.",
+    "emptyClubs": "No club events yet. Clubs post hackathons, workshops and shows here.",
+    "emptyFollowing": "You don't follow any clubs yet. Follow a few to see their events here first.",
+    "browseClubs": "Browse clubs",
+    "administration": "Administration",
+    "flags": {
+      "important": "Important",
+      "opportunity": "Opportunity",
+      "deadline": "Deadline",
+      "info": "Info"
+    },
+    "categories": {
+      "hackathon": "Hackathon",
+      "competition": "Competition",
+      "workshop": "Workshop",
+      "show": "Show",
+      "talk": "Talk",
+      "other": "Event"
+    },
+    "online": "Online",
+    "when": "When",
+    "where": "Where",
+    "deadline": "Deadline",
+    "signUp": "Open the link",
+    "posted": "Posted {{date}}",
+    "clubs": {
+      "title": "Clubs",
+      "subtitle": "Follow clubs to see their events first.",
+      "followers_one": "{{count}} follower",
+      "followers_other": "{{count}} followers",
+      "upcoming_one": "{{count}} upcoming event",
+      "upcoming_other": "{{count}} upcoming events",
+      "empty": "No clubs at your university yet."
+    },
+    "follow": "Follow",
+    "following": "Following",
+    "unfollow": "Unfollow {{club}}",
+    "followClub": "Follow {{club}}",
+    "club": {
+      "upcoming": "Coming up",
+      "past": "Earlier",
+      "none": "No events yet."
+    },
+    "hidden": "Hidden by the administration",
+    "hiddenReason": "Hidden by the administration: {{reason}}",
+    "notFound": "This post isn't available any more.",
+    "loadError": "Posts didn't load. Check your connection and try again."
   },
   "settings": {
     "title": "Settings",
@@ -531,7 +578,8 @@
       "applications": "Applications",
       "people": "People",
       "audit": "Audit log",
-      "universities": "Universities"
+      "universities": "Universities",
+      "news": "News"
     },
     "applications": {
       "title": "Applications",
@@ -710,6 +758,15 @@
         "suspended": "Account paused. They can't use Unify until it's resumed.",
         "revoked": "Account closed."
       }
+    },
+    "news": {
+      "title": "News",
+      "subtitle": "Post news for {{university}} and keep both streams tidy.",
+      "streams": "Stream",
+      "administration": "Administration news",
+      "clubs": "Club posts",
+      "empty": "Nothing posted yet.",
+      "moderationHint": "Posts go live straight away. Hide anything that breaks the rules; the author sees your reason."
     }
   },
   "acceptInvite": {
@@ -908,5 +965,69 @@
       }
     },
     "loadError": "This didn't load. Check your connection and try again."
+  },
+  "posts": {
+    "newPost": "New post",
+    "newNews": "Post news",
+    "newEvent": "Post an event",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this post? It disappears for everyone.",
+    "deleteConfirm": "Delete post",
+    "title": "Title",
+    "titleHint": "Short and clear, like a headline.",
+    "body": "Details",
+    "flag": "Flag",
+    "category": "Kind of event",
+    "date": "Date",
+    "dateOptional": "Date (optional)",
+    "deadlineDate": "Deadline (optional)",
+    "noDate": "No date",
+    "time": "Time",
+    "place": "Place",
+    "placeHint": "Room, building or address",
+    "onlineToggle": "It's online",
+    "link": "Link (optional)",
+    "linkHint": "Sign-up form, livestream or more information. Starts with https://",
+    "publish": "Publish",
+    "save": "Save changes",
+    "published": "Published.",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "pickDate": "Pick a day",
+    "clearDate": "Remove the date",
+    "status": {
+      "published": "Published",
+      "hidden": "Hidden"
+    },
+    "moderation": {
+      "hide": "Hide this post",
+      "restore": "Show it again",
+      "reason": "Reason (the author sees it)",
+      "hideConfirm": "Hide post",
+      "hidden": "Hidden {{date}}"
+    },
+    "errors": {
+      "invalid_input": "Check the title (at least 3 characters), the details, the flag or kind, and that the link starts with https://.",
+      "note_required": "Write a reason the author can read.",
+      "not_allowed": "This account can't post.",
+      "not_found": "This post isn't available any more.",
+      "network": "You're offline. Check your connection and try again.",
+      "unknown": "Something went wrong. Try again in a moment."
+    }
+  },
+  "clubStudio": {
+    "title": "Club studio",
+    "subtitle": "Post your events to everyone at {{university}}.",
+    "posts": "Your posts",
+    "empty": "Nothing posted yet. Your first event takes a minute.",
+    "profile": "Club profile",
+    "description": "About the club",
+    "descriptionHint": "What you do, when you meet. Students see this on your club page.",
+    "saveProfile": "Save profile",
+    "saved": "Saved.",
+    "followers_one": "{{count}} follower",
+    "followers_other": "{{count}} followers",
+    "edit": "Edit post"
   }
 }

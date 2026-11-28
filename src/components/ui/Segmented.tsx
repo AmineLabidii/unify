@@ -4,11 +4,14 @@ import { cn } from '@/lib/cn';
 import { useTheme } from '@/theme/ThemeProvider';
 import { elevation } from '@/theme/tokens';
 
+import { useLayout } from '@/components/layout/useLayout';
+
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
 import { Text } from './Text';
 
-type Option<T extends string> = { value: T; label: string; icon?: IconName };
+/** shortLabel is shown on narrow screens; screen readers always hear the full label. */
+type Option<T extends string> = { value: T; label: string; shortLabel?: string; icon?: IconName };
 
 type SegmentedProps<T extends string> = {
   /** Read by screen readers as the group's name. */
@@ -21,6 +24,7 @@ type SegmentedProps<T extends string> = {
 /** A row of mutually exclusive options (theme, language, announcement stream). */
 export function Segmented<T extends string>({ label, options, value, onChange }: SegmentedProps<T>) {
   const { colors, scheme } = useTheme();
+  const { width } = useLayout();
 
   return (
     <View
@@ -57,7 +61,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
               />
             ) : null}
             <Text variant="label" tone={selected ? 'ink' : 'ink-2'} numberOfLines={1}>
-              {option.label}
+              {option.shortLabel && width < 600 ? option.shortLabel : option.label}
             </Text>
           </PressableScale>
         );

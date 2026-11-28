@@ -46,6 +46,7 @@ function AdminTabs() {
 
   const meta: Record<string, TabMeta> = {
     applications: { icon: 'clipboard', label: t('admin.tabs.applications') },
+    news: { icon: 'announcements', label: t('admin.tabs.news') },
     people: { icon: 'users', label: t('admin.tabs.people') },
     ...(isOwner ? { universities: { icon: 'campus' as const, label: t('admin.tabs.universities') } } : {}),
     audit: { icon: 'scroll', label: t('admin.tabs.audit') },
@@ -68,6 +69,7 @@ function AdminTabs() {
       )}
     >
       <Tabs.Screen name="applications" options={{ title: meta.applications?.label }} />
+      <Tabs.Screen name="news" options={{ title: meta.news?.label }} />
       <Tabs.Screen name="people" options={{ title: meta.people?.label }} />
       <Tabs.Screen name="universities" options={{ title: t('admin.tabs.universities') }} />
       <Tabs.Screen name="audit" options={{ title: meta.audit?.label }} />

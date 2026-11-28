@@ -3,16 +3,19 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { OutreachCard } from '@/components/health/OutreachCard';
+import { PostRow } from '@/components/posts/PostRow';
 import { WeekStrip } from '@/components/health/WeekStrip';
 import { Screen } from '@/components/layout/Screen';
 import { useLayout } from '@/components/layout/useLayout';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { EmptyLine, Section } from '@/components/ui/Section';
+import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { useSession } from '@/lib/auth';
 import { today as todayDay, weekDays } from '@/lib/days';
+import { useImportant, useUpcoming, type Post } from '@/lib/announcements';
 import { activeOutreach, useCheckins, useHealthSharing } from '@/lib/health';
 import { displayName, useProfile } from '@/lib/profile';
 
@@ -44,6 +47,16 @@ export default function Home() {
   const sharing = useHealthSharing();
   const outreach = activeOutreach(sharing.data);
   const checkedIn = Boolean(checkins.data?.some((c) => c.day === day));
+  const importantPosts = useImportant();
+  const upcomingPosts = useUpcoming(4);
+  const openPost = (post: Post) => router.push({ pathname: '/announcements/[id]', params: { id: post.id } });
+  const postList = (posts: Post[]) => (
+    <Surface>
+      {posts.map((post, i) => (
+        <PostRow key={post.id} post={post} divider={i < posts.length - 1} onPress={() => openPost(post)} />
+      ))}
+    </Surface>
+  );
   const name = displayName(profile.data, session.status === 'signed-in' ? session.firstName : null);
   const greeting = t(`greeting.${greetingFor(now.getHours())}`);
   const title = name ? t('greeting.withName', { greeting, name }) : greeting;
@@ -66,12 +79,20 @@ export default function Home() {
 
   const important = (
     <Section title={t('home.important.title')}>
-      <EmptyLine icon="checkCircle">{t('home.important.empty')}</EmptyLine>
+      {importantPosts.data?.length ? (
+        postList(importantPosts.data.slice(0, 3))
+      ) : (
+        <EmptyLine icon="checkCircle">{t('home.important.empty')}</EmptyLine>
+      )}
     </Section>
   );
   const upcoming = (
     <Section title={t('home.upcoming.title')} first={wide}>
-      <EmptyLine icon="calendar">{t('home.upcoming.empty')}</EmptyLine>
+      {upcomingPosts.data?.length ? (
+        postList(upcomingPosts.data)
+      ) : (
+        <EmptyLine icon="calendar">{t('home.upcoming.empty')}</EmptyLine>
+      )}
     </Section>
   );
   const reports = (

@@ -363,14 +363,69 @@
   },
   "announcements": {
     "title": "الإعلانات",
-    "subtitle": "من الإدارة ومن النوادي.",
+    "subtitle": "أخبار الإدارة وفعاليات النوادي.",
     "streams": {
-      "label": "المصدر",
+      "label": "القناة",
       "administration": "الإدارة",
-      "clubs": "النوادي"
+      "clubs": "النوادي",
+      "following": "المتابَعة",
+      "administrationShort": "الإدارة"
     },
-    "emptyAdministration": "لا إعلانات من الإدارة بعد.",
-    "emptyClubs": "لا منشورات من النوادي بعد."
+    "emptyAdministration": "لا أخبار من الإدارة بعد.",
+    "emptyClubs": "لا فعاليات بعد. تنشر النوادي هنا الهاكاثونات والورشات والعروض.",
+    "emptyFollowing": "لا تتابع أي نادٍ بعد. تابع بعضها لترى فعالياتها هنا أولًا.",
+    "browseClubs": "تصفّح النوادي",
+    "administration": "الإدارة",
+    "flags": {
+      "important": "مهم",
+      "opportunity": "فرصة",
+      "deadline": "موعد نهائي",
+      "info": "معلومة"
+    },
+    "categories": {
+      "hackathon": "هاكاثون",
+      "competition": "مسابقة",
+      "workshop": "ورشة",
+      "show": "عرض",
+      "talk": "محاضرة",
+      "other": "فعالية"
+    },
+    "online": "عن بُعد",
+    "when": "متى",
+    "where": "أين",
+    "deadline": "الموعد النهائي",
+    "signUp": "افتح الرابط",
+    "posted": "نُشر في {{date}}",
+    "clubs": {
+      "title": "النوادي",
+      "subtitle": "تابع النوادي لترى فعالياتها أولًا.",
+      "followers_one": "متابع واحد",
+      "followers_other": "{{count}} متابع",
+      "upcoming_one": "فعالية قادمة",
+      "upcoming_other": "{{count}} فعالية قادمة",
+      "empty": "لا نوادي في جامعتك بعد.",
+      "followers_zero": "لا متابعين",
+      "followers_two": "متابعان",
+      "followers_few": "{{count}} متابعين",
+      "followers_many": "{{count}} متابعًا",
+      "upcoming_zero": "لا فعاليات قادمة",
+      "upcoming_two": "فعاليتان قادمتان",
+      "upcoming_few": "{{count}} فعاليات قادمة",
+      "upcoming_many": "{{count}} فعالية قادمة"
+    },
+    "follow": "تابِع",
+    "following": "تتابعه",
+    "unfollow": "ألغِ متابعة {{club}}",
+    "followClub": "تابِع {{club}}",
+    "club": {
+      "upcoming": "قريبًا",
+      "past": "سابقًا",
+      "none": "لا فعاليات بعد."
+    },
+    "hidden": "أخفته الإدارة",
+    "hiddenReason": "أخفته الإدارة: {{reason}}",
+    "notFound": "هذا المنشور لم يعد متاحًا.",
+    "loadError": "لم تُحمَّل المنشورات. تحقّق من اتصالك وحاول مجددًا."
   },
   "settings": {
     "title": "الإعدادات",
@@ -531,7 +586,8 @@
       "applications": "الطلبات",
       "people": "الأشخاص",
       "audit": "سجل التدقيق",
-      "universities": "الجامعات"
+      "universities": "الجامعات",
+      "news": "الأخبار"
     },
     "applications": {
       "title": "الطلبات",
@@ -710,6 +766,15 @@
         "suspended": "أُوقف الحساب مؤقتًا. لا يمكنه استخدام Unify حتى يُستأنف.",
         "revoked": "أُغلق الحساب."
       }
+    },
+    "news": {
+      "title": "الأخبار",
+      "subtitle": "انشر أخبار {{university}} وحافظ على نظافة القناتين.",
+      "streams": "القناة",
+      "administration": "أخبار الإدارة",
+      "clubs": "منشورات النوادي",
+      "empty": "لم يُنشر شيء بعد.",
+      "moderationHint": "تظهر المنشورات فورًا. أخفِ ما يخالف القواعد؛ سيرى الناشر سببك."
     }
   },
   "acceptInvite": {
@@ -908,5 +973,73 @@
       }
     },
     "loadError": "تعذّر التحميل. تحقّق من اتصالك وحاول مجددًا."
+  },
+  "posts": {
+    "newPost": "منشور جديد",
+    "newNews": "انشر خبرًا",
+    "newEvent": "انشر فعالية",
+    "edit": "عدّل",
+    "delete": "احذف",
+    "confirmDelete": "حذف هذا المنشور؟ سيختفي عن الجميع.",
+    "deleteConfirm": "احذف المنشور",
+    "title": "العنوان",
+    "titleHint": "قصير وواضح، مثل عنوان خبر.",
+    "body": "التفاصيل",
+    "flag": "التصنيف",
+    "category": "نوع الفعالية",
+    "date": "التاريخ",
+    "dateOptional": "التاريخ (اختياري)",
+    "deadlineDate": "الموعد النهائي (اختياري)",
+    "noDate": "بلا تاريخ",
+    "time": "الساعة",
+    "place": "المكان",
+    "placeHint": "القاعة أو المبنى أو العنوان",
+    "onlineToggle": "عن بُعد",
+    "link": "رابط (اختياري)",
+    "linkHint": "استمارة تسجيل أو بث مباشر أو مزيد من المعلومات. يبدأ بـ https://",
+    "publish": "انشر",
+    "save": "احفظ التعديلات",
+    "published": "تم النشر.",
+    "previousMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "pickDate": "اختر يومًا",
+    "clearDate": "احذف التاريخ",
+    "status": {
+      "published": "منشور",
+      "hidden": "مخفي"
+    },
+    "moderation": {
+      "hide": "أخفِ هذا المنشور",
+      "restore": "أظهره من جديد",
+      "reason": "السبب (سيراه الناشر)",
+      "hideConfirm": "أخفِ",
+      "hidden": "أُخفي في {{date}}"
+    },
+    "errors": {
+      "invalid_input": "تحقّق من العنوان (3 أحرف على الأقل) والتفاصيل والتصنيف أو النوع، ومن أن الرابط يبدأ بـ https://.",
+      "note_required": "اكتب سببًا يمكن للناشر قراءته.",
+      "not_allowed": "لا يمكن لهذا الحساب النشر.",
+      "not_found": "هذا المنشور لم يعد متاحًا.",
+      "network": "أنت غير متصل. تحقّق من اتصالك وحاول مجددًا.",
+      "unknown": "حدث خطأ ما. حاول مجددًا بعد قليل."
+    }
+  },
+  "clubStudio": {
+    "title": "استوديو النادي",
+    "subtitle": "انشر فعالياتك لكل من في {{university}}.",
+    "posts": "منشوراتك",
+    "empty": "لم تنشر شيئًا بعد. أول فعالية تأخذ دقيقة.",
+    "profile": "ملف النادي",
+    "description": "عن النادي",
+    "descriptionHint": "ما تقومون به ومتى تجتمعون. يراه الطلبة في صفحة النادي.",
+    "saveProfile": "احفظ الملف",
+    "saved": "تم الحفظ.",
+    "followers_one": "متابع واحد",
+    "followers_other": "{{count}} متابع",
+    "edit": "عدّل المنشور",
+    "followers_zero": "لا متابعين",
+    "followers_two": "متابعان",
+    "followers_few": "{{count}} متابعين",
+    "followers_many": "{{count}} متابعًا"
   }
 }
