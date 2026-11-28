@@ -12,7 +12,7 @@ One Expo codebase ships to iOS, Android and the web. One brand language across a
 
 ## Stack
 
-Brief-pinned: Expo (latest SDK, currently 58) + Expo Router + TypeScript, NativeWind, Clerk (`@clerk/expo`, the renamed `@clerk/clerk-expo`), Supabase (Postgres, Storage, RLS), i18next with expo-localization, victory-native for health charts (built with react-native-svg instead, see docs/HANDOFF.md, decision 14). Auth calls sit behind one internal module so the provider can be swapped.
+Brief-pinned: Expo (latest SDK, currently 58) + Expo Router + TypeScript, NativeWind, Clerk (`@clerk/expo`, the renamed `@clerk/clerk-expo`), Supabase (Postgres, Storage, RLS), i18next with expo-localization, victory-native for health charts (built with react-native-svg instead, which the owner agreed to; see docs/HANDOFF.md, decision 14). Auth calls sit behind one internal module so the provider can be swapped.
 
 ## Users
 
@@ -43,7 +43,7 @@ Well-being is the core, and the privacy model is the mechanism: check-ins are pr
 - Students follow clubs. Followed clubs' events lead Home's "Coming up" and get a "Following" filter in Announcements.
 - Health: daily check-in → personal weekly and monthly trends (visible only to the student) → opt-in consent → threshold set by the psychologist → psychologist dashboard with named flags and reach-out or booking.
 - The consent screen must state exactly: "If your check-ins suggest you're struggling, a university psychologist will see your name and summary and may reach out to you."
-- No diagnosis, ever. Optional anonymized aggregates only for groups of 20 or more, behind a flag.
+- No diagnosis, ever. The brief allowed optional anonymized aggregates for groups of 20 or more, behind a flag; the owner said no on 2026-11-28, so admins get no health numbers at all.
 - RLS everywhere, strictest on `health_*`. All user-linked rows are keyed by the Clerk user ID.
 - English first. Arabic and French follow, with full RTL.
 - Original work. No lorem ipsum.
