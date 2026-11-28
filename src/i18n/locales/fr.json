@@ -351,15 +351,92 @@
   },
   "campus": {
     "title": "Campus",
-    "subtitle": "Un objet perdu, quelque chose de cassé ? C'est ici.",
+    "subtitle": "Tu as perdu quelque chose, ou trouvé quelque chose de cassé ? C'est ici.",
+    "sections": {
+      "label": "Rubrique",
+      "lostFound": "Objets perdus et trouvés",
+      "lostFoundShort": "Objets trouvés",
+      "reports": "Signalements"
+    },
     "lostFound": {
-      "title": "Objets trouvés",
-      "empty": "Aucun objet perdu ou trouvé signalé pour l'instant."
+      "title": "Objets perdus et trouvés",
+      "empty": "Aucun objet perdu ou trouvé pour l'instant."
     },
     "reports": {
       "title": "Signalements de maintenance",
-      "empty": "Aucun signalement de maintenance pour l'instant."
-    }
+      "empty": "Aucun signalement pour l'instant."
+    },
+    "lost": {
+      "filter": "Tableau",
+      "lost": "Perdus",
+      "found": "Trouvés",
+      "emptyLost": "Aucun objet perdu signalé en ce moment.",
+      "emptyFound": "Aucun objet déposé en ce moment.",
+      "post": "Publier un objet",
+      "postTitle": "Publier dans les objets trouvés",
+      "kindLabel": "J'ai…",
+      "kindLost": "Perdu quelque chose",
+      "kindFound": "Trouvé quelque chose",
+      "title": "Qu'est-ce que c'est ?",
+      "titleHint": "Par exemple : parapluie noir, carte d'étudiant",
+      "description": "Détails (facultatif)",
+      "place": "Où (facultatif)",
+      "placeHint": "Où tu l'as perdu ou trouvé",
+      "contact": "Comment le récupérer (facultatif)",
+      "contactHint": "Où il est gardé, ou comment te joindre. Ne partage que ce que tu acceptes de montrer à toute l'université.",
+      "publish": "Publier",
+      "posted": "Publié le {{date}}",
+      "mine": "Le tien",
+      "resolveLost": "Je l'ai retrouvé",
+      "resolveFound": "Il est rendu à son propriétaire",
+      "resolved": "Marqué comme résolu. Il n'est plus sur le tableau.",
+      "delete": "Supprimer",
+      "remove": "Retirer du tableau",
+      "removeReason": "Raison",
+      "removeConfirm": "Retirer",
+      "notFound": "Cet objet n'est plus sur le tableau.",
+      "where": "Où",
+      "getBack": "Pour le récupérer"
+    },
+    "report": {
+      "empty": "Tu n'as rien signalé. Quelque chose est cassé ? Préviens l'administration en une minute.",
+      "new": "Signaler un problème",
+      "newTitle": "Signaler un problème",
+      "category": "Quel type de problème ?",
+      "categories": {
+        "electricity": "Électricité",
+        "plumbing": "Eau",
+        "it": "Ordinateurs et Wi-Fi",
+        "furniture": "Mobilier",
+        "cleaning": "Propreté",
+        "heating": "Chauffage et climatisation",
+        "safety": "Sécurité",
+        "other": "Autre chose"
+      },
+      "place": "Où exactement ?",
+      "placeHint": "Bâtiment, étage, salle",
+      "description": "Qu'est-ce qui ne va pas ?",
+      "send": "Envoyer le signalement",
+      "status": {
+        "open": "Envoyé",
+        "in_progress": "En cours de réparation",
+        "resolved": "Réparé",
+        "closed": "Clôturé"
+      },
+      "staffNote": "De la part de l'administration",
+      "withdraw": "Retirer le signalement",
+      "notFound": "Ce signalement n'est pas disponible.",
+      "sentOn": "Envoyé le {{date}}",
+      "updated": "Mis à jour le {{date}}"
+    },
+    "errors": {
+      "invalid_input": "Complète ce qui manque : au moins 2 caractères pour le titre ou le lieu, et une description.",
+      "note_required": "Écris une raison.",
+      "not_found": "Ce n'est plus disponible.",
+      "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+      "unknown": "Un problème est survenu. Réessaie dans un instant."
+    },
+    "loadError": "Le chargement a échoué. Vérifie ta connexion et réessaie."
   },
   "announcements": {
     "title": "Annonces",
@@ -579,7 +656,8 @@
       "people": "Personnes",
       "audit": "Journal d'audit",
       "universities": "Universités",
-      "news": "Nouvelles"
+      "news": "Nouvelles",
+      "reports": "Signalements"
     },
     "applications": {
       "title": "Demandes",
@@ -767,6 +845,20 @@
       "clubs": "Publications des clubs",
       "empty": "Rien de publié pour l'instant.",
       "moderationHint": "Les publications sont visibles tout de suite. Masque ce qui enfreint les règles ; l'auteur verra ta raison."
+    },
+    "reports": {
+      "title": "Signalements de maintenance",
+      "subtitle": "Problèmes signalés à {{university}}.",
+      "filter": "Signalements",
+      "todo": "À traiter",
+      "done": "Terminés",
+      "empty": "Rien à réparer pour le moment.",
+      "emptyDone": "Rien de terminé pour l'instant.",
+      "status": "Statut",
+      "note": "Note pour la personne qui a signalé",
+      "noteHint": "Elle la voit à côté du statut.",
+      "save": "Mettre à jour",
+      "saved": "Mis à jour."
     }
   },
   "acceptInvite": {

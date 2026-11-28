@@ -1,21 +1,108 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, View } from 'react-native';
 
+import { LostRow, ReportRow } from '@/components/campus/CampusRows';
 import { Screen } from '@/components/layout/Screen';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
-import { EmptyLine, Section } from '@/components/ui/Section';
+import { Button } from '@/components/ui/Button';
+import { Notice } from '@/components/ui/Notice';
+import { EmptyLine } from '@/components/ui/Section';
+import { Segmented } from '@/components/ui/Segmented';
+import { Surface } from '@/components/ui/Surface';
+import { useSession } from '@/lib/auth';
+import { useLostItems, useReports, type LostKind } from '@/lib/campus';
 
-/** Campus: lost and found, and maintenance reports (built in milestone 4). */
+type Section = 'lost' | 'reports';
+
+/** Campus: the lost-and-found board, and your maintenance reports. */
 export default function Campus() {
   const { t } = useTranslation();
+  const router = useRouter();
+  const params = useLocalSearchParams<{ section?: string }>();
+  const session = useSession();
+  const me = session.status === 'signed-in' ? session.userId : null;
+  const [section, setSection] = useState<Section>(params.section === 'reports' ? 'reports' : 'lost');
+  const [kind, setKind] = useState<LostKind>('found');
+  const items = useLostItems(kind);
+  const reports = useReports();
+
   return (
     <Screen width="reading">
       <ScreenHeader title={t('campus.title')} subtitle={t('campus.subtitle')} />
-      <Section title={t('campus.lostFound.title')}>
-        <EmptyLine>{t('campus.lostFound.empty')}</EmptyLine>
-      </Section>
-      <Section title={t('campus.reports.title')}>
-        <EmptyLine>{t('campus.reports.empty')}</EmptyLine>
-      </Section>
+      <View className="mt-4 gap-5">
+        <Segmented<Section>
+          label={t('campus.sections.label')}
+          value={section}
+          onChange={setSection}
+          options={[
+            { value: 'lost', label: t('campus.sections.lostFound'), shortLabel: t('campus.sections.lostFoundShort'), icon: 'package' },
+            { value: 'reports', label: t('campus.sections.reports'), icon: 'wrench' },
+          ]}
+        />
+        {section === 'lost' ? (
+          <>
+            <View className="flex-row items-center gap-3">
+              <View className="flex-1">
+                <Segmented<LostKind>
+                  label={t('campus.lost.filter')}
+                  value={kind}
+                  onChange={setKind}
+                  options={[
+                    { value: 'found', label: t('campus.lost.found') },
+                    { value: 'lost', label: t('campus.lost.lost') },
+                  ]}
+                />
+              </View>
+            </View>
+            {items.isPending ? (
+              <ActivityIndicator className="mt-4" />
+            ) : items.isError ? (
+              <Notice tone="danger">{t('campus.loadError')}</Notice>
+            ) : items.data.length === 0 ? (
+              <EmptyLine icon={kind === 'found' ? 'package' : 'search'}>
+                {kind === 'found' ? t('campus.lost.emptyFound') : t('campus.lost.emptyLost')}
+              </EmptyLine>
+            ) : (
+              <Surface>
+                {items.data.map((item, i) => (
+                  <LostRow
+                    key={item.id}
+                    item={item}
+                    mine={item.reporterId === me}
+                    divider={i < items.data.length - 1}
+                    onPress={() => router.push({ pathname: '/campus/item/[id]', params: { id: item.id } })}
+                  />
+                ))}
+              </Surface>
+            )}
+            <Button label={t('campus.lost.post')} icon="plus" variant="secondary" fullWidth onPress={() => router.push('/campus/post')} />
+          </>
+        ) : (
+          <>
+            <Button label={t('campus.report.new')} icon="plus" size="lg" fullWidth onPress={() => router.push('/campus/report/new')} />
+            {reports.isPending ? (
+              <ActivityIndicator className="mt-4" />
+            ) : reports.isError ? (
+              <Notice tone="danger">{t('campus.loadError')}</Notice>
+            ) : reports.data.length === 0 ? (
+              <EmptyLine icon="wrench">{t('campus.report.empty')}</EmptyLine>
+            ) : (
+              <Surface>
+                {reports.data.map((report, i) => (
+                  <ReportRow
+                    key={report.id}
+                    report={report}
+                    divider={i < reports.data.length - 1}
+                    onPress={() => router.push({ pathname: '/campus/report/[id]', params: { id: report.id } })}
+                  />
+                ))}
+              </Surface>
+            )}
+          </>
+        )}
+      </View>
     </Screen>
   );
 }

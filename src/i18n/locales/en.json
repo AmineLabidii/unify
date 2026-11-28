@@ -352,6 +352,12 @@
   "campus": {
     "title": "Campus",
     "subtitle": "Lost something, or found something broken? Start here.",
+    "sections": {
+      "label": "Section",
+      "lostFound": "Lost and found",
+      "lostFoundShort": "Lost & found",
+      "reports": "Reports"
+    },
     "lostFound": {
       "title": "Lost and found",
       "empty": "Nothing reported lost or found yet."
@@ -359,7 +365,78 @@
     "reports": {
       "title": "Maintenance reports",
       "empty": "No maintenance reports yet."
-    }
+    },
+    "lost": {
+      "filter": "Board",
+      "lost": "Lost",
+      "found": "Found",
+      "emptyLost": "Nothing reported lost right now.",
+      "emptyFound": "Nothing handed in right now.",
+      "post": "Post an item",
+      "postTitle": "Post to lost and found",
+      "kindLabel": "I…",
+      "kindLost": "Lost something",
+      "kindFound": "Found something",
+      "title": "What is it?",
+      "titleHint": "For example: black umbrella, student card",
+      "description": "Details (optional)",
+      "place": "Where (optional)",
+      "placeHint": "Where you lost or found it",
+      "contact": "How to get it back (optional)",
+      "contactHint": "Where it's kept now, or how to reach you. Only share what you're happy for everyone at the university to see.",
+      "publish": "Post",
+      "posted": "Posted {{date}}",
+      "mine": "Yours",
+      "resolveLost": "I found it",
+      "resolveFound": "It's back with its owner",
+      "resolved": "Marked as resolved. It's off the board.",
+      "delete": "Delete",
+      "remove": "Remove from the board",
+      "removeReason": "Reason",
+      "removeConfirm": "Remove",
+      "notFound": "This item isn't on the board any more.",
+      "where": "Where",
+      "getBack": "Getting it back"
+    },
+    "report": {
+      "empty": "You haven't reported anything. Something broken? Tell the administration in a minute.",
+      "new": "Report a problem",
+      "newTitle": "Report a problem",
+      "category": "What kind of problem?",
+      "categories": {
+        "electricity": "Electricity",
+        "plumbing": "Water",
+        "it": "Computers and Wi-Fi",
+        "furniture": "Furniture",
+        "cleaning": "Cleaning",
+        "heating": "Heating and cooling",
+        "safety": "Safety",
+        "other": "Something else"
+      },
+      "place": "Where exactly?",
+      "placeHint": "Building, floor, room",
+      "description": "What's wrong?",
+      "send": "Send report",
+      "status": {
+        "open": "Sent",
+        "in_progress": "Being fixed",
+        "resolved": "Fixed",
+        "closed": "Closed"
+      },
+      "staffNote": "From the administration",
+      "withdraw": "Withdraw report",
+      "notFound": "This report isn't available.",
+      "sentOn": "Sent {{date}}",
+      "updated": "Updated {{date}}"
+    },
+    "errors": {
+      "invalid_input": "Fill in what's needed: at least 2 characters for the title or place, and a description.",
+      "note_required": "Write a reason.",
+      "not_found": "This isn't available any more.",
+      "network": "You're offline. Check your connection and try again.",
+      "unknown": "Something went wrong. Try again in a moment."
+    },
+    "loadError": "This didn't load. Check your connection and try again."
   },
   "announcements": {
     "title": "Announcements",
@@ -579,7 +656,8 @@
       "people": "People",
       "audit": "Audit log",
       "universities": "Universities",
-      "news": "News"
+      "news": "News",
+      "reports": "Reports"
     },
     "applications": {
       "title": "Applications",
@@ -767,6 +845,20 @@
       "clubs": "Club posts",
       "empty": "Nothing posted yet.",
       "moderationHint": "Posts go live straight away. Hide anything that breaks the rules; the author sees your reason."
+    },
+    "reports": {
+      "title": "Maintenance reports",
+      "subtitle": "Problems reported at {{university}}.",
+      "filter": "Reports",
+      "todo": "To do",
+      "done": "Done",
+      "empty": "Nothing to fix right now.",
+      "emptyDone": "Nothing finished yet.",
+      "status": "Status",
+      "note": "Note for the reporter",
+      "noteHint": "They see it next to the status.",
+      "save": "Update report",
+      "saved": "Updated."
     }
   },
   "acceptInvite": {

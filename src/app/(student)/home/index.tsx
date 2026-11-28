@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { OutreachCard } from '@/components/health/OutreachCard';
+import { ReportRow } from '@/components/campus/CampusRows';
 import { PostRow } from '@/components/posts/PostRow';
 import { WeekStrip } from '@/components/health/WeekStrip';
 import { Screen } from '@/components/layout/Screen';
@@ -16,6 +17,7 @@ import { useLanguage } from '@/i18n/LanguageProvider';
 import { useSession } from '@/lib/auth';
 import { today as todayDay, weekDays } from '@/lib/days';
 import { useImportant, useUpcoming, type Post } from '@/lib/announcements';
+import { useReports } from '@/lib/campus';
 import { activeOutreach, useCheckins, useHealthSharing } from '@/lib/health';
 import { displayName, useProfile } from '@/lib/profile';
 
@@ -49,6 +51,7 @@ export default function Home() {
   const checkedIn = Boolean(checkins.data?.some((c) => c.day === day));
   const importantPosts = useImportant();
   const upcomingPosts = useUpcoming(4);
+  const myReports = useReports(['open', 'in_progress']);
   const openPost = (post: Post) => router.push({ pathname: '/announcements/[id]', params: { id: post.id } });
   const postList = (posts: Post[]) => (
     <Surface>
@@ -97,7 +100,20 @@ export default function Home() {
   );
   const reports = (
     <Section title={t('home.reports.title')}>
-      <EmptyLine icon="wrench">{t('home.reports.empty')}</EmptyLine>
+      {myReports.data?.length ? (
+        <Surface>
+          {myReports.data.slice(0, 3).map((report, i, all) => (
+            <ReportRow
+              key={report.id}
+              report={report}
+              divider={i < all.length - 1}
+              onPress={() => router.push({ pathname: '/campus/report/[id]', params: { id: report.id } })}
+            />
+          ))}
+        </Surface>
+      ) : (
+        <EmptyLine icon="wrench">{t('home.reports.empty')}</EmptyLine>
+      )}
     </Section>
   );
 
