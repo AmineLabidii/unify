@@ -193,12 +193,16 @@ export default function Focus() {
                 className="h-4 w-4 rounded-[5px]"
                 style={{
                   backgroundColor: i < round - 1 || (i === round - 1 && phase !== 'focus') ? look.ink : look.track,
+                  // The round in progress gets an outline, so round 1 doesn't look like nothing has started.
+                  borderWidth: i === round - 1 && phase === 'focus' ? 2 : 0,
+                  borderColor: look.ink,
                   borderCurve: 'continuous',
                 }}
               />
             ))}
           </View>
-          <View className="flex-row items-center gap-5">
+          {/* Media controls keep their order in Arabic too: start over, play, skip. */}
+          <View className="flex-row items-center gap-5" style={{ direction: 'ltr' }}>
             <RoundIcon icon="refresh" label={t('study.focus.reset')} color={look.ink} onPress={reset} framed />
             <Pressable
               accessibilityRole="button"

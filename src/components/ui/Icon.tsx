@@ -205,8 +205,12 @@ const glyphs = {
 
 export type IconName = keyof typeof glyphs;
 
-/** Icons that point along the reading direction and must mirror in Arabic. */
-const directional: ReadonlySet<IconName> = new Set<IconName>(['forward', 'back', 'previous', 'signOut', 'send', 'play', 'skip']);
+/**
+ * Icons that point along the reading direction and must mirror in Arabic. Media controls (play,
+ * skip) are not in the list: they follow the direction of playback, which is the same in every
+ * language.
+ */
+const directional: ReadonlySet<IconName> = new Set<IconName>(['forward', 'back', 'previous', 'signOut', 'send']);
 
 type IconProps = {
   name: IconName;

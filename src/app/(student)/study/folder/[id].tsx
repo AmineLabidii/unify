@@ -1,5 +1,5 @@
 import * as DocumentPicker from 'expo-document-picker';
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -71,7 +71,6 @@ export default function FolderScreen() {
 
   return (
     <Screen width="reading" safeTop={false}>
-      <Stack.Screen options={{ title: f.name }} />
       <View className="gap-5 pt-4">
         <View className="gap-2">
           <Text variant="title" accessibilityRole="header">
@@ -97,10 +96,15 @@ export default function FolderScreen() {
           ) : (
             <Surface>
               {files.map((file, i) => (
-                <FileRow key={file.id} file={file} divider={i < files.length - 1}>
+                <FileRow
+                  key={file.id}
+                  file={file}
+                  divider={i < files.length - 1}
+                  onDelete={mine ? () => removeFile.mutate(file) : undefined}
+                  deleting={removeFile.isPending && removeFile.variables?.id === file.id}
+                >
                   <Button label={t('study.resources.open')} icon="external" variant="secondary" onPress={() => open(file, false)} />
                   <Button label={t('study.resources.download')} icon="download" variant="ghost" onPress={() => open(file, true)} />
-                  {mine ? <Button label={t('study.resources.delete')} icon="trash" variant="ghost" onPress={() => removeFile.mutate(file)} /> : null}
                 </FileRow>
               ))}
             </Surface>
@@ -124,7 +128,7 @@ export default function FolderScreen() {
               </View>
             </View>
           ) : (
-            <Button label={t('study.resources.deleteFolder')} variant="ghost" icon="trash" onPress={() => setConfirm(true)} />
+            <Button label={t('study.resources.deleteFolder')} variant="danger" icon="trash" onPress={() => setConfirm(true)} />
           )
         ) : null}
       </View>

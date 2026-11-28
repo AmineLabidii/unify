@@ -36,8 +36,8 @@ export default function Study() {
     <Screen width="reading">
       <ScreenHeader title={t('study.title')} subtitle={t('study.subtitle')} />
       <View className="mt-6 gap-5">
-        <View className="flex-row items-center gap-4 rounded-2xl bg-band p-5" style={{ borderCurve: 'continuous' }}>
-          <View className="flex-1 gap-1">
+        <View className="gap-4 rounded-2xl bg-band p-5" style={{ borderCurve: 'continuous' }}>
+          <View className="gap-1">
             <Text variant="subheading" tone="band-ink">
               {t('study.focus.title')}
             </Text>
@@ -45,7 +45,9 @@ export default function Study() {
               {prefs.data ? t('study.focus.summary', { focus: prefs.data.focusMinutes, rest: prefs.data.shortBreak }) : t('study.focus.body')}
             </Text>
           </View>
-          <Button label={t('study.focus.open')} icon="timer" variant="band" onPress={() => router.push('/study/focus')} />
+          <View className="items-start">
+            <Button label={t('study.focus.open')} icon="timer" variant="band" onPress={() => router.push('/study/focus')} />
+          </View>
         </View>
 
         <Segmented<Section>
@@ -143,13 +145,17 @@ function GroupCard({ group }: { group: StudyGroup }) {
         </View>
       ) : null}
       {join.error ? <Notice tone="danger">{tx(t, `study.groups.errors.${join.error.code}`)}</Notice> : null}
-      <Button
-        label={group.joined ? t('study.groups.leave') : t('study.groups.join')}
-        variant={group.joined ? 'ghost' : 'primary'}
-        disabled={!group.joined && full}
-        loading={join.isPending}
-        onPress={() => join.mutate({ id: group.id, join: !group.joined })}
-      />
+      {group.joined || !full ? (
+        <View className="items-start">
+          <Button
+            label={group.joined ? t('study.groups.leave') : t('study.groups.join')}
+            variant={group.joined ? 'outline' : 'primary'}
+            icon={group.joined ? 'signOut' : 'plus'}
+            loading={join.isPending}
+            onPress={() => join.mutate({ id: group.id, join: !group.joined })}
+          />
+        </View>
+      ) : null}
     </Surface>
   );
 }

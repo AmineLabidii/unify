@@ -94,7 +94,7 @@ export default function LostItemScreen() {
                     onPress={() => remove.mutate({ id: item.data!.id, mine: true, reason: null }, { onSuccess: () => router.back() })}
                   />
                 ) : (
-                  <Button label={t('campus.lost.delete')} variant="ghost" icon="trash" onPress={() => setConfirm(true)} />
+                  <Button label={t('campus.lost.delete')} variant="danger" icon="trash" onPress={() => setConfirm(true)} />
                 )}
               </View>
             ) : null}

@@ -38,7 +38,11 @@ export default function NewGroup() {
             label={t('study.groups.form.mode')}
             value={mode}
             onChange={setMode}
-            options={(['in_person', 'online', 'both'] as const).map((m) => ({ value: m, label: tx(t, `study.groups.mode.${m}`) }))}
+            options={(['in_person', 'online', 'both'] as const).map((m) => ({
+              value: m,
+              label: tx(t, `study.groups.mode.${m}`),
+              shortLabel: m === 'both' ? t('study.groups.bothShort') : undefined,
+            }))}
           />
         </View>
         <Stepper

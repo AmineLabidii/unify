@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import type { IconName } from '@/components/ui/Icon';
 import { Icon } from '@/components/ui/Icon';
@@ -55,17 +55,31 @@ export function FolderRow({ folder, mine, onPress, divider }: { folder: Folder; 
         <View className="flex-row flex-wrap items-center gap-2">
           <Tag label={visibility} tone={folder.visibility === 'public' ? 'leaf' : 'neutral'} />
           {mine ? <Tag label={t('study.resources.yours')} tone="zhar" /> : null}
-          <Text variant="caption" tone="ink-3">
-            {[folder.subject, formatDate(folder.updatedAt, localeTag)].filter(Boolean).join(', ')}
-          </Text>
         </View>
+        <Text variant="caption" tone="ink-3">
+          {[folder.subject, formatDate(folder.updatedAt, localeTag)].filter(Boolean).join(', ')}
+        </Text>
       </View>
       <Icon name="forward" size={18} color={colors['ink-3']} />
     </PressableScale>
   );
 }
 
-export function FileRow({ file, divider, children }: { file: Resource; divider: boolean; children?: React.ReactNode }) {
+export function FileRow({
+  file,
+  divider,
+  onDelete,
+  deleting,
+  children,
+}: {
+  file: Resource;
+  divider: boolean;
+  /** Shown to the folder's owner: a red bin at the end of the name row. */
+  onDelete?: () => void;
+  deleting?: boolean;
+  children?: React.ReactNode;
+}) {
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const { localeTag } = useLanguage();
   return (
@@ -80,6 +94,20 @@ export function FileRow({ file, divider, children }: { file: Resource; divider: 
             {[fileSize(file.sizeBytes, localeTag), formatDate(file.createdAt, localeTag)].filter(Boolean).join(', ')}
           </Text>
         </View>
+        {onDelete ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('study.resources.deleteFile', { name: file.name })}
+            accessibilityState={{ disabled: !!deleting, busy: !!deleting }}
+            disabled={deleting}
+            onPress={onDelete}
+            hitSlop={4}
+            className="h-11 w-11 items-center justify-center rounded-full active:bg-danger-soft"
+            style={{ opacity: deleting ? 0.5 : 1 }}
+          >
+            <Icon name="trash" size={22} color={colors.danger} />
+          </Pressable>
+        ) : null}
       </View>
       {children ? <View className="flex-row flex-wrap gap-2">{children}</View> : null}
     </View>

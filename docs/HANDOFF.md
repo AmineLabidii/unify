@@ -30,16 +30,16 @@ Configure → Repository access). Without it, the git proxy answers 403; then ma
 Work top to bottom. Each item says where to look.
 
 1. **Study polish** (found in the screenshot review on 2026-11-28, `src/app/(student)/study/`):
-   - [ ] `folder/[id].tsx`: the folder name shows twice (header and page title). Keep the page title; give the header the section name (`study.resources.title`).
-   - [ ] `components/study/StudyRows.tsx` → `FileRow`: Open / Download / Delete wrap onto two lines at 390 px, and Delete is green. Make Delete a red icon button at the end of the file's name row; keep Open and Download on one line.
-   - [ ] `folder/[id].tsx`: "Delete this folder" is a green ghost button. Make it red (destructive), still quiet.
-   - [ ] `groups/new.tsx`: the third "How you meet" segment ("In person and online") is cut off on phones. Give it a `shortLabel` ("Both", "Les deux", "كلاهما").
-   - [ ] `index.tsx` focus card: "25 min focus, 5 min break" wraps beside the button on phones. Put the button under the text on narrow screens.
-   - [ ] `index.tsx` → `GroupCard`: a full group the student hasn't joined shows a faded Join button. Hide it; the "Full" tag already says so.
-   - [ ] `FolderRow`: the tags and the "course, date" line wrap differently from row to row. Keep the tags on one line and "course, date" on its own line.
-   - [ ] `focus.tsx`: in round 1 the four round tiles look identical. Outline the current round's tile.
-2. [ ] **Back button on deep links.** Opening a form directly (for example `/study/folder/new`) shows no back arrow, because the stack has nothing under it. Export the stack's anchor from every layout whose first screen is a list: `(student)/home`, `health`, `study`, `campus`, `announcements`; `admin/applications`, `people`, `news`, `reports`; `care/people`, `care/settings`; `club`. Expo Router 58 reads it in `node_modules/expo-router/build/layoutAnchor.js`; check there whether the key is `unstable_settings.initialRouteName` or `anchor`. Verify in the browser.
-3. [ ] Re-run the Study screenshots (phone and desktop, light and dark, English and Arabic) and fix what they show.
+   - [x] `folder/[id].tsx`: the folder name shows twice (header and page title). Keep the page title; give the header the section name (`study.resources.title`).
+   - [x] `components/study/StudyRows.tsx` → `FileRow`: Open / Download / Delete wrap onto two lines at 390 px, and Delete is green. Make Delete a red icon button at the end of the file's name row; keep Open and Download on one line.
+   - [x] `folder/[id].tsx`: "Delete this folder" is a green ghost button. Make it red (destructive), still quiet.
+   - [x] `groups/new.tsx`: the third "How you meet" segment ("In person and online") is cut off on phones. Give it a `shortLabel` ("Both", "Les deux", "كلاهما").
+   - [x] `index.tsx` focus card: "25 min focus, 5 min break" wraps beside the button on phones. Put the button under the text on narrow screens.
+   - [x] `index.tsx` → `GroupCard`: a full group the student hasn't joined shows a faded Join button. Hide it; the "Full" tag already says so.
+   - [x] `FolderRow`: the tags and the "course, date" line wrap differently from row to row. Keep the tags on one line and "course, date" on its own line.
+   - [x] `focus.tsx`: in round 1 the four round tiles look identical. Outline the current round's tile.
+2. [x] **Back button on deep links.** Opening a form directly (for example `/study/folder/new`) shows no back arrow, because the stack has nothing under it. Export the stack's anchor from every layout whose first screen is a list: `(student)/home`, `health`, `study`, `campus`, `announcements`; `admin/applications`, `people`, `news`, `reports`; `care/people`, `care/settings`; `club`. Expo Router 58 reads it in `node_modules/expo-router/build/layoutAnchor.js`; check there whether the key is `unstable_settings.initialRouteName` or `anchor`. Done with `unstable_settings = { anchor: 'index' }` (Expo Router 58 warns on `initialRouteName`).
+3. [x] Re-run the Study screenshots (phone and desktop, light and dark, English and Arabic) and fix what they show.
 4. [ ] **Milestone 4 wrap-up:** tick the list in "Milestone 4 progress", README status, DESIGN.md notes for posts, campus and study. Commit and push.
 5. **Milestone 5 (Finish):**
    - [ ] Accessibility pass on every screen: roles and labels for VoiceOver/TalkBack, focus order, 44 px touch targets, reduced motion, and the largest text size at 390 px wide. Use the checklist in the ui-ux-pro-max skill (`references/pro-rules.md`).
@@ -221,7 +221,7 @@ How an approved account gets its role: approval creates an `account_invitations`
 - [x] **Study** (`20261130000300_study.sql`, 22 tests): private and shared folders with upload, open, download and delete (Storage bucket `resources`); the study-group finder (start, join, leave, members-only contact); the focus timer (lengths, rounds, end sound, background sound, four backgrounds, saved per person).
 - [x] Home: important posts, upcoming events (followed clubs first) and the student's open reports.
 - [x] English, French and Arabic strings for all of the above.
-- [ ] The polish items in "Next steps" 1–3.
+- [x] The polish items in "Next steps" 1–3 (also: media controls keep their left-to-right order and don't mirror in Arabic; every first-step delete button is red).
 
 **Verified for milestone 4 so far:** `npm run typecheck` clean; `npm run test:db` 264/264 (20 foundation, 38 trust, 21 owner, 106 health, 34 announcements, 23 campus, 22 study); in the dev preview, checked in Chrome with Playwright at 390 px and 1440 px, light and dark, English and Arabic, for News, club pages, the club studio, admin news and moderation, Campus, admin reports and Study. No console errors.
 

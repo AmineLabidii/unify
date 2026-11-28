@@ -374,7 +374,8 @@
         "not_found": "This folder isn't available any more.",
         "network": "You're offline. Check your connection and try again.",
         "unknown": "Something went wrong. Try again in a moment."
-      }
+      },
+      "deleteFile": "Delete {{name}}"
     },
     "groups": {
       "title": "Study groups",
@@ -413,7 +414,8 @@
         "not_found": "This group isn't available any more.",
         "network": "You're offline. Check your connection and try again.",
         "unknown": "Something went wrong. Try again in a moment."
-      }
+      },
+      "bothShort": "Both"
     },
     "focus": {
       "title": "Focus timer",

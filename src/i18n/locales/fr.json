@@ -374,7 +374,8 @@
         "not_found": "Ce dossier n'est plus disponible.",
         "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
         "unknown": "Un problème est survenu. Réessaie dans un instant."
-      }
+      },
+      "deleteFile": "Supprimer {{name}}"
     },
     "groups": {
       "title": "Groupes d'étude",
@@ -413,7 +414,8 @@
         "not_found": "Ce groupe n'est plus disponible.",
         "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
         "unknown": "Un problème est survenu. Réessaie dans un instant."
-      }
+      },
+      "bothShort": "Les deux"
     },
     "focus": {
       "title": "Minuteur de concentration",
