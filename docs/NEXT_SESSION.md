@@ -16,7 +16,7 @@ session, with the same judgement and the same standards.
 3. `PRODUCT.md`, `DESIGN.md` and `.impeccable/surfaces/src-app.md`: product truth, the design system and the direction contract. New screens extend this visual world; don't invent a new one.
 
 **Then:**
-1. `npm install`, then `npm run typecheck`, `npm run test:db`, `npm run check:contrast` and `npm run check:i18n`. All four must be green before you change anything.
+1. `npm install`, then `npm run typecheck`, `npm run test:db`, `npm run check:contrast` and `npm run check:i18n`. All four must be green before you change anything. If `npm install` fails with `ENOTFOUND registry.npmjs.org`, package installs are switched off for this session: tell me, and see HANDOFF → "Package installs".
 2. Work through `docs/HANDOFF.md` → "Next steps (in order)" from the first unticked item, top to bottom.
 3. Don't stop to ask me to approve milestones. Keep going until your session's limit.
 4. After every finished step: run the four checks above, look at the changed screens in a real browser (below) and run `python3 scripts/a11y-scan.py <role>` for the roles you touched, then commit and push. In the same commit, tick the step in "Next steps" and add anything new you found, so the next session can start from wherever you stop.
@@ -36,6 +36,7 @@ session, with the same judgement and the same standards.
 
 **Environment notes:**
 - A cloud workspace can usually reach npm and GitHub but **not** Supabase or Clerk, so it can't apply migrations or deploy Edge Functions. Give me the exact steps (SQL editor or `npx supabase db push`), or run them on my computer if the session is linked to it.
+- Pushing needs GitHub connected to the session (claude.ai → Settings → Connectors) and the Claude GitHub app allowed on the repo. If the git proxy answers 403, send me a bundle and the push commands.
 - Use `EXPO_OFFLINE=1 npx expo install …` if `expo install` fails on the network.
 - After adding routes, start the dev server once so the typed routes regenerate before `npm run typecheck`.
 

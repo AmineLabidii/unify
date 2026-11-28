@@ -285,6 +285,7 @@ Every delete starts as a red outline button (`danger`) and asks once in place be
 ### Do:
 - Use palette tokens through classes (`bg-surface`, `text-ink-2`). Raw hex belongs only in `palette.js`.
 - Put new strings in `en.json` first, then `fr.json` and `ar.json`.
+- Pass every number that a word counts as `count`, and give that string its plural forms (all six in Arabic). For a second number in the same sentence, nest a counted unit (`docs/HANDOFF.md`, decision 28).
 - Use `Icon` names from the registry and add new glyphs there (Phosphor, one family).
 - Write empty states as an invitation, and write errors as what happened plus how to fix it.
 

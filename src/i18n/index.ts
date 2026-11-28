@@ -5,6 +5,11 @@ import { initReactI18next } from 'react-i18next';
 import ar from './locales/ar.json';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
+import pluralRules from './plural-rules';
+
+// Hermes (iOS and Android) has no Intl.PluralRules, and without it i18next only knows "one" and
+// "other", so Arabic would never say "متابعان". This adds CLDR's rules for en/fr/ar where missing.
+pluralRules.install();
 
 /**
  * Translations. English is the source of truth: add every new string to en.json first, then

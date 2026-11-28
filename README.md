@@ -51,7 +51,7 @@ around the real screens without a backend. Development builds only.
 | `npm run typecheck` | TypeScript check |
 | `npm run test:db` | Runs the migrations in an in-process Postgres and tests the RLS policies |
 | `npm run check:contrast` | Checks every colour pairing against WCAG AA, light and dark |
-| `npm run check:i18n` | Checks French and Arabic against English (keys, variables, Arabic plurals) |
+| `npm run check:i18n` | Checks French and Arabic against English (keys, variables, plural forms, nesting) and the plural rules used on phones |
 | `python3 scripts/a11y-scan.py <role>` | axe-core accessibility scan of every screen of a role (dev preview) |
 | `npm run sounds` | Regenerates the focus-timer sounds |
 | `npm run db:seed` | Adds a university and its email domains from `.env` |

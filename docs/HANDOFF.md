@@ -22,8 +22,15 @@ reasonable choice, state it, and continue.
 
 **Pushing:** the Claude GitHub app on the owner's account must have access to
 `AmineLabidii/unify` (GitHub → Settings → Applications → Installed GitHub Apps → Claude →
-Configure → Repository access). Without it, the git proxy answers 403; then make a bundle
-(`git bundle create unify.bundle --all`) and send it to the owner with the push commands.
+Configure → Repository access), and the Claude session needs GitHub connected (claude.ai →
+Settings → Connectors). Without it, the git proxy answers 403 ("not in this session's authorized
+repository set"); then make a bundle (`git bundle create unify.bundle main`) and send it to the
+owner with the push commands.
+
+**Package installs:** if `npm install` fails with `ENOTFOUND registry.npmjs.org`, that session's
+account has package installs switched off, so nothing can be type-checked, tested against the
+database or opened in a browser. Only `check:i18n` and `check:contrast` run without packages. Do
+only work those two can check, and leave the rest for a session that can install.
 
 ## Next steps (in order)
 
@@ -42,10 +49,13 @@ Work top to bottom. Each item says where to look.
 3. [x] Re-run the Study screenshots (phone and desktop, light and dark, English and Arabic) and fix what they show.
 4. [x] **Milestone 4 wrap-up:** the list in "Milestone 4 progress", README status, DESIGN.md notes for posts, campus rows, Study and destructive actions.
 5. **Milestone 5 (Finish):**
+   - [ ] **First, look at the plurals fix in a browser.** The session on the night of 2026-11-28 couldn't install packages (no `node_modules`), so it only ran `check:i18n` and `check:contrast`. Run `npm run typecheck`, then in the dev preview, in English, French and Arabic, look at: the psychologist's People list, a case page ("The last 7 days: 5 check-ins") and the Rule tab (steppers at 1, 2 and 11 days, the condition lines, the summary); the student's Study tab (focus card, group cards "3 of 8 people"), the focus settings steppers, a new group's size, and the trends chart's screen-reader label; the owner's Universities ("3 admins, 120 students"). Then `python3 scripts/a11y-scan.py psychologist ar` and `student ar`.
    - [x] Accessibility pass, automated part: `scripts/a11y-scan.py` (axe-core, WCAG 2.2 A and AA) is clean for every screen of every role, and nothing overflows at 320 px in English, French or Arabic. See "Accessibility" below.
    - [ ] Accessibility pass, by hand: VoiceOver and TalkBack on a real phone (reading order, the adjustable steppers, the check-in), the largest OS text size, and Reduce Motion. Needs a device; do it with the real-key run.
-   - [x] French and Arabic, structural: `npm run check:i18n` (every key, every `{{variable}}`, all six Arabic plural forms) passes for 1,001 strings; the axe scan and the 320 px check pass in Arabic and French.
-   - [ ] French and Arabic, by a native speaker: read every screen once in each language (the Arabic plural of "days" in the care strings is simplified). Ask the owner, who can read both.
+   - [ ] On the same phone, check Arabic plurals: a club with 2 followers says "متابعان", and the Rule tab says "14 يومًا". Hermes has no `Intl.PluralRules`, so `src/i18n/plural-rules.js` fills it in (decision 29); it hasn't run on a device yet.
+   - [x] French and Arabic, structural: `npm run check:i18n` (every key, every `{{variable}}`, the plural forms of each language, every `$t()` nesting, and the phone plural rules against Node's) passes for 1,015 strings; the axe scan and the 320 px check pass in Arabic and French.
+   - [x] Counted words agree in all three languages (2026-11-28): Arabic uses CLDR's forms (يوم واحد، يومين، 5 أيام، 14 يومًا) for days, minutes, rounds, people, check-ins, admins and students, and English and French say "1 check-in", "1 day", "0 jour". See decision 28 and "Gotchas".
+   - [ ] French and Arabic, by a native speaker: read every screen once in each language. Ask the owner, who can read both.
    - [x] Demo seed: `supabase/seed/demo.sql` and `remove-demo.sql` (25 checks in `supabase/tests/seed.test.mjs`), documented in SETUP step 11. No shared folders are seeded, because files need real Storage objects; add some by hand in a demo.
    - [x] Admin moderation: Reports tab → Moderation → **Lost and found** and **Shared folders**, each with Remove and a required reason (audited). Removing a shared folder also deletes its files (new Storage rule "Admins delete files at their university" in the study migration).
    - [ ] The anonymous campus-trends card (`campus_wellbeing()`) only if the owner says yes (open question).
@@ -83,7 +93,7 @@ npm run web              # web only
 npm run typecheck        # tsc --noEmit (keep it clean)
 npm run test:db          # runs every migration in an in-process Postgres and tests RLS
 npm run check:contrast   # WCAG AA for every palette pairing, both themes
-npm run check:i18n       # French and Arabic match English (keys, variables, Arabic plurals)
+npm run check:i18n       # French and Arabic match English (keys, variables, plurals, nesting, phone plural rules)
 python3 scripts/a11y-scan.py <role> [en|fr|ar]   # axe-core on every screen of a role (see Accessibility)
 npm run icons            # regenerates app icons from the mark
 npm run sounds           # regenerates the focus-timer sounds in assets/sounds/
@@ -123,6 +133,8 @@ to preview the real screens. Production builds ignore it.
 25. **Study files live in the private Storage bucket `resources`** at `<university>/<folder>/<time>-<file name>`, at most 50 MB. Storage policies mirror the folder's rules, and files open through signed links that last an hour. The bucket and its policies are created by the study migration (skipped where Supabase Storage doesn't exist, as in the tests).
 26. **Study groups:** anyone at the university can browse them; the contact line (a chat link, a room) is shown only to members. When the last member leaves, the group is deleted.
 27. **Focus-timer sounds are generated** by `scripts/generate-sounds.mjs` (a chime, a bell, rain, waves, soft brown noise, and "calm keys", a 12-second music loop of four slow chords for the brief's "music"), so there are no licences to track. The timer counts down to a clock time, so it stays right if the phone sleeps; the screen stays awake while it runs; each person's settings are saved in `pomodoro_prefs`.
+28. **Counted words live in the translations, not in code.** A string with one number passes it as `count` and has plural keys (`_one`, `_other`; Arabic all six). When the noun follows a different number than `count` ("4 of 14 days": Arabic agrees with 14, French with 4), or a sentence has two numbers, the language that needs it nests a counted unit: `$t(units.days, {"count": {{days}} })`. This is i18next's documented nesting, needs no code change, and lets each language choose which number its noun follows. The Arabic forms are CLDR's unit patterns (Node's `Intl.NumberFormat(..., { style: 'unit' })` prints them).
+29. **Plural rules on phones come from `src/i18n/plural-rules.js`,** a small CommonJS module with CLDR's rules for English, French and Arabic that `src/i18n/index.ts` installs only when `Intl.PluralRules` is missing (Hermes). It avoids a new dependency; `npm run check:i18n` compares it with Node's ICU on about 4,000 numbers, cardinal and ordinal. If a fourth language comes, add its rules there or switch to `@formatjs/intl-pluralrules` (`polyfill-force` plus locale data).
 
 ## Gotchas found the hard way
 
@@ -143,6 +155,10 @@ to preview the real screens. Production builds ignore it.
 - **RLS and `insert … returning`:** the new row must also pass a SELECT policy. A SELECT policy that calls a function which queries the same table can't see the new row yet, so write the column checks inline in the policy (see `resource_folders`, `study_groups`).
 - **Subqueries inside a policy are filtered by the other table's RLS.** If the other table hides the rows, the policy quietly fails.
 - **A `*.preview.ts` file may only `import type` from its main module.** A value import makes a require cycle, and the web bundle crashes with "Cannot access … before initialization".
+- **Numbers in strings:** i18next only picks a plural form from `count`. For any other number (`days`, `capacity`, `admins`), nest a counted key and give it the number as its count, as in `care.people.rules.*` in ar.json. Put only numbers inside nesting options: `escapeValue` is off, so a quote in a string value could rewrite the options. `npm run check:i18n` catches a nested key that doesn't exist, options that aren't JSON, and a plural nested without a count.
+- **Arabic duals change with the grammar around them.** `units.days`, `units.people` and `care.rule.windowValue` sit after آخر, من, عن or انتظر, so their dual is يومين / شخصين. Stand-alone values use the -ان dual (شخصان, دقيقتان, جولتان). Check the sentence before reusing a unit somewhere new.
+- **`units.*` exists for French and Arabic nesting.** English doesn't use those keys, but `check:i18n` needs every key in English, so keep them.
+- **Hermes has no `Intl.PluralRules`.** Without it, i18next 27 only resolves `_one` and `_other`, so Arabic stops at two forms and French says "0 jours". `src/i18n/plural-rules.js` covers it (decision 29); don't remove the `install()` call in `src/i18n/index.ts`.
 
 ## What's in the repo
 
@@ -173,7 +189,8 @@ src/lib/
   profile.ts                  useProfile(): ensure_my_profile RPC, typed errors
   roles.ts, env.ts, query.tsx, storage.ts, universities.ts
 src/theme/                    palette.js (colour truth), tokens.ts, ThemeProvider, fonts, web styles
-src/i18n/                     i18next setup, LanguageProvider (RTL), locales/en|fr|ar.json
+src/i18n/                     i18next setup, LanguageProvider (RTL), plural-rules.js (for Hermes),
+                              locales/en|fr|ar.json
 src/components/               ui/ (Text, Button, TextField, Segmented, ListRow, Notice…),
                               layout/, navigation/ (TabBar: bottom bar + rail), brand/ (Logo, Mosaic),
                               health/ (WeekStrip, LevelOption, MonthMosaic, TrendChart, scales),

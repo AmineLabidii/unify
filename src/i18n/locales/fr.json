@@ -14,6 +14,12 @@
     "signOut": "Se déconnecter",
     "previewBanner": "Mode aperçu. Aucun serveur n'est connecté."
   },
+  "units": {
+    "days_one": "{{count}} jour",
+    "days_other": "{{count}} jours",
+    "people_one": "{{count}} personne",
+    "people_other": "{{count}} personnes"
+  },
   "roles": {
     "student": "Étudiant·e",
     "club": "Club",
@@ -221,7 +227,8 @@
       "legend": "Couleurs de l'humeur",
       "empty": "Aucun point sur cette période.",
       "chart": "{{measure}} sur cette période",
-      "chartSummary": "{{measure}} : {{count}} points. Plus c'est haut sur le graphique, plus la journée était facile.",
+      "chartSummary_one": "{{measure}} : {{count}} point. Plus c'est haut sur le graphique, plus la journée était facile.",
+      "chartSummary_other": "{{measure}} : {{count}} points. Plus c'est haut sur le graphique, plus la journée était facile.",
       "higherEasier": "Plus c'est haut, plus la journée était facile.",
       "noCheckin": "Pas de point",
       "pickDay": "Touche un jour pour voir tes réponses.",
@@ -918,7 +925,11 @@
       "slug": "Code court",
       "slugHint": "Lettres minuscules, chiffres et tirets, par exemple isi ou enit.",
       "save": "Enregistrer l'université",
-      "counts": "{{admins}} admins, {{students}} étudiant·es",
+      "counts": "$t(admin.universities.admins, {\"count\": {{admins}} }), $t(admin.universities.students, {\"count\": {{students}} })",
+      "admins_one": "{{count}} admin",
+      "admins_other": "{{count}} admins",
+      "students_one": "{{count}} étudiant·e",
+      "students_other": "{{count}} étudiant·es",
       "noDomains": "Aucun domaine pour l'instant, donc personne ne peut rejoindre.",
       "domain": "Domaine e-mail",
       "domainHint": "La partie après @, par exemple isi.utm.tn",
@@ -1059,9 +1070,12 @@
         "withdrawn": "Message retiré"
       },
       "rules": {
-        "mood": "Humeur basse {{count}} jours sur {{days}}",
-        "sleep": "Sommeil difficile {{count}} jours sur {{days}}",
-        "stress": "Stress élevé {{count}} jours sur {{days}}"
+        "mood_one": "Humeur basse {{count}} jour sur {{days}}",
+        "mood_other": "Humeur basse {{count}} jours sur {{days}}",
+        "sleep_one": "Sommeil difficile {{count}} jour sur {{days}}",
+        "sleep_other": "Sommeil difficile {{count}} jours sur {{days}}",
+        "stress_one": "Stress élevé {{count}} jour sur {{days}}",
+        "stress_other": "Stress élevé {{count}} jours sur {{days}}"
       }
     },
     "case": {
@@ -1070,7 +1084,8 @@
       "sharedOn": "Partagé le {{date}}",
       "whySharedTitle": "Pourquoi cette personne apparaît",
       "nowTitle": "Les {{days}} derniers jours",
-      "nowCheckins": "{{count}} points",
+      "nowCheckins_one": "{{count}} point",
+      "nowCheckins_other": "{{count}} points",
       "average": "Moyenne",
       "daysTitle": "Les quatre dernières semaines",
       "take": "Prendre ce dossier",
@@ -1153,7 +1168,8 @@
       "title": "La règle",
       "subtitle": "Décide quand un·e étudiant·e qui partage apparaît dans ta liste. Les changements s'appliquent dès son prochain point du jour.",
       "window": "Regarder les",
-      "windowValue": "{{count}} jours",
+      "windowValue_one": "{{count}} jour",
+      "windowValue_other": "{{count}} jours",
       "mood": "Humeur basse",
       "sleep": "Sommeil difficile",
       "stress": "Stress élevé",
@@ -1171,9 +1187,12 @@
       "decrease": "Moins",
       "increase": "Plus",
       "line": {
-        "mood": "Humeur {{level}} ou moins, au moins {{count}} jours sur {{days}}",
-        "sleep": "Sommeil {{level}} ou moins, au moins {{count}} jours sur {{days}}",
-        "stress": "Stress {{level}} ou plus, au moins {{count}} jours sur {{days}}"
+        "mood_one": "Humeur {{level}} ou moins, au moins {{count}} jour sur {{days}}",
+        "mood_other": "Humeur {{level}} ou moins, au moins {{count}} jours sur {{days}}",
+        "sleep_one": "Sommeil {{level}} ou moins, au moins {{count}} jour sur {{days}}",
+        "sleep_other": "Sommeil {{level}} ou moins, au moins {{count}} jours sur {{days}}",
+        "stress_one": "Stress {{level}} ou plus, au moins {{count}} jour sur {{days}}",
+        "stress_other": "Stress {{level}} ou plus, au moins {{count}} jours sur {{days}}"
       },
       "errors": {
         "invalid_input": "Une condition ne peut pas demander plus de jours que la période regardée.",
