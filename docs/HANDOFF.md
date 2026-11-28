@@ -46,7 +46,8 @@ Work top to bottom. Each item says where to look.
    - [ ] Accessibility pass, by hand: VoiceOver and TalkBack on a real phone (reading order, the adjustable steppers, the check-in), the largest OS text size, and Reduce Motion. Needs a device; do it with the real-key run.
    - [ ] French and Arabic: review every string (French and Arabic were written alongside English; the Arabic plural of "days" in the care strings is simplified), then look at every screen in Arabic for RTL mistakes.
    - [x] Demo seed: `supabase/seed/demo.sql` and `remove-demo.sql` (25 checks in `supabase/tests/seed.test.mjs`), documented in SETUP step 11. No shared folders are seeded, because files need real Storage objects; add some by hand in a demo.
-   - [ ] Admin: a "Remove shared folder" action (the `remove_resource_folder` RPC exists and is tested). The anonymous campus-trends card (`campus_wellbeing()`) only if the owner says yes (open question).
+   - [x] Admin moderation: Reports tab → Moderation → **Lost and found** and **Shared folders**, each with Remove and a required reason (audited). Removing a shared folder also deletes its files (new Storage rule "Admins delete files at their university" in the study migration).
+   - [ ] The anonymous campus-trends card (`campus_wellbeing()`) only if the owner says yes (open question).
    - [ ] Server-side admin two-step check (see "Milestone 2 progress" → follow-up), once a real token shows the `fva` claim.
    - [ ] App icon and splash check, `eas.json` for store builds, `npm run export:web` check.
    - [ ] **End-to-end with real keys** (needs the owner's public values; secret keys go into their local `.env` and Supabase secrets, never into chat): sign-up → approval → invitation → check-in → sharing → flag → outreach → booking; a club posts an event, a student follows and sees it on Home; a file upload and download.

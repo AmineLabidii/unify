@@ -979,6 +979,28 @@
       "noteHint": "They see it next to the status.",
       "save": "Update report",
       "saved": "Updated."
+    },
+    "moderation": {
+      "title": "Moderation",
+      "lostTitle": "Lost and found",
+      "lostBody": "Remove posts that break the rules or share someone's private details.",
+      "foldersTitle": "Shared folders",
+      "foldersBody": "Remove shared folders that hold files people shouldn't share. Private folders never appear here.",
+      "remove": "Remove",
+      "reason": "Why are you removing it?",
+      "reasonHint": "Saved in the audit log with the removal.",
+      "reasonMissing": "Write a reason first.",
+      "confirm": "Remove it",
+      "empty": "Nothing to check here.",
+      "errors": {
+        "note_required": "Write a reason first.",
+        "not_found": "It was already removed.",
+        "invalid_input": "Something in the request was wrong. Try again.",
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again in a moment.",
+        "group_full": "Something went wrong. Try again in a moment.",
+        "too_large": "Something went wrong. Try again in a moment."
+      }
     }
   },
   "acceptInvite": {

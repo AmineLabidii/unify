@@ -311,4 +311,9 @@ begin
     create policy "Delete resources from your own folders" on storage.objects for delete to authenticated
     using (bucket_id = 'resources' and app.owns_folder(((storage.foldername(name))[2])::uuid))
   $p$;
+  -- When an admin removes a shared folder (remove_resource_folder), the app deletes its files too.
+  execute $p$
+    create policy "Admins delete files at their university" on storage.objects for delete to authenticated
+    using (bucket_id = 'resources' and app.can_manage(((storage.foldername(name))[1])::uuid))
+  $p$;
 end $$;

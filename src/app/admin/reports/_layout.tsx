@@ -13,6 +13,8 @@ export default function ReportsStack() {
     <Stack screenOptions={options}>
       <Stack.Screen name="index" options={{ headerShown: false, title: t('admin.tabs.reports') }} />
       <Stack.Screen name="[id]" options={{ title: t('admin.reports.title') }} />
+      <Stack.Screen name="lost" options={{ title: t('admin.moderation.lostTitle') }} />
+      <Stack.Screen name="folders" options={{ title: t('admin.moderation.foldersTitle') }} />
     </Stack>
   );
 }

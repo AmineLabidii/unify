@@ -979,6 +979,28 @@
       "noteHint": "Elle la voit à côté du statut.",
       "save": "Mettre à jour",
       "saved": "Mis à jour."
+    },
+    "moderation": {
+      "title": "Modération",
+      "lostTitle": "Objets perdus et trouvés",
+      "lostBody": "Retirez les annonces qui ne respectent pas les règles ou qui exposent les données privées de quelqu'un.",
+      "foldersTitle": "Dossiers partagés",
+      "foldersBody": "Retirez les dossiers partagés qui contiennent des fichiers à ne pas partager. Les dossiers privés n'apparaissent jamais ici.",
+      "remove": "Retirer",
+      "reason": "Pourquoi le retirez-vous ?",
+      "reasonHint": "Enregistré dans le journal d'audit avec le retrait.",
+      "reasonMissing": "Écrivez d'abord une raison.",
+      "confirm": "Le retirer",
+      "empty": "Rien à vérifier ici.",
+      "errors": {
+        "note_required": "Écrivez d'abord une raison.",
+        "not_found": "C'est déjà retiré.",
+        "invalid_input": "Un élément de la demande était incorrect. Réessayez.",
+        "network": "Vous êtes hors ligne. Vérifiez votre connexion et réessayez.",
+        "unknown": "Un problème est survenu. Réessayez dans un instant.",
+        "group_full": "Un problème est survenu. Réessayez dans un instant.",
+        "too_large": "Un problème est survenu. Réessayez dans un instant."
+      }
     }
   },
   "acceptInvite": {

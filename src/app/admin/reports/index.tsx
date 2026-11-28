@@ -6,8 +6,9 @@ import { View } from 'react-native';
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { ReportRow } from '@/components/campus/CampusRows';
 import { Screen } from '@/components/layout/Screen';
+import { ListRow } from '@/components/ui/ListRow';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
+import { EmptyLine, Section } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
 import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
@@ -60,6 +61,23 @@ export default function AdminReports() {
             ))}
           </Surface>
         )}
+        <Section title={t('admin.moderation.title')}>
+          <Surface>
+            <ListRow
+              icon="hand"
+              title={t('admin.moderation.lostTitle')}
+              subtitle={t('admin.moderation.lostBody')}
+              onPress={() => router.push('/admin/reports/lost')}
+              divider
+            />
+            <ListRow
+              icon="folder"
+              title={t('admin.moderation.foldersTitle')}
+              subtitle={t('admin.moderation.foldersBody')}
+              onPress={() => router.push('/admin/reports/folders')}
+            />
+          </Surface>
+        </Section>
       </View>
     </Screen>
   );

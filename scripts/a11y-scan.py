@@ -17,7 +17,7 @@ ROUTES = {
              '/study', '/study/folder/f2', '/study/folder/new', '/study/groups/new', '/study/focus',
              '/campus', '/campus/item/l1', '/campus/post', '/campus/report/new', '/campus/report/r1',
              '/announcements', '/announcements/n1', '/announcements/e1', '/announcements/clubs', '/announcements/club/club-ieee'],
- 'admin': ['/admin/applications', '/admin/people', '/admin/people/invite', '/admin/news', '/admin/news/compose', '/admin/reports', '/admin/reports/r2', '/admin/audit', '/admin/settings'],
+ 'admin': ['/admin/applications', '/admin/people', '/admin/people/invite', '/admin/news', '/admin/news/compose', '/admin/reports', '/admin/reports/r2', '/admin/reports/lost', '/admin/reports/folders', '/admin/audit', '/admin/settings'],
  'psychologist': ['/care/people', '/care/people/case-sami', '/care/people/reach?id=case-sami', '/care/chats', '/care/rule', '/care/settings', '/care/settings/service'],
  'club': ['/club', '/club/compose', '/club/settings'],
  'signed-out': ['/welcome', '/sign-in', '/sign-up', '/create-account', '/apply/club', '/verify-email'],

@@ -168,11 +168,19 @@ export function useDeleteFolder() {
     mutationFn: ({ id, mine, reason, paths }) =>
       guard(async () => {
         if (preview) return previewStudy.deleteFolder(id);
-        if (mine && paths.length) await db().storage.from('resources').remove(paths);
-        const { error } = mine
-          ? await db().from('resource_folders').delete().eq('id', id)
-          : await db().rpc('remove_resource_folder', { p_id: id, p_reason: reason });
+        if (mine) {
+          if (paths.length) await db().storage.from('resources').remove(paths);
+          const { error } = await db().from('resource_folders').delete().eq('id', id);
+          if (error) throw error;
+          return;
+        }
+        // An admin removing a shared folder: note its files, remove the folder (checked and
+        // audited by the database), then delete the files, which nobody can open any more.
+        const { data: files } = await db().from('resources').select('storage_path').eq('folder_id', id);
+        const { error } = await db().rpc('remove_resource_folder', { p_id: id, p_reason: reason });
         if (error) throw error;
+        const stored = (files ?? []).map((f) => f.storage_path as string);
+        if (stored.length) await db().storage.from('resources').remove(stored);
       }),
     onSuccess: invalidate,
   });
