@@ -25,6 +25,16 @@ for (const scheme of ['light', 'dark']) {
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${scheme.padEnd(5)} ${fg} on ${bg}: ${value.toFixed(2)} (needs ${min})`);
   }
 }
+// Labels inside the mood fills (Health): the day number or level word on each tile.
+for (const scheme of ['light', 'dark']) {
+  const { fill, ink } = palette.mood[scheme];
+  fill.forEach((bg, i) => {
+    const value = ratio(ink[i], bg);
+    const ok = value >= 4.5;
+    if (!ok) failures += 1;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${scheme.padEnd(5)} mood ${i + 1} label: ${value.toFixed(2)} (needs 4.5)`);
+  });
+}
 if (failures) {
   console.error(`\n${failures} pair(s) below WCAG AA.`);
   process.exit(1);

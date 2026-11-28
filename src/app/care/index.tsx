@@ -1,5 +1,5 @@
-import { AreaHome } from '@/components/area/AreaHome';
+import { Redirect } from 'expo-router';
 
-export default function CareHome() {
-  return <AreaHome area="care" />;
+export default function CareIndex() {
+  return <Redirect href="/care/people" />;
 }

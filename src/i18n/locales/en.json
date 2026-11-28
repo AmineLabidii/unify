@@ -114,7 +114,9 @@
       "title": "Your week",
       "caption": "One tile a day. Your check-ins are private to you.",
       "today": "Today",
-      "dayLabel": "{{day}}, no check-in"
+      "dayLabel": "{{day}}, no check-in",
+      "checkIn": "Check in",
+      "seeHealth": "Open Health"
     },
     "important": {
       "title": "Important",
@@ -131,11 +133,205 @@
   },
   "health": {
     "title": "Health",
-    "subtitle": "A short daily check-in about mood, sleep and stress.",
+    "subtitle": "Just for you. Private unless you choose to share.",
     "privateTitle": "Private by default",
     "privateBody": "Only you can see your check-ins. Nothing is shared unless you choose to, and you can change your mind at any time.",
     "noLabelsTitle": "No scores, no labels",
-    "noLabelsBody": "Unify never diagnoses anyone. Your trends are there to help you notice how your weeks feel."
+    "noLabelsBody": "Unify never diagnoses anyone. Your trends are there to help you notice how your weeks feel.",
+    "today": {
+      "askTitle": "How are you feeling today?",
+      "askBody": "Three quick questions. Only you see your answers.",
+      "start": "Check in",
+      "doneTitle": "You checked in today",
+      "doneBody": "Come back tomorrow to add the next tile.",
+      "change": "Change today's answers"
+    },
+    "week": {
+      "title": "This week",
+      "day": "{{day}}: {{mood}} mood",
+      "empty": "{{day}}: no check-in",
+      "today": "Today"
+    },
+    "measure": {
+      "mood": "Mood",
+      "sleep": "Sleep",
+      "stress": "Stress"
+    },
+    "scale": {
+      "mood": {
+        "question": "How are you feeling today?",
+        "hint": "Pick what fits best. There's no wrong answer.",
+        "1": "Very low",
+        "2": "Low",
+        "3": "Okay",
+        "4": "Good",
+        "5": "Great"
+      },
+      "sleep": {
+        "question": "How did you sleep last night?",
+        "hint": "Think about how rested you feel now.",
+        "1": "Barely slept",
+        "2": "Restless",
+        "3": "Okay",
+        "4": "Rested",
+        "5": "Very rested"
+      },
+      "stress": {
+        "question": "How stressed do you feel?",
+        "hint": "Exams, money, people: anything counts.",
+        "1": "Calm",
+        "2": "A bit tense",
+        "3": "Stressed",
+        "4": "Very stressed",
+        "5": "Overwhelmed"
+      }
+    },
+    "checkin": {
+      "progress": "Question {{n}} of 3",
+      "close": "Close the check-in",
+      "back": "Previous question",
+      "saving": "Saving your check-in",
+      "error": "Your check-in didn't save. Check your connection and try again.",
+      "retry": "Try again",
+      "doneTitle": "Thanks for checking in",
+      "doneBody": "Your week fills in one tile at a time. See you tomorrow.",
+      "hardTitle": "Thanks for being honest",
+      "hardBody": "Hard days happen. Be gentle with yourself today, and reach out if you'd like to talk.",
+      "talk": "Need to talk?",
+      "done": "Done"
+    },
+    "trends": {
+      "title": "Your trends",
+      "link": "See your trends",
+      "linkBody": "Your weeks and months, tile by tile.",
+      "range": "Period",
+      "week": "Week",
+      "month": "Month",
+      "previousWeek": "Previous week",
+      "nextWeek": "Next week",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "thisWeek": "This week",
+      "checkins": "Days checked in",
+      "goodDays": "Good days",
+      "hardDays": "Harder days",
+      "goodHint": "Mood good or great",
+      "hardHint": "Mood low or very low",
+      "legend": "Mood colours",
+      "empty": "No check-ins in this period.",
+      "chart": "{{measure}} over this period",
+      "chartSummary": "{{measure}}: {{count}} check-ins. Higher on the chart means an easier day.",
+      "higherEasier": "Higher means an easier day.",
+      "noCheckin": "No check-in",
+      "pickDay": "Tap a day to see your answers.",
+      "showList": "Show as a list",
+      "showCalendar": "Show as a calendar",
+      "future": "{{day}}: not yet"
+    },
+    "sharing": {
+      "rowTitle": "Sharing with the wellbeing team",
+      "on": "On",
+      "off": "Off",
+      "title": "Sharing",
+      "intro": "Your check-ins are private. You can let your university's psychologists see them when things get hard, so someone can offer support.",
+      "consent": "If your check-ins suggest you're struggling, a university psychologist will see your name and summary and may reach out to you.",
+      "whatTitle": "What a psychologist would see",
+      "what1": "Your name and university email.",
+      "what2": "How many harder days you had recently, and your answers from the last four weeks.",
+      "what3": "Only once your check-ins meet the rule the psychologists set. Until then, nobody sees anything.",
+      "neverTitle": "What stays private",
+      "never1": "Administration, clubs and other students never see anything about your health.",
+      "never2": "You can turn sharing off at any time. It stops straight away.",
+      "nameLabel": "Your name",
+      "nameHint": "The psychologist will see this name.",
+      "turnOn": "Turn on sharing",
+      "turnOff": "Turn off sharing",
+      "onSince": "Sharing is on since {{date}}.",
+      "offNow": "Sharing is off. Only you can see your check-ins.",
+      "confirmOffTitle": "Turn off sharing?",
+      "confirmOffBody": "Psychologists stop seeing your check-ins straight away. A chat you already booked stays booked.",
+      "historyTitle": "What has happened",
+      "historyEmpty": "Nothing yet.",
+      "history": {
+        "sharing_on": "You turned sharing on",
+        "sharing_off": "You turned sharing off",
+        "health_deleted": "You deleted your check-ins",
+        "flag_raised": "Your summary was shared with the wellbeing team",
+        "flag_viewed": "{{name}} looked at your summary",
+        "flag_viewedAnon": "A psychologist looked at your summary",
+        "outreach_sent": "{{name}} reached out to you",
+        "outreach_sentAnon": "A psychologist reached out to you",
+        "outreach_booked": "You booked a time to talk",
+        "outreach_declined": "You said not now",
+        "booking_cancelled": "A booked chat was cancelled"
+      },
+      "deleteTitle": "Delete my check-ins",
+      "deleteBody": "Removes every check-in and turns sharing off. This can't be undone.",
+      "deleteConfirm": "Delete everything",
+      "deleted": "Your check-ins are deleted.",
+      "errors": {
+        "name_required": "Add your name so the psychologist knows who you are.",
+        "invalid_input": "Use 2 to 120 characters for your name.",
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again in a moment."
+      }
+    },
+    "support": {
+      "rowTitle": "Need to talk?",
+      "rowBody": "Your university's wellbeing service, and help right now.",
+      "title": "Need to talk?",
+      "intro": "You don't have to wait for things to get worse. Talking helps, even about small things.",
+      "urgentTitle": "If you're in danger right now",
+      "urgentBody": "Call emergency services. You don't need to explain everything.",
+      "samu": "Medical emergencies (SAMU)",
+      "police": "Police",
+      "call": "Call {{number}}",
+      "serviceTitle": "Your university's wellbeing service",
+      "serviceMissing": "Your university hasn't added these details yet. The student affairs office can point you to them.",
+      "place": "Where",
+      "hours": "When",
+      "email": "Email",
+      "phone": "Phone",
+      "trustTitle": "Someone you trust",
+      "trustBody": "A friend, someone in your family or a teacher you get on with can help too.",
+      "shareHint": "Want the wellbeing team to be able to reach out to you?",
+      "shareAction": "About sharing"
+    },
+    "outreach": {
+      "cardTitle": "{{name}} would like to check in with you",
+      "cardBody": "From your university's wellbeing service.",
+      "bookedCard": "You're meeting {{name}} {{time}}",
+      "open": "See message",
+      "title": "Message",
+      "role": "University psychologist",
+      "pick": "Pick a time that works for you",
+      "inPerson": "In person",
+      "online": "Online",
+      "minutes": "{{count}} min",
+      "book": "Book this time",
+      "notNow": "Not now",
+      "replyLabel": "Add a note (optional)",
+      "replyHint": "For example, a time that suits you better.",
+      "bookedTitle": "You're booked",
+      "bookedBody": "{{name}} will see you then. If something comes up, you can cancel.",
+      "cancel": "Cancel this chat",
+      "cancelLabel": "Say why (optional)",
+      "confirmCancel": "Cancel the chat",
+      "declinedTitle": "You said not now",
+      "declinedBody": "That's okay. The wellbeing service is still there whenever you want it.",
+      "cancelledTitle": "This chat was cancelled",
+      "yourNote": "Your note",
+      "errors": {
+        "slot_unavailable": "That time isn't available any more. Pick another one.",
+        "outreach_closed": "This message was already answered.",
+        "outreach_not_found": "This message isn't available any more.",
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again in a moment."
+      },
+      "details": "See details"
+    },
+    "loadError": "Your check-ins didn't load. Check your connection and try again.",
+    "doorsTitle": "Privacy and support"
   },
   "study": {
     "title": "Study",
@@ -538,5 +734,179 @@
     "codesBody": "If you lose your phone, each of these codes lets you sign in once. Keep them somewhere safe, away from your phone.",
     "noCodes": "Backup codes couldn't be created right now. You can make them later from your account.",
     "done": "I've saved them"
+  },
+  "care": {
+    "tabs": {
+      "people": "People",
+      "chats": "Chats",
+      "rule": "Rule"
+    },
+    "people": {
+      "title": "People to check on",
+      "subtitle": "Students who share their check-ins and met your rule.",
+      "filter": "Cases",
+      "open": "Open",
+      "closed": "Closed",
+      "emptyOpen": "Nobody needs a check-in right now.",
+      "emptyClosed": "No closed cases yet.",
+      "raised": "Shared {{date}}",
+      "mine": "Yours",
+      "nextChat": "Chat {{time}}",
+      "status": {
+        "open": "New",
+        "contacted": "Contacted",
+        "closed": "Closed"
+      },
+      "outreach": {
+        "sent": "Waiting for a reply",
+        "booked": "Chat booked",
+        "declined": "Said not now",
+        "cancelled": "Chat cancelled",
+        "withdrawn": "Message withdrawn"
+      },
+      "rules": {
+        "mood": "Low mood on {{count}} of {{days}} days",
+        "sleep": "Poor sleep on {{count}} of {{days}} days",
+        "stress": "High stress on {{count}} of {{days}} days"
+      }
+    },
+    "case": {
+      "title": "Case",
+      "notDiagnosis": "These are the student's own answers about their days, not a diagnosis.",
+      "sharedOn": "Shared {{date}}",
+      "whySharedTitle": "Why they appeared",
+      "nowTitle": "The last {{days}} days",
+      "nowCheckins": "{{count}} check-ins",
+      "average": "Average",
+      "daysTitle": "The last four weeks",
+      "take": "Take this case",
+      "takeBody": "Other psychologists stop seeing it once you do.",
+      "yours": "You're looking after this case.",
+      "reachOut": "Reach out",
+      "messagesTitle": "Messages",
+      "noMessages": "You haven't reached out yet.",
+      "waiting": "Waiting for {{name}} to answer.",
+      "withdraw": "Withdraw message",
+      "cancelChat": "Cancel the chat",
+      "theirNote": "Their note",
+      "cancelledBy": {
+        "student": "They cancelled",
+        "psychologist": "You cancelled"
+      },
+      "noteTitle": "Your private note",
+      "noteHint": "Only psychologists see this. The student never does.",
+      "saveNote": "Save note",
+      "noteSaved": "Note saved.",
+      "closeTitle": "Close the case",
+      "closeBody": "The student leaves your open list. They can appear again after the waiting time in your rule.",
+      "closeResolved": "Close: they're doing better",
+      "closeNoAction": "Close: no follow-up needed",
+      "closedOn": "Closed {{date}}",
+      "closeReason": {
+        "resolved": "They're doing better",
+        "no_action": "No follow-up needed",
+        "sharing_off": "They turned sharing off",
+        "data_deleted": "They deleted their check-ins"
+      },
+      "historyTitle": "History",
+      "history": {
+        "flag_raised": "Their check-ins met the rule",
+        "flag_taken": "{{name}} took the case",
+        "flag_closed": "{{name}} closed the case",
+        "outreach_sent": "{{name}} reached out",
+        "outreach_withdrawn": "{{name}} withdrew a message",
+        "outreach_booked": "They booked a time",
+        "outreach_declined": "They said not now",
+        "booking_cancelled": "A chat was cancelled"
+      },
+      "email": "Email",
+      "sendEmail": "Email {{name}}",
+      "noteLabel": "Note"
+    },
+    "reach": {
+      "title": "Reach out",
+      "intro": "Keep it short and warm. Offer one to three times; they pick one or say not now.",
+      "messageLabel": "Message",
+      "messageDefault": "Hi {{name}}, I'm {{me}} from the university wellbeing service. You don't need to explain anything. I just wanted to offer a time to talk, if you'd like one.",
+      "slotsTitle": "Times to offer",
+      "slot": "Time {{n}}",
+      "date": "Day",
+      "time": "Time",
+      "length": "Length",
+      "mode": "Where",
+      "place": "Room or link",
+      "placeHint": "For example, Block A, room 4",
+      "addSlot": "Add another time",
+      "removeSlot": "Remove this time",
+      "send": "Send",
+      "errors": {
+        "slot_in_past": "Pick times at least 30 minutes from now.",
+        "outreach_pending": "They haven't answered your last message yet.",
+        "invalid_input": "Write a message and check each time.",
+        "flag_not_found": "This case isn't available any more. The student may have turned sharing off.",
+        "flag_closed": "This case is closed.",
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again in a moment."
+      }
+    },
+    "chats": {
+      "title": "Booked chats",
+      "subtitle": "Times students picked from your messages.",
+      "empty": "No chats booked yet.",
+      "openCase": "Open the case"
+    },
+    "rule": {
+      "title": "The rule",
+      "subtitle": "Decide when a sharing student appears in your list. Changes apply from each student's next check-in.",
+      "window": "Look at the last",
+      "windowValue": "{{count}} days",
+      "mood": "Low mood",
+      "sleep": "Poor sleep",
+      "stress": "High stress",
+      "atMost": "Answer at or below",
+      "atLeast": "Answer at or above",
+      "onDays": "On at least",
+      "cooldown": "After you close a case, wait",
+      "cooldownHint": "before the same student can appear again.",
+      "summary": "A student appears when, in the last {{days}} days, any of these is true:",
+      "summaryNone": "Turn on at least one condition.",
+      "save": "Save the rule",
+      "saved": "Saved. It applies from each student's next check-in.",
+      "updated": "Last changed by {{name}} on {{date}}.",
+      "placeholder": "These are starting values. Adjust them to how your service works.",
+      "decrease": "Less",
+      "increase": "More",
+      "errors": {
+        "invalid_input": "A condition can't need more days than the period you look at.",
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again in a moment."
+      },
+      "line": {
+        "mood": "Mood {{level}} or lower, on at least {{count}} of {{days}} days",
+        "sleep": "Sleep {{level}} or lower, on at least {{count}} of {{days}} days",
+        "stress": "Stress {{level}} or higher, on at least {{count}} of {{days}} days"
+      }
+    },
+    "service": {
+      "row": "Service details",
+      "rowBody": "What students see on their 'Need to talk?' screen.",
+      "title": "Service details",
+      "subtitle": "Students see these on their 'Need to talk?' screen.",
+      "name": "Name of the service",
+      "place": "Where to find you",
+      "hours": "Opening hours",
+      "email": "Email",
+      "phone": "Phone",
+      "aggregates": "Anonymous campus trends for the administration",
+      "aggregatesBody": "Weekly averages only, for weeks when at least 20 students checked in. Never anyone's own answers.",
+      "save": "Save details",
+      "saved": "Saved.",
+      "errors": {
+        "invalid_input": "Check the email and phone number.",
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again in a moment."
+      }
+    },
+    "loadError": "This didn't load. Check your connection and try again."
   }
 }

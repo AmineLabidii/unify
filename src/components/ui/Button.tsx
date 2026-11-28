@@ -8,13 +8,17 @@ import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
 import { Text, type Tone } from './Text';
 
-type Variant = 'primary' | 'secondary' | 'outline' | 'ghost';
+/** band and band-ghost sit on the deep green band (Home, Health). */
+type Variant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'band' | 'band-ghost' | 'danger';
 
 const surfaces: Record<Variant, string> = {
   primary: 'bg-primary active:bg-primary-pressed',
   secondary: 'bg-primary-soft active:opacity-90',
   outline: 'border-[1.5px] border-outline bg-surface active:bg-surface-2',
   ghost: 'bg-transparent active:bg-surface-2',
+  band: 'bg-band-ink active:opacity-90',
+  'band-ghost': 'border-[1.5px] border-band-ink/60 bg-transparent active:bg-band-ink/10',
+  danger: 'border-[1.5px] border-danger bg-surface active:bg-danger-soft',
 };
 
 const labelTone: Record<Variant, Tone> = {
@@ -22,6 +26,9 @@ const labelTone: Record<Variant, Tone> = {
   secondary: 'on-primary-soft',
   outline: 'ink',
   ghost: 'primary',
+  band: 'band',
+  'band-ghost': 'band-ink',
+  danger: 'danger',
 };
 
 const labelColor: Record<Variant, ColorToken> = {
@@ -29,6 +36,9 @@ const labelColor: Record<Variant, ColorToken> = {
   secondary: 'on-primary-soft',
   outline: 'ink',
   ghost: 'primary-text',
+  band: 'band',
+  'band-ghost': 'band-ink',
+  danger: 'danger',
 };
 
 type ButtonProps = {

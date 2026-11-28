@@ -114,7 +114,9 @@
       "title": "Ta semaine",
       "caption": "Une tuile par jour. Tes points santé ne sont visibles que par toi.",
       "today": "Aujourd'hui",
-      "dayLabel": "{{day}}, pas de point"
+      "dayLabel": "{{day}}, pas de point",
+      "checkIn": "Faire le point",
+      "seeHealth": "Ouvrir Santé"
     },
     "important": {
       "title": "Important",
@@ -131,11 +133,205 @@
   },
   "health": {
     "title": "Santé",
-    "subtitle": "Un petit point quotidien sur l'humeur, le sommeil et le stress.",
+    "subtitle": "Rien que pour toi. Privé, sauf si tu choisis de partager.",
     "privateTitle": "Privé par défaut",
     "privateBody": "Toi seul·e vois tes points santé. Rien n'est partagé sans ton choix, et tu peux changer d'avis à tout moment.",
     "noLabelsTitle": "Ni note, ni étiquette",
-    "noLabelsBody": "Unify ne pose jamais de diagnostic. Tes tendances t'aident simplement à voir comment se passent tes semaines."
+    "noLabelsBody": "Unify ne pose jamais de diagnostic. Tes tendances t'aident simplement à voir comment se passent tes semaines.",
+    "doorsTitle": "Confidentialité et soutien",
+    "today": {
+      "askTitle": "Comment te sens-tu aujourd'hui ?",
+      "askBody": "Trois petites questions. Toi seul·e vois tes réponses.",
+      "start": "Faire le point",
+      "doneTitle": "Tu as fait le point aujourd'hui",
+      "doneBody": "Reviens demain pour ajouter la prochaine tuile.",
+      "change": "Modifier les réponses d'aujourd'hui"
+    },
+    "week": {
+      "title": "Cette semaine",
+      "day": "{{day}} : humeur {{mood}}",
+      "empty": "{{day}} : pas de point",
+      "today": "Aujourd'hui"
+    },
+    "measure": {
+      "mood": "Humeur",
+      "sleep": "Sommeil",
+      "stress": "Stress"
+    },
+    "scale": {
+      "mood": {
+        "question": "Comment te sens-tu aujourd'hui ?",
+        "hint": "Choisis ce qui te correspond le mieux. Il n'y a pas de mauvaise réponse.",
+        "1": "Très bas",
+        "2": "Bas",
+        "3": "Ça va",
+        "4": "Bien",
+        "5": "Très bien"
+      },
+      "sleep": {
+        "question": "Comment as-tu dormi cette nuit ?",
+        "hint": "Pense à ton niveau de repos maintenant.",
+        "1": "À peine dormi",
+        "2": "Agité",
+        "3": "Correct",
+        "4": "Reposé·e",
+        "5": "Très reposé·e"
+      },
+      "stress": {
+        "question": "À quel point te sens-tu stressé·e ?",
+        "hint": "Examens, argent, relations : tout compte.",
+        "1": "Calme",
+        "2": "Un peu tendu·e",
+        "3": "Stressé·e",
+        "4": "Très stressé·e",
+        "5": "Débordé·e"
+      }
+    },
+    "checkin": {
+      "progress": "Question {{n}} sur 3",
+      "close": "Fermer le point du jour",
+      "back": "Question précédente",
+      "saving": "Enregistrement de ton point du jour",
+      "error": "Ton point du jour n'a pas été enregistré. Vérifie ta connexion et réessaie.",
+      "retry": "Réessayer",
+      "doneTitle": "Merci d'avoir fait le point",
+      "doneBody": "Ta semaine se remplit une tuile à la fois. À demain.",
+      "hardTitle": "Merci pour ton honnêteté",
+      "hardBody": "Les jours difficiles arrivent. Sois indulgent·e avec toi-même aujourd'hui, et parles-en si tu en as envie.",
+      "talk": "Besoin de parler ?",
+      "done": "Terminé"
+    },
+    "trends": {
+      "title": "Tes tendances",
+      "link": "Voir tes tendances",
+      "linkBody": "Tes semaines et tes mois, tuile par tuile.",
+      "range": "Période",
+      "week": "Semaine",
+      "month": "Mois",
+      "previousWeek": "Semaine précédente",
+      "nextWeek": "Semaine suivante",
+      "previousMonth": "Mois précédent",
+      "nextMonth": "Mois suivant",
+      "thisWeek": "Cette semaine",
+      "checkins": "Jours avec un point",
+      "goodDays": "Bons jours",
+      "hardDays": "Jours plus durs",
+      "goodHint": "Humeur bien ou très bien",
+      "hardHint": "Humeur basse ou très basse",
+      "legend": "Couleurs de l'humeur",
+      "empty": "Aucun point sur cette période.",
+      "chart": "{{measure}} sur cette période",
+      "chartSummary": "{{measure}} : {{count}} points. Plus c'est haut sur le graphique, plus la journée était facile.",
+      "higherEasier": "Plus c'est haut, plus la journée était facile.",
+      "noCheckin": "Pas de point",
+      "pickDay": "Touche un jour pour voir tes réponses.",
+      "showList": "Afficher en liste",
+      "showCalendar": "Afficher en calendrier",
+      "future": "{{day}} : pas encore"
+    },
+    "sharing": {
+      "rowTitle": "Partage avec l'équipe bien-être",
+      "on": "Activé",
+      "off": "Désactivé",
+      "title": "Partage",
+      "intro": "Tes points du jour sont privés. Tu peux permettre aux psychologues de ton université de les voir quand ça devient difficile, pour qu'on puisse te proposer du soutien.",
+      "consent": "Si tes points du jour suggèrent que tu traverses une période difficile, un·e psychologue de l'université verra ton nom et un résumé, et pourra te contacter.",
+      "whatTitle": "Ce qu'un·e psychologue verrait",
+      "what1": "Ton nom et ton e-mail universitaire.",
+      "what2": "Le nombre de jours plus durs récemment, et tes réponses des quatre dernières semaines.",
+      "what3": "Seulement quand tes points du jour remplissent la règle fixée par les psychologues. Avant cela, personne ne voit rien.",
+      "neverTitle": "Ce qui reste privé",
+      "never1": "L'administration, les clubs et les autres étudiant·es ne voient jamais rien de ta santé.",
+      "never2": "Tu peux désactiver le partage à tout moment. Il s'arrête immédiatement.",
+      "nameLabel": "Ton nom",
+      "nameHint": "C'est le nom que verra le ou la psychologue.",
+      "turnOn": "Activer le partage",
+      "turnOff": "Désactiver le partage",
+      "onSince": "Le partage est activé depuis le {{date}}.",
+      "offNow": "Le partage est désactivé. Toi seul·e vois tes points du jour.",
+      "confirmOffTitle": "Désactiver le partage ?",
+      "confirmOffBody": "Les psychologues cessent immédiatement de voir tes points du jour. Un rendez-vous déjà réservé reste réservé.",
+      "historyTitle": "Ce qui s'est passé",
+      "historyEmpty": "Rien pour l'instant.",
+      "history": {
+        "sharing_on": "Tu as activé le partage",
+        "sharing_off": "Tu as désactivé le partage",
+        "health_deleted": "Tu as supprimé tes points du jour",
+        "flag_raised": "Ton résumé a été partagé avec l'équipe bien-être",
+        "flag_viewed": "{{name}} a consulté ton résumé",
+        "flag_viewedAnon": "Un·e psychologue a consulté ton résumé",
+        "outreach_sent": "{{name}} t'a contacté·e",
+        "outreach_sentAnon": "Un·e psychologue t'a contacté·e",
+        "outreach_booked": "Tu as réservé un moment pour parler",
+        "outreach_declined": "Tu as répondu « pas maintenant »",
+        "booking_cancelled": "Un rendez-vous a été annulé"
+      },
+      "deleteTitle": "Supprimer mes points du jour",
+      "deleteBody": "Supprime tous tes points du jour et désactive le partage. C'est définitif.",
+      "deleteConfirm": "Tout supprimer",
+      "deleted": "Tes points du jour sont supprimés.",
+      "errors": {
+        "name_required": "Ajoute ton nom pour que le ou la psychologue sache qui tu es.",
+        "invalid_input": "Ton nom doit faire entre 2 et 120 caractères.",
+        "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+        "unknown": "Un problème est survenu. Réessaie dans un instant."
+      }
+    },
+    "support": {
+      "rowTitle": "Besoin de parler ?",
+      "rowBody": "Le service bien-être de ton université, et de l'aide tout de suite.",
+      "title": "Besoin de parler ?",
+      "intro": "Pas besoin d'attendre que ça empire. En parler aide, même pour de petites choses.",
+      "urgentTitle": "Si tu es en danger maintenant",
+      "urgentBody": "Appelle les secours. Tu n'as pas besoin de tout expliquer.",
+      "samu": "Urgences médicales (SAMU)",
+      "police": "Police",
+      "call": "Appeler le {{number}}",
+      "serviceTitle": "Le service bien-être de ton université",
+      "serviceMissing": "Ton université n'a pas encore ajouté ces informations. Le service de la vie étudiante peut t'orienter.",
+      "place": "Où",
+      "hours": "Quand",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "trustTitle": "Une personne de confiance",
+      "trustBody": "Un·e ami·e, quelqu'un de ta famille ou un·e enseignant·e avec qui tu t'entends bien peut aussi t'aider.",
+      "shareHint": "Tu veux que l'équipe bien-être puisse te contacter ?",
+      "shareAction": "À propos du partage"
+    },
+    "outreach": {
+      "cardTitle": "{{name}} aimerait prendre de tes nouvelles",
+      "cardBody": "De la part du service bien-être de ton université.",
+      "bookedCard": "Tu rencontres {{name}} {{time}}",
+      "open": "Voir le message",
+      "details": "Voir les détails",
+      "title": "Message",
+      "role": "Psychologue de l'université",
+      "pick": "Choisis un moment qui te convient",
+      "inPerson": "En personne",
+      "online": "En ligne",
+      "minutes": "{{count}} min",
+      "book": "Réserver ce moment",
+      "notNow": "Pas maintenant",
+      "replyLabel": "Ajouter un mot (facultatif)",
+      "replyHint": "Par exemple, un moment qui t'arrange mieux.",
+      "bookedTitle": "C'est réservé",
+      "bookedBody": "{{name}} te verra à ce moment-là. En cas d'imprévu, tu peux annuler.",
+      "cancel": "Annuler ce rendez-vous",
+      "cancelLabel": "Dire pourquoi (facultatif)",
+      "confirmCancel": "Annuler le rendez-vous",
+      "declinedTitle": "Tu as répondu « pas maintenant »",
+      "declinedBody": "Pas de souci. Le service bien-être reste là quand tu en as besoin.",
+      "cancelledTitle": "Ce rendez-vous a été annulé",
+      "yourNote": "Ton mot",
+      "errors": {
+        "slot_unavailable": "Ce moment n'est plus disponible. Choisis-en un autre.",
+        "outreach_closed": "Ce message a déjà reçu une réponse.",
+        "outreach_not_found": "Ce message n'est plus disponible.",
+        "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+        "unknown": "Un problème est survenu. Réessaie dans un instant."
+      }
+    },
+    "loadError": "Tes points du jour n'ont pas pu être chargés. Vérifie ta connexion et réessaie."
   },
   "study": {
     "title": "Études",
@@ -538,5 +734,179 @@
     "codesBody": "Si tu perds ton téléphone, chacun de ces codes permet de te connecter une fois. Range-les en lieu sûr, loin de ton téléphone.",
     "noCodes": "Les codes de secours n'ont pas pu être créés pour l'instant. Tu pourras les créer plus tard depuis ton compte.",
     "done": "Je les ai gardés"
+  },
+  "care": {
+    "tabs": {
+      "people": "Personnes",
+      "chats": "Rendez-vous",
+      "rule": "Règle"
+    },
+    "people": {
+      "title": "Personnes à suivre",
+      "subtitle": "Étudiant·es qui partagent leurs points du jour et remplissent ta règle.",
+      "filter": "Dossiers",
+      "open": "Ouverts",
+      "closed": "Fermés",
+      "emptyOpen": "Personne n'a besoin d'être contacté pour le moment.",
+      "emptyClosed": "Aucun dossier fermé pour l'instant.",
+      "raised": "Partagé le {{date}}",
+      "mine": "Le tien",
+      "nextChat": "Rendez-vous {{time}}",
+      "status": {
+        "open": "Nouveau",
+        "contacted": "Contacté·e",
+        "closed": "Fermé"
+      },
+      "outreach": {
+        "sent": "En attente de réponse",
+        "booked": "Rendez-vous réservé",
+        "declined": "A répondu « pas maintenant »",
+        "cancelled": "Rendez-vous annulé",
+        "withdrawn": "Message retiré"
+      },
+      "rules": {
+        "mood": "Humeur basse {{count}} jours sur {{days}}",
+        "sleep": "Sommeil difficile {{count}} jours sur {{days}}",
+        "stress": "Stress élevé {{count}} jours sur {{days}}"
+      }
+    },
+    "case": {
+      "title": "Dossier",
+      "notDiagnosis": "Ce sont les réponses de l'étudiant·e sur ses journées, pas un diagnostic.",
+      "sharedOn": "Partagé le {{date}}",
+      "whySharedTitle": "Pourquoi cette personne apparaît",
+      "nowTitle": "Les {{days}} derniers jours",
+      "nowCheckins": "{{count}} points",
+      "average": "Moyenne",
+      "daysTitle": "Les quatre dernières semaines",
+      "take": "Prendre ce dossier",
+      "takeBody": "Les autres psychologues ne le voient plus une fois que tu le prends.",
+      "yours": "Tu suis ce dossier.",
+      "reachOut": "Prendre contact",
+      "messagesTitle": "Messages",
+      "noMessages": "Tu n'as pas encore pris contact.",
+      "waiting": "En attente de la réponse de {{name}}.",
+      "withdraw": "Retirer le message",
+      "cancelChat": "Annuler le rendez-vous",
+      "theirNote": "Son mot",
+      "cancelledBy": {
+        "student": "Annulé par l'étudiant·e",
+        "psychologist": "Annulé par toi"
+      },
+      "noteTitle": "Ta note privée",
+      "noteHint": "Seuls les psychologues la voient. Jamais l'étudiant·e.",
+      "saveNote": "Enregistrer la note",
+      "noteSaved": "Note enregistrée.",
+      "closeTitle": "Fermer le dossier",
+      "closeBody": "La personne quitte ta liste. Elle peut réapparaître après le délai fixé dans ta règle.",
+      "closeResolved": "Fermer : ça va mieux",
+      "closeNoAction": "Fermer : pas de suivi nécessaire",
+      "closedOn": "Fermé le {{date}}",
+      "closeReason": {
+        "resolved": "Ça va mieux",
+        "no_action": "Pas de suivi nécessaire",
+        "sharing_off": "Partage désactivé",
+        "data_deleted": "Points du jour supprimés"
+      },
+      "historyTitle": "Historique",
+      "history": {
+        "flag_raised": "Ses points du jour ont rempli la règle",
+        "flag_taken": "{{name}} a pris le dossier",
+        "flag_closed": "{{name}} a fermé le dossier",
+        "outreach_sent": "{{name}} a pris contact",
+        "outreach_withdrawn": "{{name}} a retiré un message",
+        "outreach_booked": "Un moment a été réservé",
+        "outreach_declined": "Réponse « pas maintenant »",
+        "booking_cancelled": "Un rendez-vous a été annulé"
+      },
+      "email": "E-mail",
+      "sendEmail": "Écrire à {{name}}",
+      "noteLabel": "Note"
+    },
+    "reach": {
+      "title": "Prendre contact",
+      "intro": "Reste bref et chaleureux. Propose un à trois moments ; la personne en choisit un ou répond « pas maintenant ».",
+      "messageLabel": "Message",
+      "messageDefault": "Bonjour {{name}}, je suis {{me}}, du service bien-être de l'université. Tu n'as rien à expliquer. Je voulais simplement te proposer un moment pour parler, si tu en as envie.",
+      "slotsTitle": "Moments à proposer",
+      "slot": "Moment {{n}}",
+      "date": "Jour",
+      "time": "Heure",
+      "length": "Durée",
+      "mode": "Où",
+      "place": "Salle ou lien",
+      "placeHint": "Par exemple, bloc A, salle 4",
+      "addSlot": "Ajouter un moment",
+      "removeSlot": "Retirer ce moment",
+      "send": "Envoyer",
+      "errors": {
+        "slot_in_past": "Choisis des moments au moins 30 minutes à l'avance.",
+        "outreach_pending": "La personne n'a pas encore répondu à ton dernier message.",
+        "invalid_input": "Écris un message et vérifie chaque moment.",
+        "flag_not_found": "Ce dossier n'est plus disponible. La personne a peut-être désactivé le partage.",
+        "flag_closed": "Ce dossier est fermé.",
+        "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+        "unknown": "Un problème est survenu. Réessaie dans un instant."
+      }
+    },
+    "chats": {
+      "title": "Rendez-vous réservés",
+      "subtitle": "Les moments choisis par les étudiant·es dans tes messages.",
+      "empty": "Aucun rendez-vous réservé pour l'instant.",
+      "openCase": "Ouvrir le dossier"
+    },
+    "rule": {
+      "title": "La règle",
+      "subtitle": "Décide quand un·e étudiant·e qui partage apparaît dans ta liste. Les changements s'appliquent dès son prochain point du jour.",
+      "window": "Regarder les",
+      "windowValue": "{{count}} jours",
+      "mood": "Humeur basse",
+      "sleep": "Sommeil difficile",
+      "stress": "Stress élevé",
+      "atMost": "Réponse au plus",
+      "atLeast": "Réponse au moins",
+      "onDays": "Pendant au moins",
+      "cooldown": "Après la fermeture d'un dossier, attendre",
+      "cooldownHint": "avant que la même personne puisse réapparaître.",
+      "summary": "Une personne apparaît quand, sur les {{days}} derniers jours, l'une de ces conditions est remplie :",
+      "summaryNone": "Active au moins une condition.",
+      "save": "Enregistrer la règle",
+      "saved": "Enregistré. La règle s'applique dès le prochain point du jour de chaque personne.",
+      "updated": "Modifiée par {{name}} le {{date}}.",
+      "placeholder": "Ce sont des valeurs de départ. Ajuste-les au fonctionnement de ton service.",
+      "decrease": "Moins",
+      "increase": "Plus",
+      "line": {
+        "mood": "Humeur {{level}} ou moins, au moins {{count}} jours sur {{days}}",
+        "sleep": "Sommeil {{level}} ou moins, au moins {{count}} jours sur {{days}}",
+        "stress": "Stress {{level}} ou plus, au moins {{count}} jours sur {{days}}"
+      },
+      "errors": {
+        "invalid_input": "Une condition ne peut pas demander plus de jours que la période regardée.",
+        "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+        "unknown": "Un problème est survenu. Réessaie dans un instant."
+      }
+    },
+    "service": {
+      "row": "Informations du service",
+      "rowBody": "Ce que les étudiant·es voient sur l'écran « Besoin de parler ? ».",
+      "title": "Informations du service",
+      "subtitle": "Les étudiant·es voient ces informations sur l'écran « Besoin de parler ? ».",
+      "name": "Nom du service",
+      "place": "Où trouver le service",
+      "hours": "Horaires d'ouverture",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "aggregates": "Tendances anonymes du campus pour l'administration",
+      "aggregatesBody": "Uniquement des moyennes par semaine, pour les semaines où au moins 20 étudiant·es ont fait le point. Jamais les réponses de quelqu'un.",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "errors": {
+        "invalid_input": "Vérifie l'e-mail et le numéro de téléphone.",
+        "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+        "unknown": "Un problème est survenu. Réessaie dans un instant."
+      }
+    },
+    "loadError": "Le chargement a échoué. Vérifie ta connexion et réessaie."
   }
 }

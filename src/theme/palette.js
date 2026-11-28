@@ -93,6 +93,28 @@ const tiles = {
   dark: ['#3E9E66', '#5BBF86', '#2A6B47', '#1F4A32', '#FF9D52', '#B8733E'],
 };
 
+/**
+ * Mood, the one data colour scale in Health. Index 0 is mood 1 (very low), index 4 is mood 5
+ * (great). A diverging scale: rainy sea blue for harder days, warm limestone for "okay", sunny
+ * zhar orange for good days. Chosen with the dataviz method and its validator: adjacent steps
+ * clear CVD ΔE 14.7 and normal-vision ΔE 16 on the light surface, 18.3 and 20.9 on the dark
+ * one (OKLab ×100). Each theme has its own steps for its surface. `ink` is the label colour
+ * inside each fill (WCAG AA, 4.5:1 or more). Never used as text colour.
+ *
+ * On the green band (Home, Health) tiles are framed in band-ink and use the light steps inside
+ * the frame, since the frame is their surface.
+ */
+const mood = {
+  light: {
+    fill: ['#256583', '#77A6BC', '#EFEAE2', '#FDB270', '#D27830'],
+    ink: ['#FFFFFF', '#23211D', '#23211D', '#23211D', '#23211D'],
+  },
+  dark: {
+    fill: ['#4EB8E9', '#47768A', '#3B3731', '#90633C', '#F49752'],
+    ink: ['#23211D', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#23211D'],
+  },
+};
+
 /** Text/background pairs that must pass WCAG AA. Checked by scripts/check-contrast.mjs. */
 const contrastPairs = [
   ['ink', 'surface', 4.5],
@@ -116,6 +138,7 @@ const contrastPairs = [
   ['sea', 'sea-soft', 4.5],
   ['band-ink', 'band', 4.5],
   ['band-ink-2', 'band', 4.5],
+  ['band', 'band-ink', 4.5], // the band button: green label on its light fill
   ['outline', 'surface', 3],
   ['outline', 'ground', 3],
 ];
@@ -141,4 +164,4 @@ function cssVariables(scheme) {
   );
 }
 
-module.exports = { light, dark, tiles, contrastPairs, tailwindColors, cssVariables, toTriplet };
+module.exports = { light, dark, tiles, mood, contrastPairs, tailwindColors, cssVariables, toTriplet };

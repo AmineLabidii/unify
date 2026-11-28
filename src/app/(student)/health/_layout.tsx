@@ -9,6 +9,10 @@ export default function HealthStack() {
   return (
     <Stack screenOptions={options}>
       <Stack.Screen name="index" options={{ headerShown: false, title: t('health.title') }} />
+      <Stack.Screen name="trends" options={{ title: t('health.trends.title') }} />
+      <Stack.Screen name="sharing" options={{ title: t('health.sharing.title') }} />
+      <Stack.Screen name="support" options={{ title: t('health.support.title') }} />
+      <Stack.Screen name="outreach/[id]" options={{ title: t('health.outreach.title') }} />
     </Stack>
   );
 }

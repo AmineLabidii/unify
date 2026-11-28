@@ -2,14 +2,18 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { WeekStrip } from '@/components/home/WeekStrip';
+import { OutreachCard } from '@/components/health/OutreachCard';
+import { WeekStrip } from '@/components/health/WeekStrip';
 import { Screen } from '@/components/layout/Screen';
 import { useLayout } from '@/components/layout/useLayout';
 import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
 import { EmptyLine, Section } from '@/components/ui/Section';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { useSession } from '@/lib/auth';
+import { today as todayDay, weekDays } from '@/lib/days';
+import { activeOutreach, useCheckins, useHealthSharing } from '@/lib/health';
 import { displayName, useProfile } from '@/lib/profile';
 
 type GreetingKey = 'morning' | 'afternoon' | 'evening' | 'night';
@@ -34,10 +38,31 @@ export default function Home() {
   const profile = useProfile();
 
   const now = new Date();
+  const day = todayDay();
+  const week = weekDays(day);
+  const checkins = useCheckins(week[0]!, week[6]!);
+  const sharing = useHealthSharing();
+  const outreach = activeOutreach(sharing.data);
+  const checkedIn = Boolean(checkins.data?.some((c) => c.day === day));
   const name = displayName(profile.data, session.status === 'signed-in' ? session.firstName : null);
   const greeting = t(`greeting.${greetingFor(now.getHours())}`);
   const title = name ? t('greeting.withName', { greeting, name }) : greeting;
   const date = new Intl.DateTimeFormat(localeTag, { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+
+  const band = (
+    <WeekStrip today={day} checkins={checkins.data} title={t('home.week.title')} caption={t('home.week.caption')}>
+      {checkedIn ? (
+        <Button label={t('home.week.seeHealth')} variant="band-ghost" fullWidth onPress={() => router.push('/health')} />
+      ) : (
+        <Button label={t('home.week.checkIn')} variant="band" fullWidth onPress={() => router.push('/check-in')} />
+      )}
+    </WeekStrip>
+  );
+  const care = outreach ? (
+    <View className="mt-6">
+      <OutreachCard outreach={outreach} />
+    </View>
+  ) : null;
 
   const important = (
     <Section title={t('home.important.title')}>
@@ -78,7 +103,8 @@ export default function Home() {
       {wide ? (
         <View className="flex-row gap-10">
           <View className="flex-[1.5]">
-            <WeekStrip today={now} />
+            {band}
+            {care}
             {important}
           </View>
           <View className="flex-1">
@@ -88,7 +114,8 @@ export default function Home() {
         </View>
       ) : (
         <>
-          <WeekStrip today={now} />
+          {band}
+          {care}
           {important}
           {upcoming}
           {reports}

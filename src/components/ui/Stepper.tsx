@@ -1,0 +1,70 @@
+import { useTranslation } from 'react-i18next';
+import { Pressable, View } from 'react-native';
+
+import { useTheme } from '@/theme/ThemeProvider';
+
+import { Icon } from './Icon';
+import { Text } from './Text';
+
+type StepperProps = {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  onChange: (value: number) => void;
+  /** How the value reads, e.g. "7 days" or "Low". */
+  format?: (value: number) => string;
+  disabled?: boolean;
+};
+
+/** − value + on one line. Screen readers get an adjustable control with the formatted value. */
+export function Stepper({ label, value, min, max, onChange, format = String, disabled = false }: StepperProps) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const text = format(value);
+  const set = (next: number) => onChange(Math.min(max, Math.max(min, next)));
+
+  return (
+    <View className="min-h-12 flex-row items-center justify-between gap-3" style={{ opacity: disabled ? 0.45 : 1 }}>
+      <Text variant="body" className="flex-1">
+        {label}
+      </Text>
+      <View
+        className="flex-row items-center gap-1"
+        accessible
+        accessibilityRole="adjustable"
+        accessibilityLabel={label}
+        accessibilityValue={{ min, max, now: value, text }}
+        accessibilityState={{ disabled }}
+        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+        onAccessibilityAction={(e) => {
+          if (disabled) return;
+          if (e.nativeEvent.actionName === 'increment') set(value + 1);
+          if (e.nativeEvent.actionName === 'decrement') set(value - 1);
+        }}
+      >
+        <Pressable
+          accessibilityLabel={t('care.rule.decrease')}
+          disabled={disabled || value <= min}
+          onPress={() => set(value - 1)}
+          className="h-11 w-11 items-center justify-center rounded-full bg-surface-2 active:opacity-80"
+          style={{ opacity: value <= min ? 0.4 : 1 }}
+        >
+          <Icon name="minus" size={18} color={colors.ink} weight="bold" />
+        </Pressable>
+        <Text variant="label" className="min-w-[88px] text-center" style={{ fontVariant: ['tabular-nums'] }}>
+          {text}
+        </Text>
+        <Pressable
+          accessibilityLabel={t('care.rule.increase')}
+          disabled={disabled || value >= max}
+          onPress={() => set(value + 1)}
+          className="h-11 w-11 items-center justify-center rounded-full bg-surface-2 active:opacity-80"
+          style={{ opacity: value >= max ? 0.4 : 1 }}
+        >
+          <Icon name="plus" size={18} color={colors.ink} weight="bold" />
+        </Pressable>
+      </View>
+    </View>
+  );
+}

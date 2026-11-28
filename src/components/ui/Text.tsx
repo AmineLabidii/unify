@@ -13,6 +13,7 @@ const tones = {
   'on-primary': 'text-on-primary',
   'on-primary-soft': 'text-on-primary-soft',
   'on-accent-soft': 'text-on-accent-soft',
+  band: 'text-band',
   'band-ink': 'text-band-ink',
   'band-ink-2': 'text-band-ink-2',
   danger: 'text-danger',

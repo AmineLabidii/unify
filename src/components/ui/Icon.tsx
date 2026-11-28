@@ -1,18 +1,32 @@
 import type { IconWeight } from 'phosphor-react-native';
 import { ArrowClockwiseIcon } from 'phosphor-react-native/src/icons/ArrowClockwise';
 import { ArrowLeftIcon } from 'phosphor-react-native/src/icons/ArrowLeft';
+import { BatteryEmptyIcon } from 'phosphor-react-native/src/icons/BatteryEmpty';
+import { BatteryFullIcon } from 'phosphor-react-native/src/icons/BatteryFull';
+import { BatteryHighIcon } from 'phosphor-react-native/src/icons/BatteryHigh';
+import { BatteryLowIcon } from 'phosphor-react-native/src/icons/BatteryLow';
+import { BatteryMediumIcon } from 'phosphor-react-native/src/icons/BatteryMedium';
 import { BellIcon } from 'phosphor-react-native/src/icons/Bell';
 import { BookOpenIcon } from 'phosphor-react-native/src/icons/BookOpen';
 import { BuildingsIcon } from 'phosphor-react-native/src/icons/Buildings';
 import { CalendarBlankIcon } from 'phosphor-react-native/src/icons/CalendarBlank';
+import { CalendarCheckIcon } from 'phosphor-react-native/src/icons/CalendarCheck';
+import { CaretLeftIcon } from 'phosphor-react-native/src/icons/CaretLeft';
 import { CaretRightIcon } from 'phosphor-react-native/src/icons/CaretRight';
+import { ChartLineIcon } from 'phosphor-react-native/src/icons/ChartLine';
+import { ChatCircleTextIcon } from 'phosphor-react-native/src/icons/ChatCircleText';
 import { CheckIcon } from 'phosphor-react-native/src/icons/Check';
 import { CheckCircleIcon } from 'phosphor-react-native/src/icons/CheckCircle';
 import { CircleHalfIcon } from 'phosphor-react-native/src/icons/CircleHalf';
 import { ClipboardTextIcon } from 'phosphor-react-native/src/icons/ClipboardText';
+import { ClockIcon } from 'phosphor-react-native/src/icons/Clock';
+import { CloudIcon } from 'phosphor-react-native/src/icons/Cloud';
+import { CloudRainIcon } from 'phosphor-react-native/src/icons/CloudRain';
+import { CloudSunIcon } from 'phosphor-react-native/src/icons/CloudSun';
 import { EnvelopeSimpleIcon } from 'phosphor-react-native/src/icons/EnvelopeSimple';
 import { EyeIcon } from 'phosphor-react-native/src/icons/Eye';
 import { EyeSlashIcon } from 'phosphor-react-native/src/icons/EyeSlash';
+import { FeatherIcon } from 'phosphor-react-native/src/icons/Feather';
 import { FolderIcon } from 'phosphor-react-native/src/icons/Folder';
 import { GearIcon } from 'phosphor-react-native/src/icons/Gear';
 import { HandHeartIcon } from 'phosphor-react-native/src/icons/HandHeart';
@@ -21,21 +35,37 @@ import { HouseIcon } from 'phosphor-react-native/src/icons/House';
 import { InfoIcon } from 'phosphor-react-native/src/icons/Info';
 import { KeyIcon } from 'phosphor-react-native/src/icons/Key';
 import { LeafIcon } from 'phosphor-react-native/src/icons/Leaf';
+import { LifebuoyIcon } from 'phosphor-react-native/src/icons/Lifebuoy';
+import { LightningIcon } from 'phosphor-react-native/src/icons/Lightning';
+import { ListBulletsIcon } from 'phosphor-react-native/src/icons/ListBullets';
+import { LockSimpleIcon } from 'phosphor-react-native/src/icons/LockSimple';
 import { MagnifyingGlassIcon } from 'phosphor-react-native/src/icons/MagnifyingGlass';
+import { MapPinIcon } from 'phosphor-react-native/src/icons/MapPin';
 import { MegaphoneIcon } from 'phosphor-react-native/src/icons/Megaphone';
+import { MinusIcon } from 'phosphor-react-native/src/icons/Minus';
 import { MoonIcon } from 'phosphor-react-native/src/icons/Moon';
+import { NotePencilIcon } from 'phosphor-react-native/src/icons/NotePencil';
+import { PaperPlaneTiltIcon } from 'phosphor-react-native/src/icons/PaperPlaneTilt';
 import { PauseCircleIcon } from 'phosphor-react-native/src/icons/PauseCircle';
+import { PhoneIcon } from 'phosphor-react-native/src/icons/Phone';
 import { PlusIcon } from 'phosphor-react-native/src/icons/Plus';
 import { ScrollIcon } from 'phosphor-react-native/src/icons/Scroll';
 import { ShieldCheckIcon } from 'phosphor-react-native/src/icons/ShieldCheck';
 import { SignOutIcon } from 'phosphor-react-native/src/icons/SignOut';
+import { SlidersHorizontalIcon } from 'phosphor-react-native/src/icons/SlidersHorizontal';
 import { SunIcon } from 'phosphor-react-native/src/icons/Sun';
+import { SunDimIcon } from 'phosphor-react-native/src/icons/SunDim';
 import { TagIcon } from 'phosphor-react-native/src/icons/Tag';
 import { TimerIcon } from 'phosphor-react-native/src/icons/Timer';
+import { TornadoIcon } from 'phosphor-react-native/src/icons/Tornado';
 import { TranslateIcon } from 'phosphor-react-native/src/icons/Translate';
+import { TrashIcon } from 'phosphor-react-native/src/icons/Trash';
 import { UserCircleIcon } from 'phosphor-react-native/src/icons/UserCircle';
 import { UsersThreeIcon } from 'phosphor-react-native/src/icons/UsersThree';
+import { VideoCameraIcon } from 'phosphor-react-native/src/icons/VideoCamera';
 import { WarningCircleIcon } from 'phosphor-react-native/src/icons/WarningCircle';
+import { WavesIcon } from 'phosphor-react-native/src/icons/Waves';
+import { WindIcon } from 'phosphor-react-native/src/icons/Wind';
 import { WrenchIcon } from 'phosphor-react-native/src/icons/Wrench';
 import { XIcon } from 'phosphor-react-native/src/icons/X';
 import { View } from 'react-native';
@@ -87,12 +117,42 @@ const glyphs = {
   users: UsersThreeIcon,
   warning: WarningCircleIcon,
   wrench: WrenchIcon,
+  batteryEmpty: BatteryEmptyIcon,
+  batteryFull: BatteryFullIcon,
+  batteryHigh: BatteryHighIcon,
+  batteryLow: BatteryLowIcon,
+  batteryMedium: BatteryMediumIcon,
+  calendarCheck: CalendarCheckIcon,
+  previous: CaretLeftIcon,
+  chart: ChartLineIcon,
+  chat: ChatCircleTextIcon,
+  clock: ClockIcon,
+  cloud: CloudIcon,
+  cloudRain: CloudRainIcon,
+  cloudSun: CloudSunIcon,
+  feather: FeatherIcon,
+  lifebuoy: LifebuoyIcon,
+  lightning: LightningIcon,
+  list: ListBulletsIcon,
+  lock: LockSimpleIcon,
+  pin: MapPinIcon,
+  minus: MinusIcon,
+  note: NotePencilIcon,
+  send: PaperPlaneTiltIcon,
+  phone: PhoneIcon,
+  sliders: SlidersHorizontalIcon,
+  sunDim: SunDimIcon,
+  tornado: TornadoIcon,
+  trash: TrashIcon,
+  video: VideoCameraIcon,
+  waves: WavesIcon,
+  wind: WindIcon,
 } as const;
 
 export type IconName = keyof typeof glyphs;
 
 /** Icons that point along the reading direction and must mirror in Arabic. */
-const directional: ReadonlySet<IconName> = new Set<IconName>(['forward', 'back', 'signOut']);
+const directional: ReadonlySet<IconName> = new Set<IconName>(['forward', 'back', 'previous', 'signOut', 'send']);
 
 type IconProps = {
   name: IconName;

@@ -1,56 +1,122 @@
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { CheckinFacts } from '@/components/health/CheckinFacts';
+import { MonthMosaic, MoodLegend } from '@/components/health/MonthMosaic';
+import { OutreachCard } from '@/components/health/OutreachCard';
+import { WeekStrip } from '@/components/health/WeekStrip';
 import { Screen } from '@/components/layout/Screen';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
-import { Icon, type IconName } from '@/components/ui/Icon';
+import { useLayout } from '@/components/layout/useLayout';
+import { Button } from '@/components/ui/Button';
+import { ListRow } from '@/components/ui/ListRow';
+import { Notice } from '@/components/ui/Notice';
+import { Section } from '@/components/ui/Section';
 import { Surface } from '@/components/ui/Surface';
-import { Text } from '@/components/ui/Text';
-import { useTheme } from '@/theme/ThemeProvider';
+import { addDays, startOfWeek, today as todayDay, weekDays } from '@/lib/days';
+import { activeOutreach, useCheckins, useHealthSharing } from '@/lib/health';
 
 /**
- * Health. Milestone 1 states the privacy promise the whole feature is built on. The check-in,
- * trends, consent and psychologist flow arrive in milestone 3.
+ * Health: today's check-in on the green band (the week fills in one tile at a time), any
+ * message from the wellbeing team, the last four weeks as a mosaic, and the two doors that
+ * matter: sharing (off unless the student turns it on) and "Need to talk?".
  */
 export default function Health() {
   const { t } = useTranslation();
-  return (
-    <Screen width="reading">
-      <ScreenHeader title={t('health.title')} subtitle={t('health.subtitle')} />
-      <Surface className="mt-6">
-        <PromiseRow icon="shield" title={t('health.privateTitle')} body={t('health.privateBody')} divider />
-        <PromiseRow icon="leaf" title={t('health.noLabelsTitle')} body={t('health.noLabelsBody')} />
-      </Surface>
-    </Screen>
-  );
-}
+  const router = useRouter();
+  const { wide } = useLayout();
+  const day = todayDay();
+  const week = weekDays(day);
+  const fourWeeksFrom = addDays(startOfWeek(day), -21);
+  const recent = useCheckins(fourWeeksFrom, week[6]!);
+  const sharing = useHealthSharing();
+  const todays = recent.data?.find((c) => c.day === day);
+  const outreach = activeOutreach(sharing.data);
+  const byDay = new Map((recent.data ?? []).map((c) => [c.day, c]));
+  const mosaicDays = Array.from({ length: 28 }, (_, i) => addDays(fourWeeksFrom, i));
 
-function PromiseRow({
-  icon,
-  title,
-  body,
-  divider = false,
-}: {
-  icon: IconName;
-  title: string;
-  body: string;
-  divider?: boolean;
-}) {
-  const { colors } = useTheme();
+  const band = (
+    <WeekStrip
+      today={day}
+      checkins={recent.data}
+      title={todays ? t('health.today.doneTitle') : t('health.today.askTitle')}
+      caption={todays ? t('health.today.doneBody') : t('health.today.askBody')}
+    >
+      {todays ? (
+        <View className="gap-4">
+          <CheckinFacts checkin={todays} onBand />
+          <Button label={t('health.today.change')} variant="band-ghost" fullWidth onPress={() => router.push('/check-in')} />
+        </View>
+      ) : (
+        <Button label={t('health.today.start')} variant="band" size="lg" fullWidth onPress={() => router.push('/check-in')} />
+      )}
+    </WeekStrip>
+  );
+
+  const trends = (
+    <Section title={t('health.trends.title')} first={wide}>
+      <Surface className="gap-4 p-4">
+        <MonthMosaic
+          days={mosaicDays}
+          checkins={byDay}
+          today={day}
+          selected={null}
+          onSelect={() => router.push('/health/trends')}
+        />
+        <MoodLegend />
+      </Surface>
+      <Button label={t('health.trends.link')} variant="ghost" icon="chart" onPress={() => router.push('/health/trends')} />
+    </Section>
+  );
+
+  const doors = (
+    <Section title={t('health.doorsTitle')}>
+      <Surface>
+        <ListRow
+          icon="lock"
+          title={t('health.sharing.rowTitle')}
+          value={sharing.data ? (sharing.data.sharing ? t('health.sharing.on') : t('health.sharing.off')) : undefined}
+          onPress={() => router.push('/health/sharing')}
+          divider
+        />
+        <ListRow
+          icon="lifebuoy"
+          title={t('health.support.rowTitle')}
+          subtitle={t('health.support.rowBody')}
+          onPress={() => router.push('/health/support')}
+        />
+      </Surface>
+    </Section>
+  );
+
   return (
-    <View className={divider ? 'flex-row gap-4 border-b border-line p-5' : 'flex-row gap-4 p-5'}>
-      <View
-        className="h-11 w-11 items-center justify-center rounded-md bg-primary-soft"
-        style={{ borderCurve: 'continuous' }}
-      >
-        <Icon name={icon} size={24} color={colors['on-primary-soft']} weight="duotone" />
-      </View>
-      <View className="flex-1 gap-1">
-        <Text variant="body-strong">{title}</Text>
-        <Text variant="body" tone="ink-2">
-          {body}
-        </Text>
-      </View>
-    </View>
+    <Screen width={wide ? 'content' : 'reading'}>
+      <ScreenHeader title={t('health.title')} subtitle={t('health.subtitle')} />
+      {recent.isError ? (
+        <Notice tone="danger" className="mt-4">
+          {t('health.loadError')}
+        </Notice>
+      ) : null}
+      {wide ? (
+        <View className="mt-6 flex-row gap-10">
+          <View className="flex-[1.3] gap-6">
+            {band}
+            {outreach ? <OutreachCard outreach={outreach} /> : null}
+            {doors}
+          </View>
+          <View className="flex-1">{trends}</View>
+        </View>
+      ) : (
+        <View className="mt-6 gap-6">
+          {band}
+          {outreach ? <OutreachCard outreach={outreach} /> : null}
+          <View>
+            {trends}
+            {doors}
+          </View>
+        </View>
+      )}
+    </Screen>
   );
 }

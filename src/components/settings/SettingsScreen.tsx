@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
@@ -19,7 +20,7 @@ import { useTheme, type ThemePreference } from '@/theme/ThemeProvider';
  * Appearance, language and account. Shared by every role's area. `standalone` draws its own
  * title, for areas where Settings is a screen of its own rather than a pushed page.
  */
-export function SettingsScreen({ standalone = false }: { standalone?: boolean }) {
+export function SettingsScreen({ standalone = false, extra }: { standalone?: boolean; extra?: ReactNode }) {
   const { t } = useTranslation();
   const { preference, setPreference } = useTheme();
   const { language, setLanguage } = useLanguage();
@@ -34,7 +35,8 @@ export function SettingsScreen({ standalone = false }: { standalone?: boolean })
   return (
     <Screen width="reading" safeTop={standalone}>
       {standalone ? <ScreenHeader title={t('settings.title')} /> : null}
-      <Section title={t('settings.appearance')} first className="pt-6">
+      {extra ? <View className="pt-6">{extra}</View> : null}
+      <Section title={t('settings.appearance')} first={!extra} className={extra ? undefined : 'pt-6'}>
         <Segmented<ThemePreference>
           label={t('settings.theme.label')}
           value={preference}

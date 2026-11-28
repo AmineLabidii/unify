@@ -36,6 +36,7 @@ declare const palette: {
   light: Scheme;
   dark: Scheme;
   tiles: { light: string[]; dark: string[] };
+  mood: Record<'light' | 'dark', { fill: string[]; ink: string[] }>;
   contrastPairs: [keyof Scheme, keyof Scheme, number][];
   tailwindColors(): Record<string, string>;
   cssVariables(scheme: 'light' | 'dark'): Record<string, string>;
