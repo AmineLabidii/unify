@@ -29,11 +29,14 @@ import { CloudRainIcon } from 'phosphor-react-native/src/icons/CloudRain';
 import { CloudSunIcon } from 'phosphor-react-native/src/icons/CloudSun';
 import { CodeIcon } from 'phosphor-react-native/src/icons/Code';
 import { DesktopIcon } from 'phosphor-react-native/src/icons/Desktop';
+import { DownloadSimpleIcon } from 'phosphor-react-native/src/icons/DownloadSimple';
 import { DropIcon } from 'phosphor-react-native/src/icons/Drop';
 import { EnvelopeSimpleIcon } from 'phosphor-react-native/src/icons/EnvelopeSimple';
 import { EyeIcon } from 'phosphor-react-native/src/icons/Eye';
 import { EyeSlashIcon } from 'phosphor-react-native/src/icons/EyeSlash';
 import { FeatherIcon } from 'phosphor-react-native/src/icons/Feather';
+import { FileIcon } from 'phosphor-react-native/src/icons/File';
+import { FilePdfIcon } from 'phosphor-react-native/src/icons/FilePdf';
 import { FirstAidIcon } from 'phosphor-react-native/src/icons/FirstAid';
 import { FolderIcon } from 'phosphor-react-native/src/icons/Folder';
 import { GearIcon } from 'phosphor-react-native/src/icons/Gear';
@@ -43,6 +46,7 @@ import { HandPalmIcon } from 'phosphor-react-native/src/icons/HandPalm';
 import { HeartIcon } from 'phosphor-react-native/src/icons/Heart';
 import { HourglassIcon } from 'phosphor-react-native/src/icons/Hourglass';
 import { HouseIcon } from 'phosphor-react-native/src/icons/House';
+import { ImageIcon } from 'phosphor-react-native/src/icons/Image';
 import { InfoIcon } from 'phosphor-react-native/src/icons/Info';
 import { KeyIcon } from 'phosphor-react-native/src/icons/Key';
 import { LeafIcon } from 'phosphor-react-native/src/icons/Leaf';
@@ -61,14 +65,17 @@ import { MoonIcon } from 'phosphor-react-native/src/icons/Moon';
 import { NotePencilIcon } from 'phosphor-react-native/src/icons/NotePencil';
 import { PackageIcon } from 'phosphor-react-native/src/icons/Package';
 import { PaperPlaneTiltIcon } from 'phosphor-react-native/src/icons/PaperPlaneTilt';
+import { PauseIcon } from 'phosphor-react-native/src/icons/Pause';
 import { PauseCircleIcon } from 'phosphor-react-native/src/icons/PauseCircle';
 import { PencilSimpleIcon } from 'phosphor-react-native/src/icons/PencilSimple';
 import { PhoneIcon } from 'phosphor-react-native/src/icons/Phone';
+import { PlayIcon } from 'phosphor-react-native/src/icons/Play';
 import { PlusIcon } from 'phosphor-react-native/src/icons/Plus';
 import { QuestionIcon } from 'phosphor-react-native/src/icons/Question';
 import { ScrollIcon } from 'phosphor-react-native/src/icons/Scroll';
 import { ShieldCheckIcon } from 'phosphor-react-native/src/icons/ShieldCheck';
 import { SignOutIcon } from 'phosphor-react-native/src/icons/SignOut';
+import { SkipForwardIcon } from 'phosphor-react-native/src/icons/SkipForward';
 import { SlidersHorizontalIcon } from 'phosphor-react-native/src/icons/SlidersHorizontal';
 import { SparkleIcon } from 'phosphor-react-native/src/icons/Sparkle';
 import { SunIcon } from 'phosphor-react-native/src/icons/Sun';
@@ -187,12 +194,19 @@ const glyphs = {
   question: QuestionIcon,
   package: PackageIcon,
   hand: HandPalmIcon,
+  image: ImageIcon,
+  filePdf: FilePdfIcon,
+  file: FileIcon,
+  download: DownloadSimpleIcon,
+  play: PlayIcon,
+  skip: SkipForwardIcon,
+  pauseBars: PauseIcon,
 } as const;
 
 export type IconName = keyof typeof glyphs;
 
 /** Icons that point along the reading direction and must mirror in Arabic. */
-const directional: ReadonlySet<IconName> = new Set<IconName>(['forward', 'back', 'previous', 'signOut', 'send']);
+const directional: ReadonlySet<IconName> = new Set<IconName>(['forward', 'back', 'previous', 'signOut', 'send', 'play', 'skip']);
 
 type IconProps = {
   name: IconName;

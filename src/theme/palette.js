@@ -115,6 +115,15 @@ const mood = {
   },
 };
 
+/**
+ * Focus-timer backgrounds that aren't theme tokens. "grove" uses the band and "paper" the
+ * ground, so they follow the theme; these two stay deep in both themes. Checked for contrast.
+ */
+const focus = {
+  sea: { bg: '#1F4E63', ink: '#FFFFFF', 'ink-2': '#CFE3EC' },
+  dusk: { bg: '#3D2A22', ink: '#F6EDE4', 'ink-2': '#E2CDBE' },
+};
+
 /** Text/background pairs that must pass WCAG AA. Checked by scripts/check-contrast.mjs. */
 const contrastPairs = [
   ['ink', 'surface', 4.5],
@@ -164,4 +173,4 @@ function cssVariables(scheme) {
   );
 }
 
-module.exports = { light, dark, tiles, mood, contrastPairs, tailwindColors, cssVariables, toTriplet };
+module.exports = { light, dark, tiles, mood, focus, contrastPairs, tailwindColors, cssVariables, toTriplet };

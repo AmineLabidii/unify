@@ -15,10 +15,12 @@ type StepperProps = {
   /** How the value reads, e.g. "7 days" or "Low". */
   format?: (value: number) => string;
   disabled?: boolean;
+  /** How much one tap changes the value. */
+  step?: number;
 };
 
 /** − value + on one line. Screen readers get an adjustable control with the formatted value. */
-export function Stepper({ label, value, min, max, onChange, format = String, disabled = false }: StepperProps) {
+export function Stepper({ label, value, min, max, onChange, format = String, disabled = false, step = 1 }: StepperProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const text = format(value);
@@ -39,14 +41,14 @@ export function Stepper({ label, value, min, max, onChange, format = String, dis
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={(e) => {
           if (disabled) return;
-          if (e.nativeEvent.actionName === 'increment') set(value + 1);
-          if (e.nativeEvent.actionName === 'decrement') set(value - 1);
+          if (e.nativeEvent.actionName === 'increment') set(value + step);
+          if (e.nativeEvent.actionName === 'decrement') set(value - step);
         }}
       >
         <Pressable
           accessibilityLabel={t('care.rule.decrease')}
           disabled={disabled || value <= min}
-          onPress={() => set(value - 1)}
+          onPress={() => set(value - step)}
           className="h-11 w-11 items-center justify-center rounded-full bg-surface-2 active:opacity-80"
           style={{ opacity: value <= min ? 0.4 : 1 }}
         >
@@ -58,7 +60,7 @@ export function Stepper({ label, value, min, max, onChange, format = String, dis
         <Pressable
           accessibilityLabel={t('care.rule.increase')}
           disabled={disabled || value >= max}
-          onPress={() => set(value + 1)}
+          onPress={() => set(value + step)}
           className="h-11 w-11 items-center justify-center rounded-full bg-surface-2 active:opacity-80"
           style={{ opacity: value >= max ? 0.4 : 1 }}
         >

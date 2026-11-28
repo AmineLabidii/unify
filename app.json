@@ -49,9 +49,14 @@
         "expo-localization",
         {
           "supportsRTL": true,
-          "supportedLocales": ["en", "fr", "ar"]
+          "supportedLocales": [
+            "en",
+            "fr",
+            "ar"
+          ]
         }
-      ]
+      ],
+      "expo-audio"
     ],
     "extra": {
       "supportsRTL": true

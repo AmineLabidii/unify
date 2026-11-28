@@ -336,17 +336,134 @@
   "study": {
     "title": "Study",
     "subtitle": "Resources, study groups and focus time.",
+    "sections": {
+      "label": "Section",
+      "resources": "Resources",
+      "groups": "Study groups",
+      "groupsShort": "Groups"
+    },
     "resources": {
       "title": "Resources",
-      "empty": "No shared folders yet."
+      "empty": "No folders yet. Start one for a course and share it if you like.",
+      "newFolder": "New folder",
+      "public": "Shared",
+      "private": "Private",
+      "yours": "Yours",
+      "name": "Folder name",
+      "nameHint": "For example: Algorithms, past exams",
+      "subject": "Course (optional)",
+      "visibility": "Who can see it",
+      "visibilityPrivate": "Only me",
+      "visibilityPublic": "Everyone at my university",
+      "visibilityHint": "Shared folders are visible to every student and staff member at your university. Share only what you have the right to share.",
+      "create": "Create folder",
+      "files": "Files",
+      "noFiles": "No files in this folder yet.",
+      "add": "Add a file",
+      "adding": "Uploading",
+      "open": "Open",
+      "download": "Download",
+      "delete": "Delete",
+      "deleteFolder": "Delete this folder",
+      "deleteFolderConfirm": "Delete the folder and every file in it? This can't be undone.",
+      "confirm": "Delete",
+      "maxSize": "Files up to 50 MB.",
+      "errors": {
+        "too_large": "That file is over 50 MB.",
+        "invalid_input": "Give the folder a name.",
+        "not_found": "This folder isn't available any more.",
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again in a moment."
+      }
     },
     "groups": {
       "title": "Study groups",
-      "empty": "No study groups yet."
+      "empty": "No study groups yet. Start the first one.",
+      "new": "Start a study group",
+      "members": "{{count}} of {{capacity}} people",
+      "full": "Full",
+      "join": "Join",
+      "leave": "Leave",
+      "joined": "You're in",
+      "contact": "How to reach the group",
+      "meets": "When and where",
+      "mode": {
+        "in_person": "In person",
+        "online": "Online",
+        "both": "In person and online"
+      },
+      "form": {
+        "subject": "Course",
+        "subjectHint": "For example: Databases",
+        "title": "What you'll do",
+        "titleHint": "For example: SQL before the exam",
+        "description": "Details (optional)",
+        "meets": "When and where (optional)",
+        "meetsHint": "For example: Wednesdays 16:00, library",
+        "mode": "How you meet",
+        "capacity": "Group size",
+        "capacityValue": "{{count}} people",
+        "contact": "Contact for members (optional)",
+        "contactHint": "A group chat link or a meeting point. Only people who join see it.",
+        "create": "Start the group"
+      },
+      "errors": {
+        "group_full": "This group is full.",
+        "invalid_input": "Add a course (at least 2 characters) and what you'll do (at least 3).",
+        "not_found": "This group isn't available any more.",
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again in a moment."
+      }
     },
     "focus": {
       "title": "Focus timer",
-      "body": "A Pomodoro timer with your own sounds and backgrounds."
+      "body": "A Pomodoro timer with your own sounds and backgrounds.",
+      "summary": "{{focus}} min focus, {{rest}} min break",
+      "open": "Start focusing",
+      "phase": {
+        "focus": "Focus",
+        "short": "Short break",
+        "long": "Long break"
+      },
+      "start": "Start",
+      "pause": "Pause",
+      "resume": "Resume",
+      "reset": "Start over",
+      "skip": "Skip to the next part",
+      "close": "Close the timer",
+      "round": "Round {{n}} of {{total}}",
+      "settings": "Settings",
+      "hideSettings": "Hide settings",
+      "focusLength": "Focus",
+      "shortLength": "Short break",
+      "longLength": "Long break",
+      "rounds": "Rounds before a long break",
+      "minutes": "{{count}} min",
+      "roundsValue": "{{count}} rounds",
+      "sound": "Sound at the end",
+      "sounds": {
+        "chime": "Chime",
+        "bell": "Bell",
+        "none": "None"
+      },
+      "ambience": "Background sound",
+      "ambiences": {
+        "none": "Silence",
+        "rain": "Rain",
+        "waves": "Waves",
+        "brown": "Soft noise"
+      },
+      "background": "Background",
+      "backgrounds": {
+        "grove": "Grove",
+        "sea": "Sea",
+        "dusk": "Dusk",
+        "paper": "Paper"
+      },
+      "save": "Save settings",
+      "saved": "Saved.",
+      "doneFocus": "Nice work. Time for a break.",
+      "doneBreak": "Break's over. Ready when you are."
     }
   },
   "campus": {

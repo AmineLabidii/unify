@@ -336,17 +336,134 @@
   "study": {
     "title": "Études",
     "subtitle": "Ressources, groupes d'étude et temps de concentration.",
+    "sections": {
+      "label": "Rubrique",
+      "resources": "Ressources",
+      "groups": "Groupes d'étude",
+      "groupsShort": "Groupes"
+    },
     "resources": {
       "title": "Ressources",
-      "empty": "Aucun dossier partagé pour l'instant."
+      "empty": "Pas encore de dossier. Crée-en un pour un cours, et partage-le si tu veux.",
+      "newFolder": "Nouveau dossier",
+      "public": "Partagé",
+      "private": "Privé",
+      "yours": "Le tien",
+      "name": "Nom du dossier",
+      "nameHint": "Par exemple : Algorithmique, anciens examens",
+      "subject": "Cours (facultatif)",
+      "visibility": "Qui peut le voir",
+      "visibilityPrivate": "Moi seul·e",
+      "visibilityPublic": "Toute mon université",
+      "visibilityHint": "Les dossiers partagés sont visibles par toutes les personnes de ton université. Ne partage que ce que tu as le droit de partager.",
+      "create": "Créer le dossier",
+      "files": "Fichiers",
+      "noFiles": "Pas encore de fichier dans ce dossier.",
+      "add": "Ajouter un fichier",
+      "adding": "Envoi en cours",
+      "open": "Ouvrir",
+      "download": "Télécharger",
+      "delete": "Supprimer",
+      "deleteFolder": "Supprimer ce dossier",
+      "deleteFolderConfirm": "Supprimer le dossier et tous ses fichiers ? C'est définitif.",
+      "confirm": "Supprimer",
+      "maxSize": "Fichiers jusqu'à 50 Mo.",
+      "errors": {
+        "too_large": "Ce fichier dépasse 50 Mo.",
+        "invalid_input": "Donne un nom au dossier.",
+        "not_found": "Ce dossier n'est plus disponible.",
+        "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+        "unknown": "Un problème est survenu. Réessaie dans un instant."
+      }
     },
     "groups": {
       "title": "Groupes d'étude",
-      "empty": "Aucun groupe d'étude pour l'instant."
+      "empty": "Pas encore de groupe d'étude. Lance le premier.",
+      "new": "Lancer un groupe d'étude",
+      "members": "{{count}} sur {{capacity}} personnes",
+      "full": "Complet",
+      "join": "Rejoindre",
+      "leave": "Quitter",
+      "joined": "Tu en fais partie",
+      "contact": "Pour joindre le groupe",
+      "meets": "Quand et où",
+      "mode": {
+        "in_person": "En présentiel",
+        "online": "En ligne",
+        "both": "En présentiel et en ligne"
+      },
+      "form": {
+        "subject": "Cours",
+        "subjectHint": "Par exemple : Bases de données",
+        "title": "Ce que vous ferez",
+        "titleHint": "Par exemple : SQL avant l'examen",
+        "description": "Détails (facultatif)",
+        "meets": "Quand et où (facultatif)",
+        "meetsHint": "Par exemple : mercredi 16 h, bibliothèque",
+        "mode": "Comment vous vous retrouvez",
+        "capacity": "Taille du groupe",
+        "capacityValue": "{{count}} personnes",
+        "contact": "Contact pour les membres (facultatif)",
+        "contactHint": "Un lien de discussion ou un point de rendez-vous. Seules les personnes qui rejoignent le voient.",
+        "create": "Lancer le groupe"
+      },
+      "errors": {
+        "group_full": "Ce groupe est complet.",
+        "invalid_input": "Ajoute un cours (au moins 2 caractères) et ce que vous ferez (au moins 3).",
+        "not_found": "Ce groupe n'est plus disponible.",
+        "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+        "unknown": "Un problème est survenu. Réessaie dans un instant."
+      }
     },
     "focus": {
       "title": "Minuteur de concentration",
-      "body": "Un minuteur Pomodoro avec tes propres sons et fonds."
+      "body": "Un minuteur Pomodoro avec tes sons et tes fonds.",
+      "summary": "{{focus}} min de travail, {{rest}} min de pause",
+      "open": "Se concentrer",
+      "phase": {
+        "focus": "Concentration",
+        "short": "Courte pause",
+        "long": "Longue pause"
+      },
+      "start": "Démarrer",
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "reset": "Recommencer",
+      "skip": "Passer à la suite",
+      "close": "Fermer le minuteur",
+      "round": "Tour {{n}} sur {{total}}",
+      "settings": "Réglages",
+      "hideSettings": "Masquer les réglages",
+      "focusLength": "Concentration",
+      "shortLength": "Courte pause",
+      "longLength": "Longue pause",
+      "rounds": "Tours avant une longue pause",
+      "minutes": "{{count}} min",
+      "roundsValue": "{{count}} tours",
+      "sound": "Son à la fin",
+      "sounds": {
+        "chime": "Carillon",
+        "bell": "Cloche",
+        "none": "Aucun"
+      },
+      "ambience": "Son d'ambiance",
+      "ambiences": {
+        "none": "Silence",
+        "rain": "Pluie",
+        "waves": "Vagues",
+        "brown": "Bruit doux"
+      },
+      "background": "Fond",
+      "backgrounds": {
+        "grove": "Verger",
+        "sea": "Mer",
+        "dusk": "Crépuscule",
+        "paper": "Papier"
+      },
+      "save": "Enregistrer les réglages",
+      "saved": "Enregistré.",
+      "doneFocus": "Bien joué. C'est l'heure de la pause.",
+      "doneBreak": "La pause est finie. On reprend quand tu veux."
     }
   },
   "campus": {

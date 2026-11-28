@@ -35,6 +35,15 @@ for (const scheme of ['light', 'dark']) {
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${scheme.padEnd(5)} mood ${i + 1} label: ${value.toFixed(2)} (needs 4.5)`);
   });
 }
+// Focus-timer backgrounds.
+for (const [name, look] of Object.entries(palette.focus)) {
+  for (const key of ['ink', 'ink-2']) {
+    const value = ratio(look[key], look.bg);
+    const ok = value >= 4.5;
+    if (!ok) failures += 1;
+    console.log(`${ok ? 'ok  ' : 'FAIL'} focus ${name} ${key}: ${value.toFixed(2)} (needs 4.5)`);
+  }
+}
 if (failures) {
   console.error(`\n${failures} pair(s) below WCAG AA.`);
   process.exit(1);
