@@ -65,7 +65,8 @@
     "db:seed": "node --env-file-if-exists=.env scripts/seed-university.mjs",
     "test:db": "node supabase/tests/run-all.mjs",
     "owner:invite": "node --env-file-if-exists=.env scripts/invite-owner.mjs",
-    "sounds": "node scripts/generate-sounds.mjs"
+    "sounds": "node scripts/generate-sounds.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "private": true
 }

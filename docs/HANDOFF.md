@@ -44,7 +44,8 @@ Work top to bottom. Each item says where to look.
 5. **Milestone 5 (Finish):**
    - [x] Accessibility pass, automated part: `scripts/a11y-scan.py` (axe-core, WCAG 2.2 A and AA) is clean for every screen of every role, and nothing overflows at 320 px in English, French or Arabic. See "Accessibility" below.
    - [ ] Accessibility pass, by hand: VoiceOver and TalkBack on a real phone (reading order, the adjustable steppers, the check-in), the largest OS text size, and Reduce Motion. Needs a device; do it with the real-key run.
-   - [ ] French and Arabic: review every string (French and Arabic were written alongside English; the Arabic plural of "days" in the care strings is simplified), then look at every screen in Arabic for RTL mistakes.
+   - [x] French and Arabic, structural: `npm run check:i18n` (every key, every `{{variable}}`, all six Arabic plural forms) passes for 1,001 strings; the axe scan and the 320 px check pass in Arabic and French.
+   - [ ] French and Arabic, by a native speaker: read every screen once in each language (the Arabic plural of "days" in the care strings is simplified). Ask the owner, who can read both.
    - [x] Demo seed: `supabase/seed/demo.sql` and `remove-demo.sql` (25 checks in `supabase/tests/seed.test.mjs`), documented in SETUP step 11. No shared folders are seeded, because files need real Storage objects; add some by hand in a demo.
    - [x] Admin moderation: Reports tab → Moderation → **Lost and found** and **Shared folders**, each with Remove and a required reason (audited). Removing a shared folder also deletes its files (new Storage rule "Admins delete files at their university" in the study migration).
    - [ ] The anonymous campus-trends card (`campus_wellbeing()`) only if the owner says yes (open question).
@@ -76,6 +77,8 @@ npm run web              # web only
 npm run typecheck        # tsc --noEmit (keep it clean)
 npm run test:db          # runs every migration in an in-process Postgres and tests RLS
 npm run check:contrast   # WCAG AA for every palette pairing, both themes
+npm run check:i18n       # French and Arabic match English (keys, variables, Arabic plurals)
+python3 scripts/a11y-scan.py <role> [en|fr|ar]   # axe-core on every screen of a role (see Accessibility)
 npm run icons            # regenerates app icons from the mark
 npm run sounds           # regenerates the focus-timer sounds in assets/sounds/
 npm run db:seed          # adds a university + email domains from .env (service-role key)

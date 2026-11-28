@@ -16,10 +16,10 @@ session, with the same judgement and the same standards.
 3. `PRODUCT.md`, `DESIGN.md` and `.impeccable/surfaces/src-app.md`: product truth, the design system and the direction contract. New screens extend this visual world; don't invent a new one.
 
 **Then:**
-1. `npm install`, then `npm run typecheck`, `npm run test:db` and `npm run check:contrast`. All three must be green before you change anything.
+1. `npm install`, then `npm run typecheck`, `npm run test:db`, `npm run check:contrast` and `npm run check:i18n`. All four must be green before you change anything.
 2. Work through `docs/HANDOFF.md` → "Next steps (in order)" from the first unticked item, top to bottom.
 3. Don't stop to ask me to approve milestones. Keep going until your session's limit.
-4. After every finished step: run the three checks above, look at the changed screens in a real browser (below), then commit and push. In the same commit, tick the step in "Next steps" and add anything new you found, so the next session can start from wherever you stop.
+4. After every finished step: run the four checks above, look at the changed screens in a real browser (below) and run `python3 scripts/a11y-scan.py <role>` for the roles you touched, then commit and push. In the same commit, tick the step in "Next steps" and add anything new you found, so the next session can start from wherever you stop.
 5. Before you stop, push. If pushing fails, make a bundle (`git bundle create unify.bundle --all`), send it to me and tell me the push commands.
 
 **Keep the brief's rules:**
