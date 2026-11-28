@@ -226,7 +226,8 @@
       "pickDay": "Tap a day to see your answers.",
       "showList": "Show as a list",
       "showCalendar": "Show as a calendar",
-      "future": "{{day}}: not yet"
+      "future": "{{day}}: not yet",
+      "daysGroup": "Days"
     },
     "sharing": {
       "rowTitle": "Sharing with the wellbeing team",

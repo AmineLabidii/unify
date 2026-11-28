@@ -40,7 +40,8 @@ export function Avatar({ name, size = 40, onPress, accessibilityLabel }: AvatarP
   return (
     <PressableScale
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
+      // The visible initials stay in the name so voice control can find the button (WCAG 2.5.3).
+      accessibilityLabel={accessibilityLabel && initials ? `${accessibilityLabel}, ${initials}` : accessibilityLabel}
       onPress={onPress}
       hitSlop={6}
       className="rounded-full"

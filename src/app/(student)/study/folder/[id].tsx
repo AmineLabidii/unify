@@ -3,13 +3,14 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, Platform, View } from 'react-native';
+import { Linking, Platform, View } from 'react-native';
 
 import { FileRow } from '@/components/study/StudyRows';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine, Section } from '@/components/ui/Section';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -54,7 +55,7 @@ export default function FolderScreen() {
   if (folder.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <ActivityIndicator className="mt-10" />
+        <Spinner className="mt-10" />
       </Screen>
     );
   }

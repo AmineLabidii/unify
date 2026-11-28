@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { LostRow, ReportRow } from '@/components/campus/CampusRows';
 import { Screen } from '@/components/layout/Screen';
@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { useSession } from '@/lib/auth';
 import { useLostItems, useReports, type LostKind } from '@/lib/campus';
@@ -57,7 +58,7 @@ export default function Campus() {
               </View>
             </View>
             {items.isPending ? (
-              <ActivityIndicator className="mt-4" />
+              <Spinner className="mt-4" />
             ) : items.isError ? (
               <Notice tone="danger">{t('campus.loadError')}</Notice>
             ) : items.data.length === 0 ? (
@@ -83,7 +84,7 @@ export default function Campus() {
           <>
             <Button label={t('campus.report.new')} icon="plus" size="lg" fullWidth onPress={() => router.push('/campus/report/new')} />
             {reports.isPending ? (
-              <ActivityIndicator className="mt-4" />
+              <Spinner className="mt-4" />
             ) : reports.isError ? (
               <Notice tone="danger">{t('campus.loadError')}</Notice>
             ) : reports.data.length === 0 ? (

@@ -1,7 +1,7 @@
 import { Redirect } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { Screen } from '@/components/layout/Screen';
@@ -10,6 +10,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine, Section } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -45,7 +46,7 @@ export default function Universities() {
       <NewUniversity />
       <Section title={t('admin.universities.list')}>
         {universities.isPending ? (
-          <ActivityIndicator />
+          <Spinner />
         ) : universities.isError ? (
           <Notice tone="danger">{t('admin.errors.load')}</Notice>
         ) : universities.data.length === 0 ? (

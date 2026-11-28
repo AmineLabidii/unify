@@ -10,7 +10,10 @@ import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
 import { Text } from './Text';
 
-/** shortLabel is shown on narrow screens; screen readers always hear the full label. */
+/**
+ * shortLabel is shown on narrow screens. The accessible name always contains the visible words
+ * (WCAG 2.5.3, so voice control works) and the full label when it differs.
+ */
 type Option<T extends string> = { value: T; label: string; shortLabel?: string; icon?: IconName };
 
 type SegmentedProps<T extends string> = {
@@ -35,12 +38,14 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
     >
       {options.map((option) => {
         const selected = option.value === value;
+        const shown = option.shortLabel && width < 600 ? option.shortLabel : option.label;
+        const name = option.label.toLowerCase().includes(shown.toLowerCase()) ? option.label : `${shown}, ${option.label}`;
         return (
           <PressableScale
             key={option.value}
             accessibilityRole="radio"
-            accessibilityLabel={option.label}
-            accessibilityState={{ checked: selected }}
+            accessibilityLabel={name}
+            aria-checked={selected}
             onPress={() => onChange(option.value)}
             containerStyle={{ flex: 1 }}
             className={cn(
@@ -61,7 +66,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
               />
             ) : null}
             <Text variant="label" tone={selected ? 'ink' : 'ink-2'} numberOfLines={1}>
-              {option.shortLabel && width < 600 ? option.shortLabel : option.label}
+              {shown}
             </Text>
           </PressableScale>
         );

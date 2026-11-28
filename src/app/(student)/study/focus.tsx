@@ -308,7 +308,7 @@ function Chips<T extends string>({ label, value, options, word, onChange }: { la
           <Pressable
             key={o}
             accessibilityRole="radio"
-            accessibilityState={{ checked: o === value }}
+            aria-checked={o === value}
             accessibilityLabel={word(o)}
             onPress={() => onChange(o)}
             className={cn(

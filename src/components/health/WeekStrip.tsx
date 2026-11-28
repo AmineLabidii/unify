@@ -75,6 +75,7 @@ export function WeekStrip({ today, checkins, title, caption, celebrate = null, c
             <View
               key={day}
               className="flex-1 items-center gap-2"
+              role="listitem"
               accessible
               accessibilityLabel={day === today ? `${t('health.week.today')}, ${label}` : label}
             >
@@ -141,9 +142,10 @@ function BandTile({
             borderRadius: 12,
             borderCurve: 'continuous',
             padding: filled ? 3 : 0,
-            backgroundColor: filled ? colors['band-ink'] : withAlpha(colors['band-ink'], isToday ? 0.15 : 0.1),
-            borderWidth: !filled && isToday ? 2 : 0,
-            borderColor: colors['band-ink'],
+            // Days still to come are an outline on the band, so their numbers keep full contrast.
+            backgroundColor: filled ? colors['band-ink'] : future && !isToday ? 'transparent' : withAlpha(colors['band-ink'], isToday ? 0.15 : 0.1),
+            borderWidth: filled ? 0 : isToday ? 2 : future ? 1.5 : 0,
+            borderColor: isToday ? colors['band-ink'] : withAlpha(colors['band-ink'], 0.3),
           },
           style,
         ]}
@@ -156,7 +158,7 @@ function BandTile({
             variant="label"
             tone="band-ink"
             maxFontSizeMultiplier={1.2}
-            style={[filled ? { color: bandMoodSteps.ink[mood - 1] } : null, future && !isToday ? { opacity: 0.6 } : null]}
+            style={filled ? { color: bandMoodSteps.ink[mood - 1] } : null}
           >
             {date}
           </Text>

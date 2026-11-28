@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { Logo } from '@/components/brand/Logo';
@@ -11,6 +11,7 @@ import { useLayout } from '@/components/layout/useLayout';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine, Section } from '@/components/ui/Section';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
@@ -33,7 +34,7 @@ export default function ClubStudio() {
   const list = (
     <Section title={t('clubStudio.posts')} first>
       {posts.isPending ? (
-        <ActivityIndicator className="mt-4" />
+        <Spinner className="mt-4" />
       ) : posts.isError ? (
         <Notice tone="danger">{t('announcements.loadError')}</Notice>
       ) : posts.data.length === 0 ? (

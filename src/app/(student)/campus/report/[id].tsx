@@ -1,12 +1,13 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { REPORT_ICON, REPORT_TONE } from '@/components/campus/CampusRows';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -30,7 +31,7 @@ export default function ReportScreen() {
   if (report.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <ActivityIndicator className="mt-10" />
+        <Spinner className="mt-10" />
       </Screen>
     );
   }

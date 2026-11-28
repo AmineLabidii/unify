@@ -97,7 +97,7 @@ export function DateTimeField({ label, value, onChange }: { label: string; value
                   disabled={day < today}
                   onPress={() => onChange({ day, time: value?.time ?? '18:00' })}
                   accessibilityRole="button"
-                  accessibilityState={{ selected: value?.day === day, disabled: day < today }}
+                  aria-selected={value?.day === day} aria-disabled={day < today}
                   accessibilityLabel={new Intl.DateTimeFormat(localeTag, { weekday: 'long', day: 'numeric', month: 'long' }).format(fromDay(day))}
                   className="aspect-square flex-1 p-[2px]"
                 >
@@ -135,7 +135,7 @@ export function DateTimeField({ label, value, onChange }: { label: string; value
               <Pressable
                 key={time}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: value.time === time }}
+                aria-checked={value.time === time}
                 accessibilityLabel={time}
                 onPress={() => onChange({ day: value.day, time })}
                 className={cn(
@@ -170,7 +170,7 @@ function RoundButton({ icon, label, onPress, disabled = false }: { icon: 'previo
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       className="h-11 w-11 items-center justify-center rounded-full active:bg-surface-2"

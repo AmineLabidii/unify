@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { FollowButton } from '@/components/posts/FollowButton';
 import { PostRow } from '@/components/posts/PostRow';
@@ -8,6 +8,7 @@ import { Screen } from '@/components/layout/Screen';
 import { Avatar } from '@/components/ui/Avatar';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine, Section } from '@/components/ui/Section';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useClubPosts, useClubs, type Post } from '@/lib/announcements';
@@ -29,7 +30,7 @@ export default function ClubPage() {
   if (clubs.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <ActivityIndicator className="mt-10" />
+        <Spinner className="mt-10" />
       </Screen>
     );
   }

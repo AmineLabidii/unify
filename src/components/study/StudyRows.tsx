@@ -41,7 +41,6 @@ export function FolderRow({ folder, mine, onPress, divider }: { folder: Folder; 
     <PressableScale
       scaleTo={0.99}
       accessibilityRole="button"
-      accessibilityLabel={[folder.name, folder.subject, visibility].filter(Boolean).join(', ')}
       onPress={onPress}
       className={cn('flex-row items-center gap-3 p-4 active:bg-surface-2', divider && 'border-b border-line')}
     >
@@ -98,7 +97,7 @@ export function FileRow({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('study.resources.deleteFile', { name: file.name })}
-            accessibilityState={{ disabled: !!deleting, busy: !!deleting }}
+            aria-disabled={!!deleting} aria-busy={!!deleting}
             disabled={deleting}
             onPress={onDelete}
             hitSlop={4}

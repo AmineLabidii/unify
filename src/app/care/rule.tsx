@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { GLYPHS, levelWord, MEASURE_ICON } from '@/components/health/scales';
@@ -8,6 +8,7 @@ import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
+import { Spinner } from '@/components/ui/Spinner';
 import { Stepper } from '@/components/ui/Stepper';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
@@ -36,7 +37,7 @@ export default function RuleScreen() {
   if (settings.isPending) {
     return (
       <Screen width="reading">
-        <ActivityIndicator className="mt-16" />
+        <Spinner className="mt-16" />
       </Screen>
     );
   }

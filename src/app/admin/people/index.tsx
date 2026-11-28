@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { accountStatusTone, invitationStatusTone } from '@/components/admin/tones';
 import { AreaHeader } from '@/components/area/AreaHeader';
@@ -12,6 +12,7 @@ import { PressableScale } from '@/components/ui/PressableScale';
 import { TextField } from '@/components/ui/TextField';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine, Section } from '@/components/ui/Section';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -58,7 +59,7 @@ export default function People() {
 
       <Section title={t('admin.people.invitations')}>
         {invitations.isPending ? (
-          <ActivityIndicator />
+          <Spinner />
         ) : invitations.isError ? (
           <Notice tone="danger">{t('admin.errors.load')}</Notice>
         ) : invitations.data.length === 0 ? (
@@ -98,7 +99,7 @@ function AccountsSection() {
         returnKeyType="search"
       />
       {accounts.isPending ? (
-        <ActivityIndicator />
+        <Spinner />
       ) : accounts.isError ? (
         <Notice tone="danger">{t('admin.errors.load')}</Notice>
       ) : accounts.data.length === 0 ? (
@@ -123,7 +124,6 @@ function AccountRow({ account, divider }: { account: Account; divider: boolean }
   return (
     <PressableScale
       accessibilityRole="button"
-      accessibilityLabel={`${account.realName ?? account.email}, ${role}, ${status}`}
       onPress={() => router.push(`/admin/people/${account.id}` as Href)}
       scaleTo={0.99}
       className={cn('flex-row items-center gap-3 px-4 py-3.5 active:bg-surface-2', divider && 'border-b border-line')}

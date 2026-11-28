@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { Toggle } from '@/components/ui/Toggle';
@@ -27,7 +28,7 @@ export default function ServiceDetails() {
   if (settings.isPending) {
     return (
       <Screen width="form" safeTop={false}>
-        <ActivityIndicator className="mt-10" />
+        <Spinner className="mt-10" />
       </Screen>
     );
   }

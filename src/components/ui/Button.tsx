@@ -77,7 +77,7 @@ export function Button({
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: inactive, busy: loading }}
+      aria-disabled={inactive} aria-busy={loading}
       disabled={inactive}
       onPress={onPress}
       containerStyle={{ alignSelf: fullWidth ? 'stretch' : 'flex-start' }}
@@ -90,7 +90,7 @@ export function Button({
       style={{ borderCurve: 'continuous' }}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={contentColor} />
+        <ActivityIndicator size="small" color={contentColor} aria-hidden />
       ) : icon ? (
         <Icon name={icon} size={20} color={contentColor} weight="bold" />
       ) : null}

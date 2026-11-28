@@ -215,7 +215,7 @@ function StepButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       className="h-11 w-11 items-center justify-center rounded-full bg-surface active:bg-surface-2"

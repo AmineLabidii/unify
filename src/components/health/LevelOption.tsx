@@ -33,7 +33,7 @@ export function LevelOption({ measure, level, selected, onPress }: LevelOptionPr
     <PressableScale
       accessibilityRole="radio"
       accessibilityLabel={word}
-      accessibilityState={{ checked: selected }}
+      aria-checked={selected}
       onPress={onPress}
       className={cn(
         'min-h-16 flex-row items-center gap-4 rounded-lg border-[1.5px] px-3 py-2.5',

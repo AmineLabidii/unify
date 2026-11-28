@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { accountStatusTone } from '@/components/admin/tones';
 import { Screen } from '@/components/layout/Screen';
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { ListRow } from '@/components/ui/ListRow';
 import { Notice } from '@/components/ui/Notice';
 import { Section } from '@/components/ui/Section';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -18,7 +19,6 @@ import { tx } from '@/i18n/tx';
 import { AdminError, useAccount, useSetAccountStatus } from '@/lib/admin';
 import { formatDate } from '@/lib/format';
 import { useProfile } from '@/lib/profile';
-
 
 
 type Target = 'active' | 'suspended' | 'revoked';
@@ -39,7 +39,7 @@ export default function AccountDetail() {
   if (account.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <ActivityIndicator className="mt-10" />
+        <Spinner className="mt-10" />
       </Screen>
     );
   }

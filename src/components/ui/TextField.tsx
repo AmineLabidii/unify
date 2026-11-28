@@ -79,7 +79,9 @@ export function TextField({
             typeScale.body,
             multiline ? { minHeight: 104, textAlignVertical: 'top' } : null,
             language === 'ar' && { letterSpacing: 0 },
-            { textAlign: isRTL ? 'right' : 'left' },
+            // minWidth 0: a web <input> otherwise refuses to shrink below about 20 characters, which
+            // pushes the show-password button off a 320 px screen.
+            { textAlign: isRTL ? 'right' : 'left', minWidth: 0 },
             Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null,
           ]}
         />

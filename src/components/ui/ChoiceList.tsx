@@ -32,8 +32,7 @@ export function ChoiceList({ label, choices, value, onChange, error }: ChoiceLis
               <Pressable
                 key={choice.value}
                 accessibilityRole="radio"
-                accessibilityLabel={choice.detail ? `${choice.label}, ${choice.detail}` : choice.label}
-                accessibilityState={{ checked: selected }}
+                aria-checked={selected}
                 onPress={() => onChange(choice.value)}
                 className={cn(
                   'min-h-14 flex-row items-center gap-3 px-4 py-3 active:bg-surface-2',

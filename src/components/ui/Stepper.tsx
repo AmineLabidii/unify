@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import type { AccessibilityActionEvent } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -25,6 +26,7 @@ export function Stepper({ label, value, min, max, onChange, format = String, dis
   const { colors } = useTheme();
   const text = format(value);
   const set = (next: number) => onChange(Math.min(max, Math.max(min, next)));
+  const web = Platform.OS === 'web';
 
   return (
     <View className="min-h-12 flex-row items-center justify-between gap-3" style={{ opacity: disabled ? 0.45 : 1 }}>
@@ -33,20 +35,27 @@ export function Stepper({ label, value, min, max, onChange, format = String, dis
       </Text>
       <View
         className="flex-row items-center gap-1"
-        accessible
-        accessibilityRole="adjustable"
-        accessibilityLabel={label}
-        accessibilityValue={{ min, max, now: value, text }}
-        accessibilityState={{ disabled }}
-        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-        onAccessibilityAction={(e) => {
-          if (disabled) return;
-          if (e.nativeEvent.actionName === 'increment') set(value + step);
-          if (e.nativeEvent.actionName === 'decrement') set(value - step);
-        }}
+        // Phones: one adjustable control (swipe up or down). The web has no adjustable role, so
+        // there it's a labelled group of two buttons and a value that is announced when it changes.
+        {...(web
+          ? { role: 'group' as const, 'aria-label': label }
+          : {
+              accessible: true,
+              accessibilityRole: 'adjustable' as const,
+              accessibilityLabel: label,
+              accessibilityValue: { min, max, now: value, text },
+              'aria-disabled': disabled,
+              accessibilityActions: [{ name: 'increment' }, { name: 'decrement' }],
+              onAccessibilityAction: (e: AccessibilityActionEvent) => {
+                if (disabled) return;
+                if (e.nativeEvent.actionName === 'increment') set(value + step);
+                if (e.nativeEvent.actionName === 'decrement') set(value - step);
+              },
+            })}
       >
         <Pressable
-          accessibilityLabel={t('care.rule.decrease')}
+          accessibilityRole="button"
+          accessibilityLabel={`${t('care.rule.decrease')}: ${label}`}
           disabled={disabled || value <= min}
           onPress={() => set(value - step)}
           className="h-11 w-11 items-center justify-center rounded-full bg-surface-2 active:opacity-80"
@@ -54,11 +63,12 @@ export function Stepper({ label, value, min, max, onChange, format = String, dis
         >
           <Icon name="minus" size={18} color={colors.ink} weight="bold" />
         </Pressable>
-        <Text variant="label" className="min-w-[88px] text-center" style={{ fontVariant: ['tabular-nums'] }}>
+        <Text variant="label" className="min-w-[88px] text-center" style={{ fontVariant: ['tabular-nums'] }} aria-live={web ? 'polite' : undefined}>
           {text}
         </Text>
         <Pressable
-          accessibilityLabel={t('care.rule.increase')}
+          accessibilityRole="button"
+          accessibilityLabel={`${t('care.rule.increase')}: ${label}`}
           disabled={disabled || value >= max}
           onPress={() => set(value + step)}
           className="h-11 w-11 items-center justify-center rounded-full bg-surface-2 active:opacity-80"

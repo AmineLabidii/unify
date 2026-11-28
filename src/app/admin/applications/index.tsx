@@ -1,7 +1,7 @@
 import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { Screen } from '@/components/layout/Screen';
@@ -10,6 +10,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { EmptyLine } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { applicationStatusTone } from '@/components/admin/tones';
 import { Tag } from '@/components/ui/Tag';
@@ -47,7 +48,7 @@ export default function ApplicationsQueue() {
           ]}
         />
         {applications.isPending ? (
-          <ActivityIndicator className="mt-6" />
+          <Spinner className="mt-6" />
         ) : applications.isError ? (
           <Notice tone="danger">{t('admin.errors.load')}</Notice>
         ) : applications.data.length === 0 ? (
@@ -81,7 +82,6 @@ function ApplicationRow({ application, divider }: { application: Application; di
   return (
     <PressableScale
       accessibilityRole="button"
-      accessibilityLabel={`${application.organizationName}, ${kind}, ${status}`}
       onPress={() => router.push(`/admin/applications/${application.id}` as Href)}
       scaleTo={0.99}
       className={cn('flex-row items-center gap-3 px-4 py-4 active:bg-surface-2', divider && 'border-b border-line')}

@@ -6,7 +6,6 @@ import { PressableScale } from '@/components/ui/PressableScale';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
-import { tx } from '@/i18n/tx';
 import type { Post } from '@/lib/announcements';
 import { formatDate } from '@/lib/format';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -27,15 +26,11 @@ export function PostRow({ post, onPress, divider = false, showStatus = false }: 
   // Lists show the start only; the post page shows the full range.
   const when = formatWhen({ startsAt: post.startsAt, endsAt: null }, localeTag);
   const where = post.online ? t('announcements.online') : post.place;
-  const tag = post.flag ? tx(t, `announcements.flags.${post.flag}`) : post.category ? tx(t, `announcements.categories.${post.category}`) : '';
 
   return (
     <PressableScale
       scaleTo={0.99}
       accessibilityRole="button"
-      accessibilityLabel={[post.title, tag, who, when, where, showStatus && post.status === 'hidden' ? t('announcements.hidden') : null]
-        .filter(Boolean)
-        .join(', ')}
       onPress={onPress}
       className={divider ? 'flex-row gap-3 border-b border-line p-4 active:bg-surface-2' : 'flex-row gap-3 p-4 active:bg-surface-2'}
     >

@@ -42,7 +42,8 @@ Work top to bottom. Each item says where to look.
 3. [x] Re-run the Study screenshots (phone and desktop, light and dark, English and Arabic) and fix what they show.
 4. [x] **Milestone 4 wrap-up:** the list in "Milestone 4 progress", README status, DESIGN.md notes for posts, campus rows, Study and destructive actions.
 5. **Milestone 5 (Finish):**
-   - [ ] Accessibility pass on every screen: roles and labels for VoiceOver/TalkBack, focus order, 44 px touch targets, reduced motion, and the largest text size at 390 px wide. Use the checklist in the ui-ux-pro-max skill (`references/pro-rules.md`).
+   - [x] Accessibility pass, automated part: `scripts/a11y-scan.py` (axe-core, WCAG 2.2 A and AA) is clean for every screen of every role, and nothing overflows at 320 px in English, French or Arabic. See "Accessibility" below.
+   - [ ] Accessibility pass, by hand: VoiceOver and TalkBack on a real phone (reading order, the adjustable steppers, the check-in), the largest OS text size, and Reduce Motion. Needs a device; do it with the real-key run.
    - [ ] French and Arabic: review every string (French and Arabic were written alongside English; the Arabic plural of "days" in the care strings is simplified), then look at every screen in Arabic for RTL mistakes.
    - [ ] Demo seed: `supabase/seed.sql` with one demo university, clubs, posts, events, lost items, reports, folders and study groups, plus how to create demo users in Clerk. Document it in SETUP.
    - [ ] Admin: a "Remove shared folder" action (the `remove_resource_folder` RPC exists and is tested). The anonymous campus-trends card (`campus_wellbeing()`) only if the owner says yes (open question).
@@ -92,7 +93,7 @@ to preview the real screens. Production builds ignore it.
 6. **NativeWind 4.2.7 + Tailwind 3.4** (v5 is still RC). `darkMode: 'class'` works around a NativeWind web bug (see Gotchas). Theming runs on CSS variables generated from `src/theme/palette.js`, not `dark:` variants.
 7. **Rubik** for all three languages: one family covers Latin and Arabic.
 8. **Phosphor icons** (rounded, with fill and duotone weights), imported one by one through `src/components/ui/Icon.tsx` to keep the bundle small.
-9. **Announcements tab label**: "News" on the narrow bottom bar (the full word doesn't fit 5 tabs at 360 px), "Announcements" on the rail, the screen title and for screen readers.
+9. **Announcements tab label**: "News" on the narrow bottom bar (the full word doesn't fit 5 tabs at 360 px), "Announcements" on the rail and the screen title. Screen readers hear "News, Announcements" on the bottom bar: the visible word comes first so voice control finds it (WCAG 2.5.3).
 10. **Web output is `single`** (static SPA). It can be hosted anywhere cheap, with SPA fallback to `index.html`.
 11. **Data fetching: TanStack Query.** The cache is cleared whenever the signed-in user changes.
 12. **Dates:** weeks start on Monday, and formatting goes through `Intl` with `en-GB`, `fr-TN` and `ar-TN` (Latin digits in Arabic, as in Tunisia).
@@ -213,6 +214,15 @@ How an approved account gets its role: approval creates an `account_invitations`
 **Verified for milestone 3:** `npm run typecheck` clean; `npm run test:db` 185/185 (20 foundation, 38 trust, 21 owner, 106 health); `npm run check:contrast` passes, including the label on every mood colour. In the dev preview, checked in Chrome with Playwright at 390×844 and 1440×900, light and dark, English and Arabic (RTL): the whole check-in (each step, the tile landing, the done screen), Health, trends by week and month, sharing, "Need to talk?", booking a time, Home, and the psychologist's People, case, reach out, Chats, Rule and Service details. No console errors.
 
 **How the threshold works:** within the last `window_days` days (default 7), a sharing student appears when any enabled condition is met: mood at or below `mood_at_most` (default "Low") on at least `mood_days` days (4), sleep at or below `sleep_at_most` ("Restless") on at least 5 days, or stress at or above `stress_at_least` ("Very stressed") on at least 5 days. After a psychologist closes a case, the same student can't reappear for `cooldown_days` (14). These are the brief's "sensible placeholders"; psychologists change them in the Rule tab, and changes apply from each student's next check-in.
+
+## Accessibility
+
+- **Run the scan:** put a role in `.env`, start the web server, then `python3 scripts/a11y-scan.py <role> [en|fr|ar]` (student, admin, psychologist, club, signed-out). It runs axe-core on every screen of that role at 390 px and prints the violations; `{}` means clean. Add new routes to its list.
+- **State props:** use `aria-checked`, `aria-selected`, `aria-disabled`, `aria-busy` and `aria-expanded`, not `accessibilityState`. React Native reads both, but React Native Web 0.21 only reads the `aria-*` ones, so `accessibilityState` silently does nothing on the web.
+- **Names:** a pressable row takes its accessible name from its visible text, so don't give rows a composed `accessibilityLabel`. When a label is needed (icon buttons, the avatar), it must contain the visible words, without parentheses (axe ignores text in parentheses).
+- **Radios and choices:** radio groups (`Segmented`, chips, mosaic days, time slots) use `accessibilityRole="radio"` with `aria-checked`. A role that needs a value (progress, adjustable) gets one: the check-in progress has `aria-valuenow`; the `Stepper` is one adjustable control on phones and a labelled group of two buttons on the web, where there's no adjustable role.
+- **Loading:** use `Spinner` from `components/ui`, which says "Loading" to screen readers. A spinner inside a busy `Button` is hidden; the button has `aria-busy`.
+- **Narrow screens:** rows that hold a title and a button wrap (`flexWrap` with a `flexBasis` on the text, not `flex-1`), and `TextField` inputs have `minWidth: 0` so they can shrink.
 
 ## Milestone 4 progress
 

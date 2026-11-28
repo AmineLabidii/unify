@@ -125,7 +125,7 @@ function Choices({
             <Pressable
               key={o.value}
               accessibilityRole="radio"
-              accessibilityState={{ checked: selected }}
+              aria-checked={selected}
               accessibilityLabel={o.label}
               onPress={() => onChange(o.value)}
               className={cn(

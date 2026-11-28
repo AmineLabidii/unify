@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { FolderRow } from '@/components/study/StudyRows';
 import { Screen } from '@/components/layout/Screen';
@@ -11,6 +11,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -63,7 +64,7 @@ export default function Study() {
         {section === 'resources' ? (
           <>
             {folders.isPending ? (
-              <ActivityIndicator className="mt-4" />
+              <Spinner className="mt-4" />
             ) : folders.isError ? (
               <Notice tone="danger">{tx(t, `study.resources.errors.${folders.error.code === 'network' ? 'network' : 'unknown'}`)}</Notice>
             ) : folders.data.length === 0 ? (
@@ -86,7 +87,7 @@ export default function Study() {
         ) : (
           <>
             {groups.isPending ? (
-              <ActivityIndicator className="mt-4" />
+              <Spinner className="mt-4" />
             ) : groups.isError ? (
               <Notice tone="danger">{tx(t, `study.groups.errors.${groups.error.code === 'network' ? 'network' : 'unknown'}`)}</Notice>
             ) : groups.data.length === 0 ? (

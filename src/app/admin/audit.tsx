@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { Screen } from '@/components/layout/Screen';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine } from '@/components/ui/Section';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import i18n from '@/i18n';
@@ -32,7 +33,7 @@ export default function AuditLog() {
       <AreaHeader title={t('admin.audit.title')} subtitle={t('admin.audit.subtitle')} settingsHref="/admin/settings" />
       <View className="mt-4">
         {log.isPending ? (
-          <ActivityIndicator />
+          <Spinner />
         ) : log.isError ? (
           <Notice tone="danger">{t('admin.errors.load')}</Notice>
         ) : log.data.length === 0 ? (

@@ -52,7 +52,6 @@ export default function CreateAccount() {
             <PressableScale
               key={option.key}
               accessibilityRole="button"
-              accessibilityLabel={`${t(`accountType.${option.key}.title`)}. ${t(`accountType.${option.key}.body`)}`}
               onPress={() => router.push(option.href)}
               scaleTo={0.985}
               className={cn(

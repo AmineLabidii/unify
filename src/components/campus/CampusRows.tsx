@@ -26,12 +26,11 @@ export const REPORT_ICON: Record<ReportCategory, IconName> = {
 
 export const REPORT_TONE: Record<ReportStatus, TagTone> = { open: 'sea', in_progress: 'honey', resolved: 'leaf', closed: 'neutral' };
 
-function RowShell({ children, onPress, label, divider }: { children: React.ReactNode; onPress: () => void; label: string; divider: boolean }) {
+function RowShell({ children, onPress, divider }: { children: React.ReactNode; onPress: () => void; divider: boolean }) {
   return (
     <PressableScale
       scaleTo={0.99}
       accessibilityRole="button"
-      accessibilityLabel={label}
       onPress={onPress}
       className={cn('flex-row gap-3 p-4 active:bg-surface-2', divider && 'border-b border-line')}
     >
@@ -46,7 +45,7 @@ export function LostRow({ item, mine, onPress, divider }: { item: LostItem; mine
   const { localeTag } = useLanguage();
   const found = item.kind === 'found';
   return (
-    <RowShell onPress={onPress} divider={divider} label={[item.title, item.place, formatDate(item.createdAt, localeTag)].filter(Boolean).join(', ')}>
+    <RowShell onPress={onPress} divider={divider}>
       <View className={cn('h-12 w-12 items-center justify-center rounded-md', found ? 'bg-primary-soft' : 'bg-honey-soft')} style={{ borderCurve: 'continuous' }}>
         <Icon name={found ? 'package' : 'search'} size={24} color={found ? colors['on-primary-soft'] : colors.honey} weight="duotone" />
       </View>
@@ -79,7 +78,7 @@ export function ReportRow({ report, onPress, divider }: { report: Report; onPres
   const { localeTag } = useLanguage();
   const status = tx(t, `campus.report.status.${report.status}`);
   return (
-    <RowShell onPress={onPress} divider={divider} label={[tx(t, `campus.report.categories.${report.category}`), report.place, status].join(', ')}>
+    <RowShell onPress={onPress} divider={divider}>
       <View className="h-12 w-12 items-center justify-center rounded-md bg-surface-2" style={{ borderCurve: 'continuous' }}>
         <Icon name={REPORT_ICON[report.category]} size={24} color={colors['ink-2']} weight="duotone" />
       </View>

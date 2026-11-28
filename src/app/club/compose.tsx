@@ -1,10 +1,11 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { PostComposer } from '@/components/posts/PostComposer';
 import { Screen } from '@/components/layout/Screen';
 import { usePost, useSavePost } from '@/lib/announcements';
+import { Spinner } from '@/components/ui/Spinner';
 
 /** New event, or editing one (?id=…). */
 export default function ClubCompose() {
@@ -19,7 +20,7 @@ export default function ClubCompose() {
       {id ? <Stack.Screen options={{ title: t('clubStudio.edit') }} /> : null}
       <View className="pt-4">
         {id && existing.isPending ? (
-          <ActivityIndicator className="mt-6" />
+          <Spinner className="mt-6" />
         ) : (
           <PostComposer
             stream="club"

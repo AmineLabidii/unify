@@ -107,8 +107,9 @@ export default function Support() {
 function CallRow({ title, number }: { title: string; number: string }) {
   const { t } = useTranslation();
   return (
-    <View className="flex-row items-center gap-3 rounded-md bg-danger-soft p-3" style={{ borderCurve: 'continuous' }}>
-      <Text variant="body-strong" className="flex-1">
+    // Wraps the button under the title when both don't fit (narrow phones, long French labels).
+    <View className="flex-row flex-wrap items-center gap-3 rounded-md bg-danger-soft p-3" style={{ borderCurve: 'continuous' }}>
+      <Text variant="body-strong" style={{ flexGrow: 1, flexBasis: 140 }}>
         {title}
       </Text>
       <Button

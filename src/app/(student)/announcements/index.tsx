@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { PostRow } from '@/components/posts/PostRow';
 import { Screen } from '@/components/layout/Screen';
@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { useFeed, type FeedKind } from '@/lib/announcements';
 
@@ -41,7 +42,7 @@ export default function Announcements() {
           ]}
         />
         {feed.isPending ? (
-          <ActivityIndicator className="mt-6" />
+          <Spinner className="mt-6" />
         ) : feed.isError ? (
           <Notice tone="danger">{t('announcements.loadError')}</Notice>
         ) : feed.data.length === 0 ? (

@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
 import { Avatar } from '@/components/ui/Avatar';
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { Section } from '@/components/ui/Section';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
@@ -38,7 +39,7 @@ export default function OutreachScreen() {
   if (sharing.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <ActivityIndicator className="mt-10" />
+        <Spinner className="mt-10" />
       </Screen>
     );
   }
@@ -202,8 +203,7 @@ function SlotOption({ slot, selected, onPress }: { slot: CareSlot; selected: boo
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: selected }}
-      accessibilityLabel={`${when}, ${where}, ${length}`}
+      aria-checked={selected}
       onPress={onPress}
       className={cn(
         'flex-row items-center gap-3 rounded-lg border-[1.5px] p-4',

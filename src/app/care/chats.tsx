@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { Screen } from '@/components/layout/Screen';
@@ -9,6 +9,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { EmptyLine } from '@/components/ui/Section';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
@@ -25,7 +26,7 @@ export default function Chats() {
       <AreaHeader title={t('care.chats.title')} subtitle={t('care.chats.subtitle')} settingsHref="/care/settings" />
       <View className="mt-4 gap-5">
         {appointments.isPending ? (
-          <ActivityIndicator className="mt-6" />
+          <Spinner className="mt-6" />
         ) : appointments.isError ? (
           <Notice tone="danger">{t('care.loadError')}</Notice>
         ) : appointments.data.length === 0 ? (
@@ -60,7 +61,6 @@ function ChatRow({ appointment: a, divider }: { appointment: Appointment; divide
     <PressableScale
       scaleTo={0.99}
       accessibilityRole="button"
-      accessibilityLabel={`${a.name}, ${when}, ${where}`}
       accessibilityHint={t('care.chats.openCase')}
       onPress={() => router.push({ pathname: '/care/people/[id]', params: { id: a.flagId } })}
       className={divider ? 'flex-row items-start gap-3 border-b border-line p-4 active:bg-surface-2' : 'flex-row items-start gap-3 p-4 active:bg-surface-2'}

@@ -201,7 +201,16 @@ function StepView({ index, children }: { index: number; children: React.ReactNod
 function Progress({ step, answered }: { step: number; answered: Answers }) {
   const { t } = useTranslation();
   return (
-    <View className="flex-row gap-1.5" accessible accessibilityLabel={t('health.checkin.progress', { n: step + 1 })}>
+    <View
+      className="flex-row gap-1.5"
+      accessible
+      accessibilityRole="progressbar"
+      accessibilityLabel={t('health.checkin.progress', { n: step + 1 })}
+      aria-valuemin={1}
+      aria-valuemax={3}
+      aria-valuenow={step + 1}
+      aria-valuetext={t('health.checkin.progress', { n: step + 1 })}
+    >
       {MEASURES.map((m, i) => (
         <View
           key={m}

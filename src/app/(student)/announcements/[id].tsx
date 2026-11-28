@@ -1,11 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { FollowButton } from '@/components/posts/FollowButton';
 import { PostDetail } from '@/components/posts/PostDetail';
 import { Screen } from '@/components/layout/Screen';
 import { Notice } from '@/components/ui/Notice';
+import { Spinner } from '@/components/ui/Spinner';
 import { useClubs, usePost } from '@/lib/announcements';
 
 export default function AnnouncementScreen() {
@@ -20,7 +21,7 @@ export default function AnnouncementScreen() {
     <Screen width="reading" safeTop={false}>
       <View className="pt-4">
         {post.isPending ? (
-          <ActivityIndicator className="mt-6" />
+          <Spinner className="mt-6" />
         ) : !post.data ? (
           <Notice tone="info">{t('announcements.notFound')}</Notice>
         ) : (

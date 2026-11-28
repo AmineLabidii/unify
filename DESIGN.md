@@ -249,13 +249,13 @@ The label is always visible above the field. 56 px tall, 1.5 px `outline` border
 ### Navigation
 - **Bottom bar:** five tabs with icon and label. The active tab gets a filled icon on a soft green pill that springs open, plus a semibold label. iOS and Android get a selection haptic.
 - **Side rail:** logo, five full-width rows (the active row is a white raised row with a filled green icon), and the account button pinned at the bottom.
-- The Announcements tab is labelled "News" on the narrow bar and "Announcements" on the rail. Screen readers always hear "Announcements".
+- The Announcements tab is labelled "News" on the narrow bar and "Announcements" on the rail. On the bar, screen readers hear "News, Announcements".
 
 ### Segmented control
 A `surface-2` track with the selected option raised in white. Used for theme, language, the announcement streams, Campus and Study sections, and form choices. Exposed as a radio group. An option whose label won't fit on a phone gives a `shortLabel` (shown below 600 px); screen readers always hear the full label.
 
 ### Week strip (signature)
-The deep green band on Home and Health: a title, a caption, seven rounded tiles for Monday to Sunday, and one action (Check in, or Open Health). A day with a check-in becomes a framed tile glazed in its mood colour; open days stay translucent; today is outlined until it is filled. The trends view grows the same tiles into a month mosaic.
+The deep green band on Home and Health: a title, a caption, seven rounded tiles for Monday to Sunday, and one action (Check in, or Open Health). A day with a check-in becomes a framed tile glazed in its mood colour; a missed day stays translucent; days still to come are a thin outline on the band (numbers at full contrast); today is outlined until it is filled. The trends view grows the same tiles into a month mosaic.
 
 ### Check-in
 Full screen, one question per screen, three tiny progress pills. Each answer is a 64 px row: a 44 px tile with its glyph (mood is weather from rain to sun, sleep a battery, stress wind from a feather to a whirlwind), the word, and a radio mark. Mood tiles wear the mood colours, so students learn the scale where they choose it. Picking an answer moves on after a 260 ms beat; the next question slides in from the reading direction (240 ms, strong ease-out). The last answer saves, then today's tile drops into the week on the "gentle" spring with a success haptic. Harder days get a softer message and a "Need to talk?" button. No confetti, no streaks, no scores.

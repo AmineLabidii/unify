@@ -227,7 +227,8 @@
       "pickDay": "Touche un jour pour voir tes réponses.",
       "showList": "Afficher en liste",
       "showCalendar": "Afficher en calendrier",
-      "future": "{{day}} : pas encore"
+      "future": "{{day}} : pas encore",
+      "daysGroup": "Jours"
     },
     "sharing": {
       "rowTitle": "Partage avec l'équipe bien-être",

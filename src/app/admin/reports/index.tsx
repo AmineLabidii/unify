@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { ReportRow } from '@/components/campus/CampusRows';
@@ -9,6 +9,7 @@ import { Screen } from '@/components/layout/Screen';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { useReports, type ReportStatus } from '@/lib/campus';
 import { useProfile } from '@/lib/profile';
@@ -42,7 +43,7 @@ export default function AdminReports() {
           ]}
         />
         {reports.isPending ? (
-          <ActivityIndicator className="mt-6" />
+          <Spinner className="mt-6" />
         ) : reports.isError ? (
           <Notice tone="danger">{t('campus.loadError')}</Notice>
         ) : reports.data.length === 0 ? (

@@ -25,6 +25,7 @@ type MonthMosaicProps = {
  * Monday; the grid follows the reading direction.
  */
 export function MonthMosaic({ days, checkins, today, selected, onSelect }: MonthMosaicProps) {
+  const { t } = useTranslation();
   const { localeTag } = useLanguage();
   const first = days[0];
   if (!first) return null;
@@ -37,7 +38,8 @@ export function MonthMosaic({ days, checkins, today, selected, onSelect }: Month
   monday.setDate(monday.getDate() - lead);
 
   return (
-    <View className="gap-1">
+    // Picking a day shows its answers below: one day at a time, so the days are a radio group.
+    <View className="gap-1" accessibilityRole="radiogroup" accessibilityLabel={t('health.trends.daysGroup')}>
       <View className="flex-row" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         {Array.from({ length: 7 }, (_, i) => {
           const d = new Date(monday);
@@ -105,9 +107,10 @@ function Cell({
     <Pressable
       disabled={future}
       onPress={onPress}
-      accessibilityRole="button"
+      accessibilityRole="radio"
       accessibilityLabel={isToday ? `${t('health.week.today')}, ${label}` : label}
-      accessibilityState={{ selected, disabled: future }}
+      aria-checked={selected}
+      aria-disabled={future}
       className="aspect-square flex-1 p-[3px]"
     >
       <View

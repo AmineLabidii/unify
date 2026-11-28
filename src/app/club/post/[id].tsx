@@ -1,12 +1,13 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { PostDetail } from '@/components/posts/PostDetail';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
+import { Spinner } from '@/components/ui/Spinner';
 import { Text } from '@/components/ui/Text';
 import { useDeletePost, usePost } from '@/lib/announcements';
 
@@ -23,7 +24,7 @@ export default function ClubPost() {
     <Screen width="reading" safeTop={false}>
       <View className="pt-4">
         {post.isPending ? (
-          <ActivityIndicator className="mt-6" />
+          <Spinner className="mt-6" />
         ) : !post.data ? (
           <Notice tone="info">{t('announcements.notFound')}</Notice>
         ) : (

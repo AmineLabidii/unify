@@ -131,8 +131,9 @@ function BottomItem({ focused, info, onPress, onLongPress }: ItemProps) {
   return (
     <Pressable
       accessibilityRole="tab"
-      accessibilityLabel={info.label}
-      accessibilityState={{ selected: focused }}
+      // The visible word first (voice control, WCAG 2.5.3), then the full name if it differs.
+      accessibilityLabel={info.shortLabel && info.shortLabel !== info.label ? `${info.shortLabel}, ${info.label}` : info.label}
+      aria-selected={focused}
       onPress={onPress}
       onLongPress={onLongPress}
       className="flex-1 items-center justify-center gap-1 pb-1.5 pt-2.5"
@@ -167,7 +168,7 @@ function RailItem({ focused, info, onPress, onLongPress }: ItemProps) {
     <PressableScale
       accessibilityRole="tab"
       accessibilityLabel={info.label}
-      accessibilityState={{ selected: focused }}
+      aria-selected={focused}
       onPress={onPress}
       onLongPress={onLongPress}
       scaleTo={0.98}

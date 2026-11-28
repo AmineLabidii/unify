@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
 import { Screen } from '@/components/layout/Screen';
@@ -11,6 +11,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { EmptyLine } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
+import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { flagTone } from '@/components/care/tones';
 import { Tag } from '@/components/ui/Tag';
@@ -41,7 +42,7 @@ export default function People() {
           ]}
         />
         {flags.isPending ? (
-          <ActivityIndicator className="mt-6" />
+          <Spinner className="mt-6" />
         ) : flags.isError ? (
           <Notice tone="danger">{t('care.loadError')}</Notice>
         ) : flags.data.length === 0 ? (
@@ -80,7 +81,6 @@ function CaseRow({ flag, divider }: { flag: CareFlagListItem; divider: boolean }
     <PressableScale
       scaleTo={0.99}
       accessibilityRole="button"
-      accessibilityLabel={[flag.name, tx(t, `care.people.status.${flag.status}`), ...reasons, status].filter(Boolean).join(', ')}
       onPress={() => router.push({ pathname: '/care/people/[id]', params: { id: flag.id } })}
       className={divider ? 'flex-row items-start gap-3 border-b border-line p-4 active:bg-surface-2' : 'flex-row items-start gap-3 p-4 active:bg-surface-2'}
     >

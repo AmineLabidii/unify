@@ -38,7 +38,7 @@ export default function NewReport() {
                 <Pressable
                   key={c}
                   accessibilityRole="radio"
-                  accessibilityState={{ checked: selected }}
+                  aria-checked={selected}
                   accessibilityLabel={label}
                   onPress={() => setCategory(c)}
                   className={cn(
