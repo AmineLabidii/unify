@@ -28,7 +28,8 @@ function TwoStepGate({ children }: { children: ReactNode }) {
   const [settingUp, setSettingUp] = useState(false);
   if (!twoStep.loaded) return <SplashView />;
   if (!twoStep.enabled || settingUp) {
-    return <TwoStepSetup onStart={() => setSettingUp(true)} onDone={() => setSettingUp(false)} />;
+    // Setup ends with a sign-out, so the next session passes the second factor.
+    return <TwoStepSetup onStart={() => setSettingUp(true)} />;
   }
   return <>{children}</>;
 }

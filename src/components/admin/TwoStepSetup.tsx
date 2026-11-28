@@ -21,7 +21,7 @@ type Stage = 'intro' | 'scan' | 'codes';
  * the console opens: scan a QR code into an authenticator app, confirm one code, keep the
  * backup codes. After that, Clerk asks for a code at every sign-in.
  */
-export function TwoStepSetup({ onStart, onDone }: { onStart: () => void; onDone: () => void }) {
+export function TwoStepSetup({ onStart }: { onStart: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const session = useSession();
@@ -145,7 +145,12 @@ export function TwoStepSetup({ onStart, onDone }: { onStart: () => void; onDone:
             ) : (
               <Notice tone="warning">{t('twoStep.noCodes')}</Notice>
             )}
-            <Button label={t('twoStep.done')} size="lg" fullWidth onPress={onDone} />
+            {/* A fresh sign-in with the code gives a session that passed the second factor, which
+                the database can require (app_settings.require_admin_second_factor). */}
+            <Text variant="body" tone="ink-2">
+              {t('twoStep.signInAgain')}
+            </Text>
+            <Button label={t('twoStep.doneSignIn')} size="lg" fullWidth onPress={() => session.signOut()} />
           </>
         ) : null}
       </View>

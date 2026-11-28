@@ -1024,7 +1024,9 @@
     "codesTitle": "Save your backup codes",
     "codesBody": "If you lose your phone, each of these codes lets you sign in once. Keep them somewhere safe, away from your phone.",
     "noCodes": "Backup codes couldn't be created right now. You can make them later from your account.",
-    "done": "I've saved them"
+    "done": "I've saved them",
+    "signInAgain": "Next, sign in again with your password and a code from the app. The console opens after that.",
+    "doneSignIn": "I've saved them. Sign in again"
   },
   "care": {
     "tabs": {

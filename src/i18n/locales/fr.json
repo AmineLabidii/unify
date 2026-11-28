@@ -1024,7 +1024,9 @@
     "codesTitle": "Garde tes codes de secours",
     "codesBody": "Si tu perds ton téléphone, chacun de ces codes permet de te connecter une fois. Range-les en lieu sûr, loin de ton téléphone.",
     "noCodes": "Les codes de secours n'ont pas pu être créés pour l'instant. Tu pourras les créer plus tard depuis ton compte.",
-    "done": "Je les ai gardés"
+    "done": "Je les ai gardés",
+    "signInAgain": "Ensuite, reconnectez-vous avec votre mot de passe et un code de l'application. La console s'ouvrira après.",
+    "doneSignIn": "Je les ai notés. Me reconnecter"
   },
   "care": {
     "tabs": {

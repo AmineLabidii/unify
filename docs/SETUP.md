@@ -90,6 +90,18 @@ invitation once, then sign up with that email:
 OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=isi npm run owner:invite
 ```
 
+### Two-step sign-in, enforced by the database
+
+Admin and owner accounts must turn on two-step sign-in before the console opens. The database can enforce it too, so a session that skipped the code has no admin powers at all. This switch starts **off**, because it depends on a claim in Clerk's session token:
+
+1. Sign in as an admin with your password and a code from the authenticator app.
+2. Get the session token: in the web app, open the browser console and run `await Clerk.session.getToken()`. Decode it at jwt.io and look for `"fva": [n, m]` with `m` at 0 or more.
+3. If it's there, turn the switch on in the SQL editor:
+   ```sql
+   update public.app_settings set value = 'true' where key = 'require_admin_second_factor';
+   ```
+   Admins whose session started before they turned on two-step must sign in again. To turn it off, set the value back to `'false'`.
+
 ## 9. Health (nothing to deploy)
 
 Health runs entirely in Postgres (migration `20261129000100_health_core.sql`, applied with the others in step 4). Every university starts with placeholder values for the rule that decides when a sharing student appears to the psychologists (the last 7 days; low mood on 4, poor sleep on 5 or high stress on 5 of them). Once a psychologist account exists (invite one from the admin console: People → Invite a psychologist), they:
