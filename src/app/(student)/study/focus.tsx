@@ -17,6 +17,7 @@ import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { tx } from '@/i18n/tx';
 import { cn } from '@/lib/cn';
+import { cancelFocusEnd, scheduleFocusEnd } from '@/lib/focusAlert';
 import { AMBIENCE, CUES } from '@/lib/sounds';
 import { DEFAULT_PREFS, useFocusPrefs, useSaveFocusPrefs, type Ambience, type Background, type FocusPrefs, type Sound } from '@/lib/study';
 import palette from '@/theme/palette';
@@ -70,6 +71,9 @@ export default function Focus() {
     else ambience.pause();
   }, [ambience, prefs.ambience, running, phase]);
 
+  // Leaving the timer stops it, so its end notice goes too.
+  useEffect(() => () => cancelFocusEnd(), []);
+
   useEffect(() => {
     if (!running) return;
     activateKeepAwakeAsync('focus').catch(() => undefined);
@@ -81,6 +85,7 @@ export default function Focus() {
   const finish = () => {
     setRunning(false);
     endsAt.current = null;
+    cancelFocusEnd();
     if (prefs.sound !== 'none') {
       cue.seekTo(0).catch(() => undefined);
       cue.play();
@@ -113,10 +118,18 @@ export default function Focus() {
     setMessage(null);
     endsAt.current = Date.now() + remaining;
     setRunning(true);
+    // On phones, a notification at the end in case the student leaves the app.
+    scheduleFocusEnd(endsAt.current, {
+      title: t('study.focus.title'),
+      body: phase === 'focus' ? t('study.focus.doneFocus') : t('study.focus.doneBreak'),
+      sound: prefs.sound !== 'none',
+      channelName: t('study.focus.title'),
+    });
   };
   const pause = () => {
     setRunning(false);
     endsAt.current = null;
+    cancelFocusEnd();
   };
   const reset = () => {
     pause();

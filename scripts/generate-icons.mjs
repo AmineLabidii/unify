@@ -63,6 +63,9 @@ render('images/icon.png', svg(1024, markTiles({ ...centred(1024, 0.54), colors: 
 render('images/android-icon-foreground.png', svg(1024, markTiles({ ...centred(1024, 0.42), colors: onGreen })));
 render('images/android-icon-background.png', svg(1024, '', BAND));
 render('images/android-icon-monochrome.png', svg(1024, markTiles({ ...centred(1024, 0.42), colors: mono })));
+// Android notification icon: Android draws it as a white silhouette (tinted with the
+// "color" in app.json), so the mark is plain white on transparent.
+render('images/notification-icon.png', svg(96, markTiles({ ...centred(96, 0.75), colors: mono })));
 // Splash: the coloured mark on the ground colour (set in app.json).
 render('images/splash-icon.png', svg(512, markTiles({ x: 0, y: 0, size: 512, colors: onLight })));
 // Favicon: small green tile.

@@ -16,7 +16,7 @@ psychologist set. Nothing ever diagnoses or labels anyone, and admins never see 
 
 ## What's inside
 
-- **Students:** a daily check-in (mood, sleep, stress) with private trends; opt-in sharing with the university's psychologists, in the brief's exact words; "Need to talk?" with emergency numbers; News from the administration and clubs (follow clubs, upcoming events on Home); Lost and found and maintenance reports; shared and private study folders, a study-group finder and a focus timer with sounds.
+- **Students:** a daily check-in (mood, sleep, stress) with private trends; opt-in sharing with the university's psychologists, in the brief's exact words; "Need to talk?" with emergency numbers; News from the administration and clubs (follow clubs, upcoming events on Home); Lost and found and maintenance reports; shared and private study folders, a study-group finder and a focus timer with sounds (on phones, a notification when time is up).
 - **Clubs:** a studio to post events (hackathons, competitions, workshops, shows, talks).
 - **Administration:** applications and invitations, accounts (pause, resume, close), news, moderation of club posts, lost-and-found posts and shared folders, maintenance reports, and the audit log. Two-step sign-in required. No health data, ever.
 - **Psychologists:** the students who share and meet the rule (which they set), by name; reach out with times to choose from; booked chats; private notes.
