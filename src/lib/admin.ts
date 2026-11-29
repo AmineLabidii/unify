@@ -274,10 +274,22 @@ export function useSendInvitation() {
   });
 }
 
+// Dev preview: one event of each kind an admin meets most, newest first.
+const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
+const PREVIEW_AUDIT: AuditEvent[] = [
+  { id: 6, occurredAt: minutesAgo(12), actorRole: 'admin', action: 'announcement.hidden', targetType: 'announcement', targetId: 'c3', details: { stream: 'club', title: 'Free phones for the first 50 people', reason: 'Not a club event.' } },
+  { id: 5, occurredAt: minutesAgo(95), actorRole: 'admin', action: 'report.status_changed', targetType: 'maintenance_report', targetId: 'r2', details: { from: 'open', to: 'in_progress', category: 'plumbing' } },
+  { id: 4, occurredAt: minutesAgo(240), actorRole: 'psychologist', action: 'care.thresholds_updated', targetType: 'university', targetId: 'preview', details: {} },
+  { id: 3, occurredAt: minutesAgo(60 * 26), actorRole: 'admin', action: 'lost_item.removed', targetType: 'lost_item', targetId: 'l9', details: { title: 'Student card, name visible', reason: 'Shows a student ID number.' } },
+  { id: 2, occurredAt: minutesAgo(60 * 50), actorRole: 'admin', action: 'application.approved', targetType: 'account_application', targetId: 'a1', details: { organization: 'Robotics Club' } },
+  { id: 1, occurredAt: minutesAgo(60 * 75), actorRole: null, action: 'profile.self_registered', targetType: 'user_profile', targetId: 'u1', details: {} },
+];
+
 export function useAuditLog() {
   return useQuery<AuditEvent[]>({
     queryKey: ['audit'],
     queryFn: async () => {
+      if (env.previewRole) return PREVIEW_AUDIT;
       if (!supabase) return [];
       const { data, error } = await supabase
         .from('audit_events')

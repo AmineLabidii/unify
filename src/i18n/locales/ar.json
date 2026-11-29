@@ -914,6 +914,7 @@
       "empty": "لم يُسجَّل شيء بعد.",
       "system": "النظام",
       "byAt": "{{actor}}، {{time}}",
+      "statusChange": "{{from}} ← {{to}}",
       "actions": {
         "profile.self_registered": "انضمّ طالب",
         "application.submitted": "وصل طلب",
@@ -931,7 +932,17 @@
         "account.closed": "أُغلق حساب",
         "university.created": "أُضيفت جامعة",
         "university.domain_added": "أُضيف نطاق بريد",
-        "university.domain_removed": "أُزيل نطاق بريد"
+        "university.domain_removed": "أُزيل نطاق بريد",
+        "announcement.published": "نُشر منشور",
+        "announcement.edited": "عُدّل منشور",
+        "announcement.deleted": "حُذف منشور",
+        "announcement.hidden": "أُخفي منشور",
+        "announcement.restored": "أُعيد إظهار منشور",
+        "club.updated": "عُدّلت صفحة نادٍ",
+        "lost_item.removed": "حُذف منشور من المفقودات والموجودات",
+        "report.status_changed": "تغيّرت حالة بلاغ",
+        "resource_folder.removed": "حُذف مجلد مُشارَك",
+        "care.thresholds_updated": "عُدّلت قاعدة الأخصائيين النفسيين"
       }
     },
     "errors": {

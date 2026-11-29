@@ -874,6 +874,7 @@
       "empty": "Rien d'enregistré pour l'instant.",
       "system": "Système",
       "byAt": "{{actor}}, {{time}}",
+      "statusChange": "{{from}} → {{to}}",
       "actions": {
         "profile.self_registered": "Un·e étudiant·e a rejoint",
         "application.submitted": "Demande reçue",
@@ -891,7 +892,17 @@
         "account.closed": "Compte fermé",
         "university.created": "Université ajoutée",
         "university.domain_added": "Domaine e-mail ajouté",
-        "university.domain_removed": "Domaine e-mail retiré"
+        "university.domain_removed": "Domaine e-mail retiré",
+        "announcement.published": "Publication mise en ligne",
+        "announcement.edited": "Publication modifiée",
+        "announcement.deleted": "Publication supprimée",
+        "announcement.hidden": "Publication masquée",
+        "announcement.restored": "Publication de nouveau visible",
+        "club.updated": "Fiche du club modifiée",
+        "lost_item.removed": "Annonce d'objet perdu ou trouvé retirée",
+        "report.status_changed": "Statut d'un signalement modifié",
+        "resource_folder.removed": "Dossier partagé retiré",
+        "care.thresholds_updated": "Règle des psychologues modifiée"
       }
     },
     "errors": {

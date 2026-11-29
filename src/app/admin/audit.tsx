@@ -11,6 +11,7 @@ import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import i18n from '@/i18n';
 import { useLanguage } from '@/i18n/LanguageProvider';
+import { tx } from '@/i18n/tx';
 import { useAuditLog, type AuditEvent } from '@/lib/admin';
 import { cn } from '@/lib/cn';
 import { formatDateTime } from '@/lib/format';
@@ -21,7 +22,13 @@ const ICONS: Record<string, IconName> = {
   invitation: 'mail',
   club: 'users',
   profile: 'user',
+  account: 'user',
   university: 'campus',
+  announcement: 'announcements',
+  lost_item: 'package',
+  report: 'wrench',
+  resource_folder: 'folder',
+  care: 'sliders',
 };
 
 /** The append-only trail of privileged actions. Transparency is the point. */
@@ -56,9 +63,13 @@ function AuditRow({ event, divider }: { event: AuditEvent; divider: boolean }) {
   const { localeTag } = useLanguage();
   const key = `admin.audit.actions.${event.action}`;
   const label = i18n.exists(key) ? t(key as 'admin.audit.title') : event.action;
+  const { from, to } = event.details;
+  const status = (value: unknown) => tx(t, `campus.report.status.${String(value)}`);
   const subject =
+    (event.action === 'report.status_changed' && from && to ? t('admin.audit.statusChange', { from: status(from), to: status(to) }) : undefined) ??
     (event.details.organization as string | undefined) ??
     (event.details.name as string | undefined) ??
+    (event.details.title as string | undefined) ??
     (event.details.email as string | undefined) ??
     null;
   const actor = event.actorRole ? t(`roles.${event.actorRole}` as 'roles.admin') : t('admin.audit.system');

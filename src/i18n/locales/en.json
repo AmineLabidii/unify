@@ -874,6 +874,7 @@
       "empty": "Nothing recorded yet.",
       "system": "System",
       "byAt": "{{actor}}, {{time}}",
+      "statusChange": "{{from}} → {{to}}",
       "actions": {
         "profile.self_registered": "A student joined",
         "application.submitted": "Application received",
@@ -891,7 +892,17 @@
         "account.closed": "Account closed",
         "university.created": "University added",
         "university.domain_added": "Email domain added",
-        "university.domain_removed": "Email domain removed"
+        "university.domain_removed": "Email domain removed",
+        "announcement.published": "Post published",
+        "announcement.edited": "Post edited",
+        "announcement.deleted": "Post deleted",
+        "announcement.hidden": "Post hidden",
+        "announcement.restored": "Post shown again",
+        "club.updated": "Club details updated",
+        "lost_item.removed": "Lost and found post removed",
+        "report.status_changed": "Report status changed",
+        "resource_folder.removed": "Shared folder removed",
+        "care.thresholds_updated": "Psychologists' rule changed"
       }
     },
     "errors": {
