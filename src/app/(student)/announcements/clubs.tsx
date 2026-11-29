@@ -48,7 +48,7 @@ export default function Clubs() {
                         club.upcoming ? t('announcements.clubs.upcoming', { count: club.upcoming }) : null,
                       ]
                         .filter(Boolean)
-                        .join(', ')}
+                        .join(t('common.listSeparator'))}
                     </Text>
                   </View>
                 </Pressable>

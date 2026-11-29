@@ -9,6 +9,7 @@ import { useLanguage } from '@/i18n/LanguageProvider';
 import { tx } from '@/i18n/tx';
 import type { Category, Flag, Post } from '@/lib/announcements';
 import { cn } from '@/lib/cn';
+import { clock } from '@/lib/format';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { ColorToken } from '@/theme/tokens';
 
@@ -70,16 +71,18 @@ export function LeadTile({ post, size = 52 }: { post: Post; size?: number }) {
   );
 }
 
-/** "Tue 3 Dec, 16:00 to 18:00" in the reader's language. */
+/**
+ * "Tue 3 Dec, 16:00–18:00" in the reader's language. Intl joins the day and the time with the
+ * language's own separator ("الخميس، 3 ديسمبر، 16:00"). No formatRange: Hermes lacks it.
+ */
 export function formatWhen(post: Pick<Post, 'startsAt' | 'endsAt'>, localeTag: string): string | null {
   if (!post.startsAt) return null;
   const start = new Date(post.startsAt);
-  const day = new Intl.DateTimeFormat(localeTag, { weekday: 'short', day: 'numeric', month: 'short' }).format(start);
-  const time = new Intl.DateTimeFormat(localeTag, { hour: '2-digit', minute: '2-digit' });
-  if (!post.endsAt) return `${day}, ${time.format(start)}`;
+  const dayTime = new Intl.DateTimeFormat(localeTag, { weekday: 'short', day: 'numeric', month: 'short', ...clock });
+  if (!post.endsAt) return dayTime.format(start);
   const end = new Date(post.endsAt);
   const sameDay = start.toDateString() === end.toDateString();
   return sameDay
-    ? `${day}, ${time.format(start)}–${time.format(end)}`
-    : `${day}, ${time.format(start)} – ${new Intl.DateTimeFormat(localeTag, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(end)}`;
+    ? `${dayTime.format(start)}–${new Intl.DateTimeFormat(localeTag, clock).format(end)}`
+    : `${dayTime.format(start)} – ${dayTime.format(end)}`;
 }

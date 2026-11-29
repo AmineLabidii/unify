@@ -24,7 +24,7 @@ export function CheckinFacts({ checkin, onBand = false }: { checkin: Checkin; on
             className={cn('flex-1 gap-1 rounded-md p-3', onBand ? 'bg-band-ink/10' : 'bg-surface-2')}
             style={{ borderCurve: 'continuous' }}
             accessible
-            accessibilityLabel={`${label}: ${word}`}
+            accessibilityLabel={t('common.labelValue', { label, value: word })}
           >
             <Icon name={GLYPHS[measure][checkin[measure]]} size={20} color={onBand ? colors['band-ink'] : colors['ink-2']} />
             <Text variant="micro" tone={onBand ? 'band-ink-2' : 'ink-2'}>

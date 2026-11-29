@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { ApplicationKind } from './applications';
+import { env } from './env';
 import { supabase } from './supabase';
 
 /**
@@ -394,11 +395,29 @@ export type ManagedUniversity = {
   students: number;
 };
 
+// Dev preview: counts that show the plural forms (2 is the Arabic dual, 11 takes the singular).
+const PREVIEW_UNIVERSITIES: ManagedUniversity[] = [
+  {
+    id: 'preview',
+    slug: 'preview',
+    name: 'Preview University',
+    shortName: 'Preview',
+    domains: [
+      { domain: 'example.org', kind: 'student' },
+      { domain: 'staff.example.org', kind: 'staff' },
+    ],
+    admins: 2,
+    students: 11,
+  },
+  { id: 'preview-2', slug: 'preview-2', name: 'Second Preview University', shortName: null, domains: [], admins: 1, students: 0 },
+];
+
 export function useManagedUniversities(enabled: boolean) {
   return useQuery<ManagedUniversity[]>({
     queryKey: ['managed-universities'],
     enabled,
     queryFn: async () => {
+      if (env.previewRole) return PREVIEW_UNIVERSITIES;
       if (!supabase) return [];
       const { data, error } = await supabase.rpc('list_universities_with_domains');
       if (error) throw toAdminError(error);

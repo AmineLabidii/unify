@@ -186,7 +186,7 @@ function FourWeeks({ flag }: { flag: CareFlag }) {
     <Section title={t('care.case.daysTitle')} first>
       <Surface className="gap-4 p-4">
         <Text variant="caption" tone="ink-2">
-          {`${t('care.case.nowTitle', { days: flag.now.windowDays })}: ${t('care.case.nowCheckins', { count: flag.now.checkins })}`}
+          {t('care.case.nowSummary', { days: flag.now.windowDays, count: flag.now.checkins })}
         </Text>
         <MonthMosaic days={days} checkins={byDay} today={day} selected={selected} onSelect={setSelected} />
         <MoodLegend />
@@ -320,7 +320,9 @@ function Messages({ flag }: { flag: CareFlag }) {
               ) : null}
               {o.status === 'cancelled' && o.cancelledBy ? (
                 <Text variant="caption" tone="ink-2">
-                  {`${tx(t, `care.case.cancelledBy.${o.cancelledBy}`)}${o.cancelNote ? `: ${o.cancelNote}` : ''}`}
+                  {o.cancelNote
+                    ? t('common.labelValue', { label: tx(t, `care.case.cancelledBy.${o.cancelledBy}`), value: o.cancelNote })
+                    : tx(t, `care.case.cancelledBy.${o.cancelledBy}`)}
                 </Text>
               ) : null}
               {o.status === 'sent' && o.mine ? (

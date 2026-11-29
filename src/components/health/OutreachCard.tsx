@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
+import { clock } from '@/lib/format';
 import type { Outreach } from '@/lib/health';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -18,7 +19,7 @@ export function OutreachCard({ outreach }: { outreach: Outreach }) {
   const { localeTag } = useLanguage();
   const booked = outreach.slots.find((s) => s.booked);
   const when = booked
-    ? new Intl.DateTimeFormat(localeTag, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(
+    ? new Intl.DateTimeFormat(localeTag, { weekday: 'long', day: 'numeric', month: 'long', ...clock }).format(
         new Date(booked.startsAt),
       )
     : null;

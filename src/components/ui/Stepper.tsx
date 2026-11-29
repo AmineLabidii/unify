@@ -55,7 +55,7 @@ export function Stepper({ label, value, min, max, onChange, format = String, dis
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${t('care.rule.decrease')}: ${label}`}
+          accessibilityLabel={t('common.labelValue', { label: t('care.rule.decrease'), value: label })}
           disabled={disabled || value <= min}
           onPress={() => set(value - step)}
           className="h-11 w-11 items-center justify-center rounded-full bg-surface-2 active:opacity-80"
@@ -68,7 +68,7 @@ export function Stepper({ label, value, min, max, onChange, format = String, dis
         </Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${t('care.rule.increase')}: ${label}`}
+          accessibilityLabel={t('common.labelValue', { label: t('care.rule.increase'), value: label })}
           disabled={disabled || value >= max}
           onPress={() => set(value + step)}
           className="h-11 w-11 items-center justify-center rounded-full bg-surface-2 active:opacity-80"

@@ -16,6 +16,7 @@ import { TextField } from '@/components/ui/TextField';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { tx } from '@/i18n/tx';
 import { cn } from '@/lib/cn';
+import { clock } from '@/lib/format';
 import { useCancelBooking, useHealthSharing, useRespondToOutreach, type CareSlot } from '@/lib/health';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -168,12 +169,11 @@ function useSlotText(slot: CareSlot) {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
-    hour: '2-digit',
-    minute: '2-digit',
+    ...clock,
   }).format(new Date(slot.startsAt));
   const where = slot.mode === 'online' ? t('health.outreach.online') : t('health.outreach.inPerson');
   const length = t('health.outreach.minutes', { count: slot.minutes });
-  return { when, where: slot.place ? `${where}, ${slot.place}` : where, length };
+  return { when, where: slot.place ? [where, slot.place].join(t('common.listSeparator')) : where, length };
 }
 
 function SlotDetails({ slot }: { slot: CareSlot }) {

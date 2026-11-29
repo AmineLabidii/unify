@@ -58,7 +58,7 @@ export function PostDetail({ post, onClubPress, children }: { post: Post; onClub
             <View className="flex-row items-center gap-3">
               <Icon name={post.stream === 'admin' ? 'hourglass' : 'clock'} size={20} color={colors['ink-2']} />
               <Text variant="body-strong" className="flex-1">
-                {post.stream === 'admin' ? `${t('announcements.deadline')}: ${when}` : when}
+                {post.stream === 'admin' ? t('common.labelValue', { label: t('announcements.deadline'), value: when }) : when}
               </Text>
             </View>
           ) : null}

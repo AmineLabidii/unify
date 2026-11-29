@@ -12,7 +12,9 @@
     "retry": "Try again",
     "settings": "Settings",
     "signOut": "Sign out",
-    "previewBanner": "Preview mode. No backend is connected."
+    "previewBanner": "Preview mode. No backend is connected.",
+    "labelValue": "{{label}}: {{value}}",
+    "listSeparator": ", "
   },
   "units": {
     "days_one": "{{count}} day",
@@ -1080,7 +1082,7 @@
       "notDiagnosis": "These are the student's own answers about their days, not a diagnosis.",
       "sharedOn": "Shared {{date}}",
       "whySharedTitle": "Why they appeared",
-      "nowTitle": "The last {{days}} days",
+      "nowSummary": "The last {{days}} days: $t(care.case.nowCheckins, {\"count\": {{count}} })",
       "nowCheckins_one": "{{count}} check-in",
       "nowCheckins_other": "{{count}} check-ins",
       "average": "Average",
@@ -1189,9 +1191,9 @@
         "unknown": "Something went wrong. Try again in a moment."
       },
       "line": {
-        "mood": "Mood {{level}} or lower, on at least {{count}} of {{days}} days",
-        "sleep": "Sleep {{level}} or lower, on at least {{count}} of {{days}} days",
-        "stress": "Stress {{level}} or higher, on at least {{count}} of {{days}} days"
+        "mood": "Mood: {{level}} or lower, on at least {{count}} of {{days}} days",
+        "sleep": "Sleep: {{level}} or lower, on at least {{count}} of {{days}} days",
+        "stress": "Stress: {{level}} or higher, on at least {{count}} of {{days}} days"
       }
     },
     "service": {

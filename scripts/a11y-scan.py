@@ -5,7 +5,7 @@ Usage (dev preview, no keys needed):
   1. Put EXPO_PUBLIC_DEV_PREVIEW_ROLE=<role> in .env and start the web server:
        CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081
   2. python3 scripts/a11y-scan.py <role> [en|fr|ar]
-Roles: student, admin, psychologist, club, signed-out. Needs Python Playwright and Chrome
+Roles: student, admin, psychologist, club, owner, signed-out. Needs Python Playwright and Chrome
 (CHROME_PATH, default /usr/bin/google-chrome). Prints the violations as JSON; an empty
 "violations" object means the screens pass.
 """
@@ -19,6 +19,7 @@ ROUTES = {
              '/announcements', '/announcements/n1', '/announcements/e1', '/announcements/clubs', '/announcements/club/club-ieee'],
  'admin': ['/admin/applications', '/admin/people', '/admin/people/invite', '/admin/news', '/admin/news/compose', '/admin/reports', '/admin/reports/r2', '/admin/reports/lost', '/admin/reports/folders', '/admin/audit', '/admin/settings'],
  'psychologist': ['/care/people', '/care/people/case-sami', '/care/people/reach?id=case-sami', '/care/chats', '/care/rule', '/care/settings', '/care/settings/service'],
+ 'owner': ['/admin/universities', '/admin/applications', '/admin/people', '/admin/audit', '/admin/settings'],
  'club': ['/club', '/club/compose', '/club/settings'],
  'signed-out': ['/welcome', '/sign-in', '/sign-up', '/create-account', '/apply/club', '/verify-email'],
 }[ROLE]

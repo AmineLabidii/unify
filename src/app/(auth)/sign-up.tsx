@@ -43,7 +43,7 @@ export default function SignUp() {
           ? [
               authErrorText(t, { code: (emailIssue ?? domainIssue) as string }),
               domainIssue && allowed.length <= 6
-                ? t('auth.signUp.acceptedDomains', { domains: allowed.join(', ') })
+                ? t('auth.signUp.acceptedDomains', { domains: allowed.join(t('common.listSeparator')) })
                 : '',
             ]
               .filter(Boolean)

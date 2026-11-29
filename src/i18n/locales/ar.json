@@ -12,7 +12,9 @@
     "retry": "حاول مجددًا",
     "settings": "الإعدادات",
     "signOut": "تسجيل الخروج",
-    "previewBanner": "وضع المعاينة. لا يوجد خادم متصل."
+    "previewBanner": "وضع المعاينة. لا يوجد خادم متصل.",
+    "labelValue": "{{label}}: {{value}}",
+    "listSeparator": "، "
   },
   "units": {
     "days_zero": "{{count}} يوم",
@@ -1128,7 +1130,7 @@
       "notDiagnosis": "هذه إجابات الطالب عن أيامه، وليست تشخيصًا.",
       "sharedOn": "شوركت في {{date}}",
       "whySharedTitle": "لماذا ظهرت هذه الحالة",
-      "nowTitle": "آخر $t(units.days, {\"count\": {{days}} })",
+      "nowSummary": "آخر $t(units.days, {\"count\": {{days}} }): $t(care.case.nowCheckins, {\"count\": {{count}} })",
       "nowCheckins_zero": "لا وقفات",
       "nowCheckins_one": "وقفة واحدة",
       "nowCheckins_two": "وقفتان",
@@ -1240,9 +1242,9 @@
       "decrease": "أقل",
       "increase": "أكثر",
       "line": {
-        "mood": "المزاج {{level}} أو أقل، في {{count}} من $t(units.days, {\"count\": {{days}} }) على الأقل",
-        "sleep": "النوم {{level}} أو أقل، في {{count}} من $t(units.days, {\"count\": {{days}} }) على الأقل",
-        "stress": "التوتر {{level}} أو أكثر، في {{count}} من $t(units.days, {\"count\": {{days}} }) على الأقل"
+        "mood": "المزاج: {{level}} أو أقل، في {{count}} من $t(units.days, {\"count\": {{days}} }) على الأقل",
+        "sleep": "النوم: {{level}} أو أقل، في {{count}} من $t(units.days, {\"count\": {{days}} }) على الأقل",
+        "stress": "التوتر: {{level}} أو أكثر، في {{count}} من $t(units.days, {\"count\": {{days}} }) على الأقل"
       },
       "errors": {
         "invalid_input": "لا يمكن لشرط أن يتطلب أيامًا أكثر من الفترة المعروضة.",

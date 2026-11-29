@@ -45,7 +45,7 @@ export function PostRow({ post, onPress, divider = false, showStatus = false }: 
           {post.title}
         </Text>
         <Text variant="caption" tone="ink-2" numberOfLines={1}>
-          {[who, when ?? formatDate(post.createdAt, localeTag)].filter(Boolean).join(', ')}
+          {[who, when ?? formatDate(post.createdAt, localeTag)].filter(Boolean).join(t('common.listSeparator'))}
         </Text>
         {where ? (
           <View className="flex-row items-center gap-1.5">

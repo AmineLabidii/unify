@@ -56,7 +56,7 @@ export function FolderRow({ folder, mine, onPress, divider }: { folder: Folder; 
           {mine ? <Tag label={t('study.resources.yours')} tone="zhar" /> : null}
         </View>
         <Text variant="caption" tone="ink-3">
-          {[folder.subject, formatDate(folder.updatedAt, localeTag)].filter(Boolean).join(', ')}
+          {[folder.subject, formatDate(folder.updatedAt, localeTag)].filter(Boolean).join(t('common.listSeparator'))}
         </Text>
       </View>
       <Icon name="forward" size={18} color={colors['ink-3']} />
@@ -90,7 +90,7 @@ export function FileRow({
             {file.name}
           </Text>
           <Text variant="caption" tone="ink-3">
-            {[fileSize(file.sizeBytes, localeTag), formatDate(file.createdAt, localeTag)].filter(Boolean).join(', ')}
+            {[fileSize(file.sizeBytes, localeTag), formatDate(file.createdAt, localeTag)].filter(Boolean).join(t('common.listSeparator'))}
           </Text>
         </View>
         {onDelete ? (

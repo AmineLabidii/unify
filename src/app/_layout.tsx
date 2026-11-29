@@ -12,6 +12,7 @@ import {
 } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useMemo, type ReactNode } from 'react';
+import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -44,13 +45,32 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <LanguageProvider>
-          <ThemeProvider>
-            <WebStyles />
-            {canStart ? <App /> : <SetupScreen />}
-          </ThemeProvider>
+          <DirectionRoot>
+            <ThemeProvider>
+              <WebStyles />
+              {canStart ? <App /> : <SetupScreen />}
+            </ThemeProvider>
+          </DirectionRoot>
         </LanguageProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
+  );
+}
+
+/**
+ * Tells react-native-web the reading direction. `<html dir>` already mirrors flexbox and
+ * NativeWind's logical classes, but react-native-web turns `start`/`end` style props (inside its
+ * Switch, for one) into left or right from its own context, and only a `dir` on a view sets that.
+ * Without it the switch's thumb slips off its track in Arabic. Native layout comes from I18nManager.
+ */
+function DirectionRoot({ children }: { children: ReactNode }) {
+  const { isRTL } = useLanguage();
+  if (Platform.OS !== 'web') return children;
+  const dir = { dir: isRTL ? 'rtl' : 'ltr' } as object;
+  return (
+    <View style={{ flex: 1 }} {...dir}>
+      {children}
+    </View>
   );
 }
 

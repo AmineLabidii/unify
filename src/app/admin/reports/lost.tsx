@@ -52,7 +52,7 @@ export default function AdminLostScreen() {
               <View className="flex-row flex-wrap items-center gap-2">
                 <Tag label={item.kind === 'found' ? t('campus.lost.found') : t('campus.lost.lost')} tone={item.kind === 'found' ? 'leaf' : 'zhar'} />
                 <Text variant="caption" tone="ink-3">
-                  {[item.place, formatDate(item.createdAt, localeTag)].filter(Boolean).join(', ')}
+                  {[item.place, formatDate(item.createdAt, localeTag)].filter(Boolean).join(t('common.listSeparator'))}
                 </Text>
               </View>
               <Text variant="body-strong">{item.title}</Text>

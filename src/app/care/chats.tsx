@@ -14,6 +14,7 @@ import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { useCareAppointments, type Appointment } from '@/lib/care';
+import { clock } from '@/lib/format';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** Chats students booked from the psychologist's messages, soonest first. */
@@ -52,10 +53,9 @@ function ChatRow({ appointment: a, divider }: { appointment: Appointment; divide
     weekday: 'long',
     day: 'numeric',
     month: 'long',
-    hour: '2-digit',
-    minute: '2-digit',
+    ...clock,
   }).format(new Date(a.startsAt));
-  const where = `${a.mode === 'online' ? t('health.outreach.online') : t('health.outreach.inPerson')}${a.place ? `, ${a.place}` : ''}`;
+  const where = [a.mode === 'online' ? t('health.outreach.online') : t('health.outreach.inPerson'), a.place].filter(Boolean).join(t('common.listSeparator'));
 
   return (
     <PressableScale

@@ -12,7 +12,9 @@
     "retry": "Réessayer",
     "settings": "Réglages",
     "signOut": "Se déconnecter",
-    "previewBanner": "Mode aperçu. Aucun serveur n'est connecté."
+    "previewBanner": "Mode aperçu. Aucun serveur n'est connecté.",
+    "labelValue": "{{label}} : {{value}}",
+    "listSeparator": ", "
   },
   "units": {
     "days_one": "{{count}} jour",
@@ -54,7 +56,7 @@
       "title": "Content de te revoir",
       "subtitle": "Connecte-toi avec ton e-mail universitaire.",
       "submit": "Se connecter",
-      "noAccount": "Nouveau ici ?",
+      "noAccount": "Nouveau ici ?",
       "createAccount": "Créer un compte"
     },
     "signUp": {
@@ -62,9 +64,9 @@
       "subtitle": "Utilise ton e-mail universitaire. On t'envoie un code à 6 chiffres pour confirmer que c'est bien toi.",
       "submit": "Recevoir mon code",
       "privacy": "Tes points santé restent privés, sauf si tu choisis de les partager.",
-      "haveAccount": "Tu as déjà un compte ?",
+      "haveAccount": "Tu as déjà un compte ?",
       "signIn": "Se connecter",
-      "acceptedDomains": "Adresses acceptées : {{domains}}"
+      "acceptedDomains": "Adresses acceptées : {{domains}}"
     },
     "verify": {
       "title": "Regarde ta boîte mail",
@@ -96,7 +98,7 @@
       "form_identifier_exists": "Un compte existe déjà avec cet e-mail. Connecte-toi plutôt.",
       "form_password_pwned": "Ce mot de passe est apparu dans une fuite de données. Choisis-en un autre.",
       "form_password_length_too_short": "Utilise au moins 8 caractères.",
-      "form_password_not_strong_enough": "Choisis un mot de passe plus solide : mélange mots, chiffres ou symboles.",
+      "form_password_not_strong_enough": "Choisis un mot de passe plus solide : mélange mots, chiffres ou symboles.",
       "form_code_incorrect": "Ce code n'est pas le bon. Vérifie l'e-mail et réessaie.",
       "verification_expired": "Ce code a expiré. Demande-en un nouveau.",
       "verification_failed": "Ce code n'a pas fonctionné. Demande-en un nouveau et réessaie.",
@@ -146,7 +148,7 @@
     "noLabelsBody": "Unify ne pose jamais de diagnostic. Tes tendances t'aident simplement à voir comment se passent tes semaines.",
     "doorsTitle": "Confidentialité et soutien",
     "today": {
-      "askTitle": "Comment te sens-tu aujourd'hui ?",
+      "askTitle": "Comment te sens-tu aujourd'hui ?",
       "askBody": "Trois petites questions. Toi seul·e vois tes réponses.",
       "start": "Faire le point",
       "doneTitle": "Tu as fait le point aujourd'hui",
@@ -155,8 +157,8 @@
     },
     "week": {
       "title": "Cette semaine",
-      "day": "{{day}} : humeur {{mood}}",
-      "empty": "{{day}} : pas de point",
+      "day": "{{day}} : humeur {{mood}}",
+      "empty": "{{day}} : pas de point",
       "today": "Aujourd'hui"
     },
     "measure": {
@@ -166,7 +168,7 @@
     },
     "scale": {
       "mood": {
-        "question": "Comment te sens-tu aujourd'hui ?",
+        "question": "Comment te sens-tu aujourd'hui ?",
         "hint": "Choisis ce qui te correspond le mieux. Il n'y a pas de mauvaise réponse.",
         "1": "Très bas",
         "2": "Bas",
@@ -175,7 +177,7 @@
         "5": "Très bien"
       },
       "sleep": {
-        "question": "Comment as-tu dormi cette nuit ?",
+        "question": "Comment as-tu dormi cette nuit ?",
         "hint": "Pense à ton niveau de repos maintenant.",
         "1": "À peine dormi",
         "2": "Agité",
@@ -184,8 +186,8 @@
         "5": "Très reposé·e"
       },
       "stress": {
-        "question": "À quel point te sens-tu stressé·e ?",
-        "hint": "Examens, argent, relations : tout compte.",
+        "question": "À quel point te sens-tu stressé·e ?",
+        "hint": "Examens, argent, relations : tout compte.",
         "1": "Calme",
         "2": "Un peu tendu·e",
         "3": "Stressé·e",
@@ -204,7 +206,7 @@
       "doneBody": "Ta semaine se remplit une tuile à la fois. À demain.",
       "hardTitle": "Merci pour ton honnêteté",
       "hardBody": "Les jours difficiles arrivent. Sois indulgent·e avec toi-même aujourd'hui, et parles-en si tu en as envie.",
-      "talk": "Besoin de parler ?",
+      "talk": "Besoin de parler ?",
       "done": "Terminé"
     },
     "trends": {
@@ -227,14 +229,14 @@
       "legend": "Couleurs de l'humeur",
       "empty": "Aucun point sur cette période.",
       "chart": "{{measure}} sur cette période",
-      "chartSummary_one": "{{measure}} : {{count}} point. Plus c'est haut sur le graphique, plus la journée était facile.",
-      "chartSummary_other": "{{measure}} : {{count}} points. Plus c'est haut sur le graphique, plus la journée était facile.",
+      "chartSummary_one": "{{measure}} : {{count}} point. Plus c'est haut sur le graphique, plus la journée était facile.",
+      "chartSummary_other": "{{measure}} : {{count}} points. Plus c'est haut sur le graphique, plus la journée était facile.",
       "higherEasier": "Plus c'est haut, plus la journée était facile.",
       "noCheckin": "Pas de point",
       "pickDay": "Touche un jour pour voir tes réponses.",
       "showList": "Afficher en liste",
       "showCalendar": "Afficher en calendrier",
-      "future": "{{day}} : pas encore",
+      "future": "{{day}} : pas encore",
       "daysGroup": "Jours"
     },
     "sharing": {
@@ -257,7 +259,7 @@
       "turnOff": "Désactiver le partage",
       "onSince": "Le partage est activé depuis le {{date}}.",
       "offNow": "Le partage est désactivé. Toi seul·e vois tes points du jour.",
-      "confirmOffTitle": "Désactiver le partage ?",
+      "confirmOffTitle": "Désactiver le partage ?",
       "confirmOffBody": "Les psychologues cessent immédiatement de voir tes points du jour. Un rendez-vous déjà réservé reste réservé.",
       "historyTitle": "Ce qui s'est passé",
       "historyEmpty": "Rien pour l'instant.",
@@ -271,7 +273,7 @@
         "outreach_sent": "{{name}} t'a contacté·e",
         "outreach_sentAnon": "Un·e psychologue t'a contacté·e",
         "outreach_booked": "Tu as réservé un moment pour parler",
-        "outreach_declined": "Tu as répondu « pas maintenant »",
+        "outreach_declined": "Tu as répondu « pas maintenant »",
         "booking_cancelled": "Un rendez-vous a été annulé"
       },
       "deleteTitle": "Supprimer mes points du jour",
@@ -286,9 +288,9 @@
       }
     },
     "support": {
-      "rowTitle": "Besoin de parler ?",
+      "rowTitle": "Besoin de parler ?",
       "rowBody": "Le service bien-être de ton université, et de l'aide tout de suite.",
-      "title": "Besoin de parler ?",
+      "title": "Besoin de parler ?",
       "intro": "Pas besoin d'attendre que ça empire. En parler aide, même pour de petites choses.",
       "urgentTitle": "Si tu es en danger maintenant",
       "urgentBody": "Appelle les secours. Tu n'as pas besoin de tout expliquer.",
@@ -303,7 +305,7 @@
       "phone": "Téléphone",
       "trustTitle": "Une personne de confiance",
       "trustBody": "Un·e ami·e, quelqu'un de ta famille ou un·e enseignant·e avec qui tu t'entends bien peut aussi t'aider.",
-      "shareHint": "Tu veux que l'équipe bien-être puisse te contacter ?",
+      "shareHint": "Tu veux que l'équipe bien-être puisse te contacter ?",
       "shareAction": "À propos du partage"
     },
     "outreach": {
@@ -327,7 +329,7 @@
       "cancel": "Annuler ce rendez-vous",
       "cancelLabel": "Dire pourquoi (facultatif)",
       "confirmCancel": "Annuler le rendez-vous",
-      "declinedTitle": "Tu as répondu « pas maintenant »",
+      "declinedTitle": "Tu as répondu « pas maintenant »",
       "declinedBody": "Pas de souci. Le service bien-être reste là quand tu en as besoin.",
       "cancelledTitle": "Ce rendez-vous a été annulé",
       "yourNote": "Ton mot",
@@ -358,7 +360,7 @@
       "private": "Privé",
       "yours": "Le tien",
       "name": "Nom du dossier",
-      "nameHint": "Par exemple : Algorithmique, anciens examens",
+      "nameHint": "Par exemple : Algorithmique, anciens examens",
       "subject": "Cours (facultatif)",
       "visibility": "Qui peut le voir",
       "visibilityPrivate": "Moi seul·e",
@@ -373,7 +375,7 @@
       "download": "Télécharger",
       "delete": "Supprimer",
       "deleteFolder": "Supprimer ce dossier",
-      "deleteFolderConfirm": "Supprimer le dossier et tous ses fichiers ? C'est définitif.",
+      "deleteFolderConfirm": "Supprimer le dossier et tous ses fichiers ? C'est définitif.",
       "confirm": "Supprimer",
       "maxSize": "Fichiers jusqu'à 50 Mo.",
       "errors": {
@@ -403,12 +405,12 @@
       },
       "form": {
         "subject": "Cours",
-        "subjectHint": "Par exemple : Bases de données",
+        "subjectHint": "Par exemple : Bases de données",
         "title": "Ce que vous ferez",
-        "titleHint": "Par exemple : SQL avant l'examen",
+        "titleHint": "Par exemple : SQL avant l'examen",
         "description": "Détails (facultatif)",
         "meets": "Quand et où (facultatif)",
-        "meetsHint": "Par exemple : mercredi 16 h, bibliothèque",
+        "meetsHint": "Par exemple : mercredi 16 h, bibliothèque",
         "mode": "Comment vous vous retrouvez",
         "capacity": "Taille du groupe",
         "capacityValue": "{{count}} personnes",
@@ -479,7 +481,7 @@
   },
   "campus": {
     "title": "Campus",
-    "subtitle": "Tu as perdu quelque chose, ou trouvé quelque chose de cassé ? C'est ici.",
+    "subtitle": "Tu as perdu quelque chose, ou trouvé quelque chose de cassé ? C'est ici.",
     "sections": {
       "label": "Rubrique",
       "lostFound": "Objets perdus et trouvés",
@@ -505,8 +507,8 @@
       "kindLabel": "J'ai…",
       "kindLost": "Perdu quelque chose",
       "kindFound": "Trouvé quelque chose",
-      "title": "Qu'est-ce que c'est ?",
-      "titleHint": "Par exemple : parapluie noir, carte d'étudiant",
+      "title": "Qu'est-ce que c'est ?",
+      "titleHint": "Par exemple : parapluie noir, carte d'étudiant",
       "description": "Détails (facultatif)",
       "place": "Où (facultatif)",
       "placeHint": "Où tu l'as perdu ou trouvé",
@@ -527,10 +529,10 @@
       "getBack": "Pour le récupérer"
     },
     "report": {
-      "empty": "Tu n'as rien signalé. Quelque chose est cassé ? Préviens l'administration en une minute.",
+      "empty": "Tu n'as rien signalé. Quelque chose est cassé ? Préviens l'administration en une minute.",
       "new": "Signaler un problème",
       "newTitle": "Signaler un problème",
-      "category": "Quel type de problème ?",
+      "category": "Quel type de problème ?",
       "categories": {
         "electricity": "Électricité",
         "plumbing": "Eau",
@@ -541,9 +543,9 @@
         "safety": "Sécurité",
         "other": "Autre chose"
       },
-      "place": "Où exactement ?",
+      "place": "Où exactement ?",
       "placeHint": "Bâtiment, étage, salle",
-      "description": "Qu'est-ce qui ne va pas ?",
+      "description": "Qu'est-ce qui ne va pas ?",
       "send": "Envoyer le signalement",
       "status": {
         "open": "Envoyé",
@@ -558,7 +560,7 @@
       "updated": "Mis à jour le {{date}}"
     },
     "errors": {
-      "invalid_input": "Complète ce qui manque : au moins 2 caractères pour le titre ou le lieu, et une description.",
+      "invalid_input": "Complète ce qui manque : au moins 2 caractères pour le titre ou le lieu, et une description.",
       "note_required": "Écris une raison.",
       "not_found": "Ce n'est plus disponible.",
       "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
@@ -620,7 +622,7 @@
       "none": "Pas encore d'événement."
     },
     "hidden": "Masqué par l'administration",
-    "hiddenReason": "Masqué par l'administration : {{reason}}",
+    "hiddenReason": "Masqué par l'administration : {{reason}}",
     "notFound": "Cette publication n'est plus disponible.",
     "loadError": "Les publications n'ont pas pu être chargées. Vérifie ta connexion et réessaie."
   },
@@ -657,7 +659,7 @@
       "title": "Espace club",
       "body": "Publie hackathons, ateliers et spectacles dans le flux des clubs."
     },
-    "building": "En construction : les outils de cette console arrivent à la prochaine étape."
+    "building": "En construction : les outils de cette console arrivent à la prochaine étape."
   },
   "status": {
     "notEligible": {
@@ -691,8 +693,8 @@
   "setup": {
     "title": "Ajoute tes clés pour démarrer",
     "body": "Unify a besoin de quelques clés publiques avant de pouvoir connecter qui que ce soit. Copie .env.example vers .env, remplis ces valeurs, puis redémarre le serveur de développement.",
-    "previewHint": "Envie de jeter un œil d'abord ? Mets EXPO_PUBLIC_DEV_PREVIEW_ROLE=student dans .env pour prévisualiser les écrans sans serveur (versions de développement uniquement).",
-    "guide": "Configuration pas à pas : docs/SETUP.md"
+    "previewHint": "Envie de jeter un œil d'abord ? Mets EXPO_PUBLIC_DEV_PREVIEW_ROLE=student dans .env pour prévisualiser les écrans sans serveur (versions de développement uniquement).",
+    "guide": "Configuration pas à pas : docs/SETUP.md"
   },
   "notFound": {
     "title": "Cette page n'existe pas",
@@ -714,7 +716,7 @@
       "title": "Administration",
       "body": "Publie les actualités officielles. Pour le personnel avec une adresse officielle."
     },
-    "haveAccount": "Tu as déjà un compte ?",
+    "haveAccount": "Tu as déjà un compte ?",
     "signIn": "Se connecter"
   },
   "apply": {
@@ -723,12 +725,12 @@
       "intro": "Parle-nous de ton club. Un administrateur de ton université examine chaque demande, en général sous quelques jours.",
       "organization": "Nom du club",
       "role": "Ton rôle dans le club",
-      "roleHint": "Par exemple : président·e, secrétaire.",
+      "roleHint": "Par exemple : président·e, secrétaire.",
       "email": "E-mail du club",
       "emailHint": "Ce sera l'identifiant du club. Utilise une adresse du club, pas ton e-mail étudiant.",
-      "description": "Que fait ton club ?",
+      "description": "Que fait ton club ?",
       "descriptionHint": "Événements, membres, ce que les étudiant·es y gagnent. Au moins 20 caractères.",
-      "proof": "Comment l'université peut-elle vérifier ton club ?",
+      "proof": "Comment l'université peut-elle vérifier ton club ?",
       "proofHint": "Un enseignant référent, une page officielle ou des événements passés."
     },
     "admin": {
@@ -736,10 +738,10 @@
       "intro": "Les comptes administration publient les actualités officielles, alors on les vérifie d'abord. Fais ta demande avec ton e-mail universitaire officiel.",
       "organization": "Service ou département",
       "role": "Ton poste",
-      "roleHint": "Par exemple : responsable des affaires étudiantes.",
+      "roleHint": "Par exemple : responsable des affaires étudiantes.",
       "email": "E-mail officiel",
       "emailHint": "Utilise ton adresse professionnelle de l'université.",
-      "description": "Que vas-tu publier ?",
+      "description": "Que vas-tu publier ?",
       "descriptionHint": "Le type d'actualités que les étudiant·es recevront de toi. Au moins 20 caractères.",
       "proof": "Autre chose qui nous aide à vérifier (facultatif)",
       "proofHint": "Le téléphone de ton service, ou à qui demander à ton sujet."
@@ -902,7 +904,7 @@
       "invalid_input": "Vérifie l'adresse e-mail.",
       "invitation_closed": "Cette invitation n'est plus ouverte.",
       "application_not_found": "Cette demande n'existe pas.",
-      "function_unavailable": "L'e-mail d'invitation n'a pas pu partir : la fonction d'envoi n'est pas encore configurée (docs/SETUP.md, étape 7).",
+      "function_unavailable": "L'e-mail d'invitation n'a pas pu partir : la fonction d'envoi n'est pas encore configurée (docs/SETUP.md, étape 7).",
       "clerk_rejected": "Le service de connexion a refusé l'invitation. Vérifie l'adresse e-mail.",
       "network": "Tu sembles hors ligne. Réessaie.",
       "unknown": "Un problème est survenu. Réessaie.",
@@ -953,7 +955,7 @@
       "pause": "Mettre le compte en pause",
       "resume": "Réactiver le compte",
       "close": "Fermer le compte",
-      "closeConfirmTitle": "Fermer ce compte définitivement ?",
+      "closeConfirmTitle": "Fermer ce compte définitivement ?",
       "closeConfirmBody": "La personne perd l'accès et c'est irréversible. Pour couper l'accès un temps, mets plutôt le compte en pause.",
       "closeConfirm": "Oui, le fermer",
       "noActions": "Tu ne peux pas modifier ce compte. Seul le propriétaire modifie les comptes admin, et personne ne modifie le sien.",
@@ -976,7 +978,7 @@
       "administration": "Nouvelles de l'administration",
       "clubs": "Publications des clubs",
       "empty": "Rien de publié pour l'instant.",
-      "moderationHint": "Les publications sont visibles tout de suite. Masque ce qui enfreint les règles ; l'auteur verra ta raison."
+      "moderationHint": "Les publications sont visibles tout de suite. Masque ce qui enfreint les règles ; l'auteur verra ta raison."
     },
     "reports": {
       "title": "Signalements de maintenance",
@@ -999,7 +1001,7 @@
       "foldersTitle": "Dossiers partagés",
       "foldersBody": "Retirez les dossiers partagés qui contiennent des fichiers à ne pas partager. Les dossiers privés n'apparaissent jamais ici.",
       "remove": "Retirer",
-      "reason": "Pourquoi le retirez-vous ?",
+      "reason": "Pourquoi le retirez-vous ?",
       "reasonHint": "Enregistré dans le journal d'audit avec le retrait.",
       "reasonMissing": "Écrivez d'abord une raison.",
       "confirm": "Le retirer",
@@ -1025,11 +1027,11 @@
   },
   "twoStep": {
     "title": "Active la connexion en deux étapes",
-    "body": "Les comptes admin veillent sur toute une université : la connexion demande donc un code d'application d'authentification en plus du mot de passe.",
+    "body": "Les comptes admin veillent sur toute une université : la connexion demande donc un code d'application d'authentification en plus du mot de passe.",
     "apps": "Il te faut une application d'authentification sur ton téléphone, comme Google Authenticator, Microsoft Authenticator, 2FAS ou Aegis.",
     "start": "Configurer",
     "qrLabel": "QR code pour ajouter Unify à ton application d'authentification",
-    "manual": "Scanne le code avec ton application, ou saisis-y cette clé :",
+    "manual": "Scanne le code avec ton application, ou saisis-y cette clé :",
     "openApp": "Ouvrir mon application d'authentification",
     "codeLabel": "Code à 6 chiffres de l'application",
     "confirm": "L'activer",
@@ -1065,7 +1067,7 @@
       "outreach": {
         "sent": "En attente de réponse",
         "booked": "Rendez-vous réservé",
-        "declined": "A répondu « pas maintenant »",
+        "declined": "A répondu « pas maintenant »",
         "cancelled": "Rendez-vous annulé",
         "withdrawn": "Message retiré"
       },
@@ -1083,7 +1085,7 @@
       "notDiagnosis": "Ce sont les réponses de l'étudiant·e sur ses journées, pas un diagnostic.",
       "sharedOn": "Partagé le {{date}}",
       "whySharedTitle": "Pourquoi cette personne apparaît",
-      "nowTitle": "Les {{days}} derniers jours",
+      "nowSummary": "Les {{days}} derniers jours : $t(care.case.nowCheckins, {\"count\": {{count}} })",
       "nowCheckins_one": "{{count}} point",
       "nowCheckins_other": "{{count}} points",
       "average": "Moyenne",
@@ -1108,8 +1110,8 @@
       "noteSaved": "Note enregistrée.",
       "closeTitle": "Fermer le dossier",
       "closeBody": "La personne quitte ta liste. Elle peut réapparaître après le délai fixé dans ta règle.",
-      "closeResolved": "Fermer : ça va mieux",
-      "closeNoAction": "Fermer : pas de suivi nécessaire",
+      "closeResolved": "Fermer : ça va mieux",
+      "closeNoAction": "Fermer : pas de suivi nécessaire",
       "closedOn": "Fermé le {{date}}",
       "closeReason": {
         "resolved": "Ça va mieux",
@@ -1125,7 +1127,7 @@
         "outreach_sent": "{{name}} a pris contact",
         "outreach_withdrawn": "{{name}} a retiré un message",
         "outreach_booked": "Un moment a été réservé",
-        "outreach_declined": "Réponse « pas maintenant »",
+        "outreach_declined": "Réponse « pas maintenant »",
         "booking_cancelled": "Un rendez-vous a été annulé"
       },
       "email": "E-mail",
@@ -1134,7 +1136,7 @@
     },
     "reach": {
       "title": "Prendre contact",
-      "intro": "Reste bref et chaleureux. Propose un à trois moments ; la personne en choisit un ou répond « pas maintenant ».",
+      "intro": "Reste bref et chaleureux. Propose un à trois moments ; la personne en choisit un ou répond « pas maintenant ».",
       "messageLabel": "Message",
       "messageDefault": "Bonjour {{name}}, je suis {{me}}, du service bien-être de l'université. Tu n'as rien à expliquer. Je voulais simplement te proposer un moment pour parler, si tu en as envie.",
       "slotsTitle": "Moments à proposer",
@@ -1178,7 +1180,7 @@
       "onDays": "Pendant au moins",
       "cooldown": "Après la fermeture d'un dossier, attendre",
       "cooldownHint": "avant que la même personne puisse réapparaître.",
-      "summary": "Une personne apparaît quand, sur les {{days}} derniers jours, l'une de ces conditions est remplie :",
+      "summary": "Une personne apparaît quand, sur les {{days}} derniers jours, l'une de ces conditions est remplie :",
       "summaryNone": "Active au moins une condition.",
       "save": "Enregistrer la règle",
       "saved": "Enregistré. La règle s'applique dès le prochain point du jour de chaque personne.",
@@ -1187,12 +1189,12 @@
       "decrease": "Moins",
       "increase": "Plus",
       "line": {
-        "mood_one": "Humeur {{level}} ou moins, au moins {{count}} jour sur {{days}}",
-        "mood_other": "Humeur {{level}} ou moins, au moins {{count}} jours sur {{days}}",
-        "sleep_one": "Sommeil {{level}} ou moins, au moins {{count}} jour sur {{days}}",
-        "sleep_other": "Sommeil {{level}} ou moins, au moins {{count}} jours sur {{days}}",
-        "stress_one": "Stress {{level}} ou plus, au moins {{count}} jour sur {{days}}",
-        "stress_other": "Stress {{level}} ou plus, au moins {{count}} jours sur {{days}}"
+        "mood_one": "Humeur : {{level}} ou en dessous, au moins {{count}} jour sur {{days}}",
+        "mood_other": "Humeur : {{level}} ou en dessous, au moins {{count}} jours sur {{days}}",
+        "sleep_one": "Sommeil : {{level}} ou en dessous, au moins {{count}} jour sur {{days}}",
+        "sleep_other": "Sommeil : {{level}} ou en dessous, au moins {{count}} jours sur {{days}}",
+        "stress_one": "Stress : {{level}} ou au-dessus, au moins {{count}} jour sur {{days}}",
+        "stress_other": "Stress : {{level}} ou au-dessus, au moins {{count}} jours sur {{days}}"
       },
       "errors": {
         "invalid_input": "Une condition ne peut pas demander plus de jours que la période regardée.",
@@ -1202,9 +1204,9 @@
     },
     "service": {
       "row": "Informations du service",
-      "rowBody": "Ce que les étudiant·es voient sur l'écran « Besoin de parler ? ».",
+      "rowBody": "Ce que les étudiant·es voient sur l'écran « Besoin de parler ? ».",
       "title": "Informations du service",
-      "subtitle": "Les étudiant·es voient ces informations sur l'écran « Besoin de parler ? ».",
+      "subtitle": "Les étudiant·es voient ces informations sur l'écran « Besoin de parler ? ».",
       "name": "Nom du service",
       "place": "Où trouver le service",
       "hours": "Horaires d'ouverture",
@@ -1228,7 +1230,7 @@
     "newEvent": "Publier un événement",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "confirmDelete": "Supprimer cette publication ? Elle disparaîtra pour tout le monde.",
+    "confirmDelete": "Supprimer cette publication ? Elle disparaîtra pour tout le monde.",
     "deleteConfirm": "Supprimer la publication",
     "title": "Titre",
     "titleHint": "Court et clair, comme un titre de journal.",

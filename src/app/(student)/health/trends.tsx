@@ -227,11 +227,12 @@ function StepButton({
 }
 
 function Stat({ value, total, label, hint, divider = false }: { value: string; total?: number; label: string; hint?: string; divider?: boolean }) {
+  const { t } = useTranslation();
   return (
     <View
       className={divider ? 'flex-1 gap-0.5 border-e border-line p-4' : 'flex-1 gap-0.5 p-4'}
       accessible
-      accessibilityLabel={`${label}: ${value}${total !== undefined ? ` / ${total}` : ''}${hint ? `. ${hint}` : ''}`}
+      accessibilityLabel={`${t('common.labelValue', { label, value: total !== undefined ? `${value} / ${total}` : value })}${hint ? `. ${hint}` : ''}`}
     >
       <View className="flex-row items-baseline gap-1">
         <Text variant="heading">{value}</Text>
@@ -319,7 +320,7 @@ function DayList({ checkins }: { checkins: Checkin[] }) {
           key={c.day}
           className={i < all.length - 1 ? 'gap-1 border-b border-line px-4 py-3' : 'gap-1 px-4 py-3'}
           accessible
-          accessibilityLabel={`${format.format(fromDay(c.day))}. ${MEASURES.map((m) => `${t(`health.measure.${m}`)}: ${levelWord(t, m, c[m])}`).join(', ')}`}
+          accessibilityLabel={`${format.format(fromDay(c.day))}. ${MEASURES.map((m) => t('common.labelValue', { label: t(`health.measure.${m}`), value: levelWord(t, m, c[m]) })).join(t('common.listSeparator'))}`}
         >
           <Text variant="body-strong">{format.format(fromDay(c.day))}</Text>
           <View className="flex-row flex-wrap gap-x-4">
