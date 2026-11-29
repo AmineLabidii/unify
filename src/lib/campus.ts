@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { previewCampus } from './campus.preview';
 import { env } from './env';
+import type { PickedPhoto } from './photo';
 import { supabase } from './supabase';
 
 /**
@@ -20,6 +21,8 @@ export type LostItem = {
   place: string | null;
   contact: string | null;
   status: 'open' | 'resolved';
+  /** The current photo in Storage ("lost-photos"), or null. Shown through signed links. */
+  photoPath: string | null;
   createdAt: string;
 };
 
@@ -68,6 +71,7 @@ const toItem = (r: Row): LostItem => ({
   place: (r.place as string | null) ?? null,
   contact: (r.contact as string | null) ?? null,
   status: r.status as LostItem['status'],
+  photoPath: (r.photo_path as string | null) ?? null,
   createdAt: r.created_at as string,
 });
 
@@ -123,15 +127,108 @@ function useCampusInvalidate() {
   };
 }
 
+export type NewLostItem = { kind: LostKind; title: string; description: string | null; place: string | null; contact: string | null };
+
+/**
+ * Posts to the board, then adds the photo if there is one. If only the photo fails, the post is
+ * up and `photoFailed` says so, so the poster can add it again from the post.
+ */
 export function usePostLostItem() {
   const invalidate = useCampusInvalidate();
-  return useMutation<void, CampusError, { kind: LostKind; title: string; description: string | null; place: string | null; contact: string | null }>({
-    mutationFn: async (item) => {
+  return useMutation<{ id: string; photoFailed: boolean }, CampusError, { item: NewLostItem; photo: PickedPhoto | null; universityId: string }>({
+    mutationFn: async ({ item, photo, universityId }) => {
+      let id: string;
       try {
-        if (preview) return await previewCampus.post(item);
+        if (preview) return await previewCampus.post(item, photo?.uri ?? null);
         if (!supabase) throw new CampusError('unknown');
-        const { error } = await supabase.from('lost_items').insert(item);
+        const { data, error } = await supabase.from('lost_items').insert(item).select('id').single();
         if (error) throw error;
+        id = data.id as string;
+      } catch (error) {
+        throw toCampusError(error);
+      }
+      if (!photo) return { id, photoFailed: false };
+      const added = await attachPhoto(universityId, id, photo).then(() => true, () => false);
+      return { id, photoFailed: !added };
+    },
+    onSuccess: invalidate,
+  });
+}
+
+const PHOTOS = 'lost-photos';
+
+/** Uploads a photo into the post's folder and makes it the post's photo. Returns its path. */
+async function attachPhoto(universityId: string, itemId: string, photo: PickedPhoto): Promise<string> {
+  const db = supabase!;
+  const path = `${universityId}/${itemId}/${Date.now()}.jpg`;
+  // An ArrayBuffer, not a Blob: Blobs made by fetch() can arrive empty on React Native.
+  const body = await (await fetch(photo.uri)).arrayBuffer();
+  const { error: uploadError } = await db.storage.from(PHOTOS).upload(path, body, { contentType: 'image/jpeg', upsert: false });
+  if (uploadError) throw uploadError;
+  const { error } = await db.from('lost_items').update({ photo_path: path }).eq('id', itemId);
+  if (error) {
+    await db.storage.from(PHOTOS).remove([path]);
+    throw error;
+  }
+  return path;
+}
+
+/** Signed links (an hour) for the photos on screen, in one request. Never saved on the device. */
+export function useLostPhotoUrls(paths: (string | null | undefined)[]) {
+  const wanted = [...new Set(paths.filter((p): p is string => Boolean(p)))].sort();
+  return useQuery<Record<string, string>, CampusError>({
+    queryKey: ['lost-photo', wanted.join('|')],
+    enabled: wanted.length > 0,
+    staleTime: 50 * 60_000,
+    queryFn: async () => {
+      if (preview) return Object.fromEntries(wanted.map((path) => [path, path]));
+      if (!supabase) return {};
+      const { data, error } = await supabase.storage.from(PHOTOS).createSignedUrls(wanted, 3600);
+      if (error) throw toCampusError(error);
+      return Object.fromEntries((data ?? []).flatMap((d) => (d.path && d.signedUrl ? [[d.path, d.signedUrl]] : [])));
+    },
+  });
+}
+
+/** The poster adds or replaces their post's photo; the old file goes. */
+export function useSetLostPhoto() {
+  const invalidate = useCampusInvalidate();
+  return useMutation<void, CampusError, { item: LostItem; universityId: string; photo: PickedPhoto }>({
+    mutationFn: async ({ item, universityId, photo }) => {
+      try {
+        if (preview) return await previewCampus.setPhoto(item.id, photo.uri);
+        if (!supabase) throw new CampusError('unknown');
+        await attachPhoto(universityId, item.id, photo);
+        if (item.photoPath) await supabase.storage.from(PHOTOS).remove([item.photoPath]);
+      } catch (error) {
+        throw toCampusError(error);
+      }
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/**
+ * Takes a post's photo down: the poster, or an admin with a reason (audited). The photo stops
+ * being readable as soon as the post no longer points at it; then the file is deleted.
+ */
+export function useRemoveLostPhoto() {
+  const invalidate = useCampusInvalidate();
+  return useMutation<void, CampusError, { item: LostItem; mine: boolean; reason: string | null }>({
+    mutationFn: async ({ item, mine, reason }) => {
+      try {
+        if (preview) return await previewCampus.setPhoto(item.id, null);
+        if (!supabase) throw new CampusError('unknown');
+        let path = item.photoPath;
+        if (mine) {
+          const { error } = await supabase.from('lost_items').update({ photo_path: null }).eq('id', item.id);
+          if (error) throw error;
+        } else {
+          const { data, error } = await supabase.rpc('remove_lost_item_photo', { p_id: item.id, p_reason: reason });
+          if (error) throw error;
+          path = (data as string | null) ?? path;
+        }
+        if (path) await supabase.storage.from(PHOTOS).remove([path]);
       } catch (error) {
         throw toCampusError(error);
       }
@@ -159,15 +256,19 @@ export function useResolveLostItem() {
 
 export function useRemoveLostItem() {
   const invalidate = useCampusInvalidate();
-  return useMutation<void, CampusError, { id: string; mine: boolean; reason: string | null }>({
-    mutationFn: async ({ id, mine, reason }) => {
+  return useMutation<void, CampusError, { id: string; mine: boolean; reason: string | null; photoPath?: string | null }>({
+    mutationFn: async ({ id, mine, reason, photoPath }) => {
       try {
         if (preview) return await previewCampus.remove(id);
         if (!supabase) throw new CampusError('unknown');
+        // The poster may delete their files only while the post exists, so the photo goes first.
+        if (mine && photoPath) await supabase.storage.from(PHOTOS).remove([photoPath]);
         const { error } = mine
           ? await supabase.from('lost_items').delete().eq('id', id)
           : await supabase.rpc('remove_lost_item', { p_id: id, p_reason: reason });
         if (error) throw error;
+        // Admins may delete files at their university at any time.
+        if (!mine && photoPath) await supabase.storage.from(PHOTOS).remove([photoPath]);
       } catch (error) {
         throw toCampusError(error);
       }

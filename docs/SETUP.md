@@ -116,6 +116,7 @@ Admins and the owner never see anything about health, not even anonymous average
 These run on the migrations from step 4 (`20261130000100_announcements.sql`, `…0200_campus.sql`, `…0300_study.sql`).
 
 - **File storage:** the study migration creates a private Storage bucket named `resources` (50 MB per file) and its access rules. Check in Supabase → Storage that the bucket exists. If you applied the migrations through a tool that skipped Storage, run the last block of `20261130000300_study.sql` again in the SQL editor.
+- **Lost-and-found photos:** `20261204000100_lost_photos.sql` creates a second private bucket, `lost-photos` (JPEG, 5 MB), with its own rules. Check it exists too; if not, run that file's last block again.
 - **Clubs** appear once an approved club account signs in for the first time (step 7). Students follow them from News → Clubs.
 - **Focus-timer sounds** are already in `assets/sounds/`. To regenerate them: `npm run sounds`.
 

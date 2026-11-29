@@ -527,7 +527,21 @@
       "removeConfirm": "Retirer",
       "notFound": "Cet objet n'est plus sur le tableau.",
       "where": "Où",
-      "getBack": "Pour le récupérer"
+      "getBack": "Pour le récupérer",
+      "photo": {
+        "label": "Photo (facultatif)",
+        "hint": "Une photo nette aide. Évite les visages, les numéros de carte et tout ce qui est privé.",
+        "take": "Prendre une photo",
+        "choose": "Choisir une photo",
+        "change": "Changer la photo",
+        "remove": "Retirer la photo",
+        "alt": "Photo : {{title}}",
+        "picked": "La photo choisie",
+        "failed": "Ta publication est en ligne, mais la photo n'a pas été envoyée. Ouvre ta publication pour l'ajouter à nouveau.",
+        "cameraDenied": "Unify ne peut pas utiliser l'appareil photo. Autorise-le dans les réglages de ton téléphone, ou choisis une photo.",
+        "pickFailed": "Impossible d'ouvrir cette photo. Essaies-en une autre."
+      },
+      "openPost": "Ouvrir ta publication"
     },
     "report": {
       "empty": "Tu n'as rien signalé. Quelque chose est cassé ? Préviens l'administration en une minute.",
@@ -916,7 +930,8 @@
         "lost_item.removed": "Annonce d'objet perdu ou trouvé retirée",
         "report.status_changed": "Statut d'un signalement modifié",
         "resource_folder.removed": "Dossier partagé retiré",
-        "care.thresholds_updated": "Règle des psychologues modifiée"
+        "care.thresholds_updated": "Règle des psychologues modifiée",
+        "lost_item.photo_removed": "Photo d'objet perdu ou trouvé retirée"
       }
     },
     "errors": {
@@ -1039,7 +1054,9 @@
         "unknown": "Un problème est survenu. Réessayez dans un instant.",
         "group_full": "Un problème est survenu. Réessayez dans un instant.",
         "too_large": "Un problème est survenu. Réessayez dans un instant."
-      }
+      },
+      "removePhoto": "Retirer la photo",
+      "removePost": "Retirer l'annonce"
     }
   },
   "acceptInvite": {

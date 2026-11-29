@@ -1,3 +1,5 @@
+import palette from '@/theme/palette';
+
 import type { LostItem, LostKind, Report, ReportCategory, ReportStatus } from './campus';
 
 /** In-memory stand-in for the campus tables in the dev preview. Never ships (dev builds only). */
@@ -11,11 +13,20 @@ const ago = (days: number, hour = 10) => {
 };
 const me = 'preview-user';
 
+// The preview's one lost-and-found "photo": a plain drawing of a bottle (an SVG data address), so
+// the photo screens and moderation can be looked at without a backend. Never real photos.
+const [, low, okay, good] = palette.mood.light.fill;
+const PREVIEW_BOTTLE = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${okay}"/>` +
+    `<rect x="168" y="40" width="64" height="30" rx="8" fill="${palette.light.sea}"/><rect x="140" y="66" width="120" height="200" rx="34" fill="${low}"/>` +
+    `<circle cx="182" cy="140" r="14" fill="${palette.light.accent}"/><rect x="198" y="176" width="34" height="34" rx="9" fill="${good}"/></svg>`,
+)}`;
+
 let items: LostItem[] = [
-  { id: 'l1', reporterId: 'other', kind: 'found', title: 'Blue water bottle with stickers', description: 'Found after the 10:00 lecture.', place: 'Amphi A, third row', contact: 'Left at the library desk', status: 'open', createdAt: ago(0, 11) },
-  { id: 'l2', reporterId: 'other', kind: 'found', title: 'Student card, Sami T.', description: null, place: 'Cafeteria', contact: 'At the student affairs office', status: 'open', createdAt: ago(1, 13) },
-  { id: 'l3', reporterId: me, kind: 'lost', title: 'Black umbrella', description: 'Wooden handle, a bit bent.', place: 'Block B, room 12', contact: 'Message me: yasmine@preview.tn', status: 'open', createdAt: ago(2, 9) },
-  { id: 'l4', reporterId: 'other', kind: 'lost', title: 'USB stick with my project', description: 'Grey, 32 GB. Please, it has my final project on it.', place: 'Lab 3', contact: 'Reply at the IT office', status: 'open', createdAt: ago(3, 16) },
+  { id: 'l1', reporterId: 'other', kind: 'found', title: 'Blue water bottle with stickers', description: 'Found after the 10:00 lecture.', place: 'Amphi A, third row', contact: 'Left at the library desk', status: 'open', photoPath: PREVIEW_BOTTLE, createdAt: ago(0, 11) },
+  { id: 'l2', reporterId: 'other', kind: 'found', title: 'Student card, Sami T.', description: null, place: 'Cafeteria', contact: 'At the student affairs office', status: 'open', photoPath: null, createdAt: ago(1, 13) },
+  { id: 'l3', reporterId: me, kind: 'lost', title: 'Black umbrella', description: 'Wooden handle, a bit bent.', place: 'Block B, room 12', contact: 'Message me: yasmine@preview.tn', status: 'open', photoPath: null, createdAt: ago(2, 9) },
+  { id: 'l4', reporterId: 'other', kind: 'lost', title: 'USB stick with my project', description: 'Grey, 32 GB. Please, it has my final project on it.', place: 'Lab 3', contact: 'Reply at the IT office', status: 'open', photoPath: null, createdAt: ago(3, 16) },
 ];
 
 let reports: Report[] = [
@@ -33,10 +44,17 @@ export const previewCampus = {
     await wait();
     return items.find((i) => i.id === id) ?? null;
   },
-  async post(item: { kind: LostKind; title: string; description: string | null; place: string | null; contact: string | null }) {
+  async post(item: { kind: LostKind; title: string; description: string | null; place: string | null; contact: string | null }, photoUri: string | null) {
     await wait(350);
     if (item.title.trim().length < 2) throw new Error('invalid_input');
-    items = [{ ...item, id: `l-${Date.now()}`, reporterId: me, status: 'open', createdAt: new Date().toISOString() }, ...items];
+    const id = `l-${Date.now()}`;
+    items = [{ ...item, id, reporterId: me, status: 'open', photoPath: photoUri, createdAt: new Date().toISOString() }, ...items];
+    return { id, photoFailed: false };
+  },
+  /** In the preview a photo's "path" is the picked image's own address, shown as is. */
+  async setPhoto(id: string, photoUri: string | null) {
+    await wait(300);
+    items = items.map((i) => (i.id === id ? { ...i, photoPath: photoUri } : i));
   },
   async resolve(id: string) {
     await wait(300);

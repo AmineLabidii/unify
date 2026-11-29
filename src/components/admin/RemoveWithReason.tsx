@@ -12,9 +12,12 @@ import { TextField } from '@/components/ui/TextField';
 export function RemoveWithReason({
   onRemove,
   pending,
+  label,
 }: {
   onRemove: (reason: string) => void;
   pending: boolean;
+  /** What the first button says; "Remove" by default. */
+  label?: string;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -25,7 +28,7 @@ export function RemoveWithReason({
   if (!open) {
     return (
       <View className="items-start">
-        <Button label={t('admin.moderation.remove')} variant="danger" icon="trash" onPress={() => setOpen(true)} />
+        <Button label={label ?? t('admin.moderation.remove')} variant="danger" icon="trash" onPress={() => setOpen(true)} />
       </View>
     );
   }

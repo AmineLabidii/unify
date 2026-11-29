@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { RemoveWithReason } from '@/components/admin/RemoveWithReason';
+import { LostPhoto } from '@/components/campus/PhotoPicker';
 import { Screen } from '@/components/layout/Screen';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine } from '@/components/ui/Section';
@@ -13,16 +14,24 @@ import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { tx } from '@/i18n/tx';
-import { useLostItems, useRemoveLostItem, type LostKind } from '@/lib/campus';
+import { useLostItems, useLostPhotoUrls, useRemoveLostItem, useRemoveLostPhoto, type LostKind } from '@/lib/campus';
 import { formatDate } from '@/lib/format';
+import { useTheme } from '@/theme/ThemeProvider';
 
-/** Admins: the university's lost-and-found board, with Remove (a reason is required, audited). */
+/**
+ * Admins: the university's lost-and-found board. Remove a photo or a whole post; either needs a
+ * reason, which goes on the audit trail.
+ */
 export default function AdminLostScreen() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const { localeTag } = useLanguage();
   const [kind, setKind] = useState<LostKind>('found');
   const items = useLostItems(kind);
+  const photos = useLostPhotoUrls(items.data?.map((item) => item.photoPath) ?? []);
   const remove = useRemoveLostItem();
+  const removePhoto = useRemoveLostPhoto();
+  const error = remove.error ?? removePhoto.error;
 
   return (
     <Screen width="reading" safeTop={false}>
@@ -39,7 +48,7 @@ export default function AdminLostScreen() {
             { value: 'lost', label: t('campus.lost.lost') },
           ]}
         />
-        {remove.error ? <Notice tone="danger">{tx(t, `admin.moderation.errors.${remove.error.code}`)}</Notice> : null}
+        {error ? <Notice tone="danger">{tx(t, `admin.moderation.errors.${error.code}`)}</Notice> : null}
         {items.isPending ? (
           <Spinner className="mt-6" />
         ) : items.isError ? (
@@ -56,15 +65,33 @@ export default function AdminLostScreen() {
                 </Text>
               </View>
               <Text variant="body-strong">{item.title}</Text>
+              {item.photoPath && photos.data?.[item.photoPath] ? (
+                <LostPhoto
+                  uri={photos.data[item.photoPath]!}
+                  alt={t('campus.lost.photo.alt', { title: item.title })}
+                  background={colors['surface-2']}
+                  fit="contain"
+                />
+              ) : null}
               {item.description ? (
                 <Text variant="body" tone="ink-2">
                   {item.description}
                 </Text>
               ) : null}
-              <RemoveWithReason
-                pending={remove.isPending && remove.variables?.id === item.id}
-                onRemove={(reason) => remove.mutate({ id: item.id, mine: false, reason })}
-              />
+              <View className="gap-3">
+                {item.photoPath ? (
+                  <RemoveWithReason
+                    label={t('admin.moderation.removePhoto')}
+                    pending={removePhoto.isPending && removePhoto.variables?.item.id === item.id}
+                    onRemove={(reason) => removePhoto.mutate({ item, mine: false, reason })}
+                  />
+                ) : null}
+                <RemoveWithReason
+                  label={item.photoPath ? t('admin.moderation.removePost') : undefined}
+                  pending={remove.isPending && remove.variables?.id === item.id}
+                  onRemove={(reason) => remove.mutate({ id: item.id, mine: false, reason, photoPath: item.photoPath })}
+                />
+              </View>
             </Surface>
           ))
         )}

@@ -527,7 +527,21 @@
       "removeConfirm": "Remove",
       "notFound": "This item isn't on the board any more.",
       "where": "Where",
-      "getBack": "Getting it back"
+      "getBack": "Getting it back",
+      "photo": {
+        "label": "Photo (optional)",
+        "hint": "A clear photo helps. Leave out faces, ID numbers and anything private.",
+        "take": "Take a photo",
+        "choose": "Choose a photo",
+        "change": "Change photo",
+        "remove": "Remove photo",
+        "alt": "Photo: {{title}}",
+        "picked": "The photo you picked",
+        "failed": "Your post is up, but the photo didn't upload. Open your post to add it again.",
+        "cameraDenied": "Unify can't use the camera. Allow it in your phone's settings, or choose a photo instead.",
+        "pickFailed": "That photo couldn't be opened. Try another one."
+      },
+      "openPost": "Open your post"
     },
     "report": {
       "empty": "You haven't reported anything. Something broken? Tell the administration in a minute.",
@@ -916,7 +930,8 @@
         "lost_item.removed": "Lost and found post removed",
         "report.status_changed": "Report status changed",
         "resource_folder.removed": "Shared folder removed",
-        "care.thresholds_updated": "Psychologists' rule changed"
+        "care.thresholds_updated": "Psychologists' rule changed",
+        "lost_item.photo_removed": "Lost and found photo removed"
       }
     },
     "errors": {
@@ -1039,7 +1054,9 @@
         "unknown": "Something went wrong. Try again in a moment.",
         "group_full": "Something went wrong. Try again in a moment.",
         "too_large": "Something went wrong. Try again in a moment."
-      }
+      },
+      "removePhoto": "Remove photo",
+      "removePost": "Remove post"
     }
   },
   "acceptInvite": {

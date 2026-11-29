@@ -70,6 +70,14 @@
           "icon": "./assets/images/notification-icon.png",
           "color": "#1F6B41"
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Unify opens your photos so you can add one to a lost-and-found post.",
+          "cameraPermission": "Unify uses the camera to take a photo for a lost-and-found post.",
+          "microphonePermission": false
+        }
       ]
     ],
     "extra": {

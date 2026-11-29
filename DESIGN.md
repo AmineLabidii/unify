@@ -270,7 +270,7 @@ Soft tiles on the green band. Five white tiles carry the five sections' icons, a
 A post row leads with a 44 px tile: the flag's icon for administration posts (Important is pomegranate with a warning sign, Opportunity leaf green with a sparkle, Deadline honey with an hourglass, Info sea blue), the category's icon for club posts. Then the title, the club or "Administration", and for events only the start time, so the row never wraps into a third line. Flags and categories are tags with a word as well as a colour. The post page puts the event's when, where and sign-up link in a framed block above the body. Hidden posts show their author why, in a notice.
 
 ### Campus rows
-Lost and found and reports share one row shape: a 44 px tile with the category or kind icon, the title, and a caption line with the place and date. Report status is a tag (open in sea blue, in progress in honey, resolved in leaf green, closed in neutral), and the staff note sits in a framed block on the report page.
+Lost and found and reports share one row shape: a 44 px tile with the category or kind icon, the title, and a caption line with the place and date. A lost-and-found post with a photo shows the photo in that tile (the mosaic again), and its page leads with the photo at 4:3 with the card's 24 px corners. Report status is a tag (open in sea blue, in progress in honey, resolved in leaf green, closed in neutral), and the staff note sits in a framed block on the report page.
 
 ### Study
 - **Folders:** green folder tile for shared, grey lock tile for private, then the name, the tags (Shared or Private, Yours), and "course, date" on its own line.

@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -39,16 +40,41 @@ function RowShell({ children, onPress, divider }: { children: React.ReactNode; o
   );
 }
 
-export function LostRow({ item, mine, onPress, divider }: { item: LostItem; mine: boolean; onPress: () => void; divider: boolean }) {
+export function LostRow({
+  item,
+  mine,
+  onPress,
+  divider,
+  photoUrl,
+}: {
+  item: LostItem;
+  mine: boolean;
+  onPress: () => void;
+  divider: boolean;
+  /** A signed link to the post's photo; the photo then takes the tile's place. */
+  photoUrl?: string;
+}) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { localeTag } = useLanguage();
   const found = item.kind === 'found';
   return (
     <RowShell onPress={onPress} divider={divider}>
-      <View className={cn('h-12 w-12 items-center justify-center rounded-md', found ? 'bg-primary-soft' : 'bg-honey-soft')} style={{ borderCurve: 'continuous' }}>
-        <Icon name={found ? 'package' : 'search'} size={24} color={found ? colors['on-primary-soft'] : colors.honey} weight="duotone" />
-      </View>
+      {photoUrl ? (
+        <Image
+          source={{ uri: photoUrl }}
+          // Decorative here: the row is named by its title. The post page describes the photo.
+          accessibilityLabel=""
+          accessibilityIgnoresInvertColors
+          contentFit="cover"
+          transition={180}
+          style={{ width: 48, height: 48, borderRadius: 16, borderCurve: 'continuous', backgroundColor: colors['surface-2'] }}
+        />
+      ) : (
+        <View className={cn('h-12 w-12 items-center justify-center rounded-md', found ? 'bg-primary-soft' : 'bg-honey-soft')} style={{ borderCurve: 'continuous' }}>
+          <Icon name={found ? 'package' : 'search'} size={24} color={found ? colors['on-primary-soft'] : colors.honey} weight="duotone" />
+        </View>
+      )}
       <View className="flex-1 gap-1">
         <View className="flex-row flex-wrap items-center gap-2">
           <Text variant="body-strong" className="shrink">

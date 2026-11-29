@@ -13,7 +13,7 @@ import { Segmented } from '@/components/ui/Segmented';
 import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
 import { useSession } from '@/lib/auth';
-import { useLostItems, useReports, type LostKind } from '@/lib/campus';
+import { useLostItems, useLostPhotoUrls, useReports, type LostKind } from '@/lib/campus';
 
 type Section = 'lost' | 'reports';
 
@@ -27,6 +27,7 @@ export default function Campus() {
   const [section, setSection] = useState<Section>(params.section === 'reports' ? 'reports' : 'lost');
   const [kind, setKind] = useState<LostKind>('found');
   const items = useLostItems(kind);
+  const photos = useLostPhotoUrls(items.data?.map((item) => item.photoPath) ?? []);
   const reports = useReports();
 
   return (
@@ -71,6 +72,7 @@ export default function Campus() {
                   <LostRow
                     key={item.id}
                     item={item}
+                    photoUrl={item.photoPath ? photos.data?.[item.photoPath] : undefined}
                     mine={item.reporterId === me}
                     divider={i < items.data.length - 1}
                     onPress={() => router.push({ pathname: '/campus/item/[id]', params: { id: item.id } })}

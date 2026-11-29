@@ -12,6 +12,7 @@ import { BookOpenIcon } from 'phosphor-react-native/src/icons/BookOpen';
 import { BroomIcon } from 'phosphor-react-native/src/icons/Broom';
 import { BuildingsIcon } from 'phosphor-react-native/src/icons/Buildings';
 import { CalendarBlankIcon } from 'phosphor-react-native/src/icons/CalendarBlank';
+import { CameraIcon } from 'phosphor-react-native/src/icons/Camera';
 import { CalendarCheckIcon } from 'phosphor-react-native/src/icons/CalendarCheck';
 import { CalendarPlusIcon } from 'phosphor-react-native/src/icons/CalendarPlus';
 import { CaretLeftIcon } from 'phosphor-react-native/src/icons/CaretLeft';
@@ -197,6 +198,7 @@ const glyphs = {
   package: PackageIcon,
   hand: HandPalmIcon,
   image: ImageIcon,
+  camera: CameraIcon,
   filePdf: FilePdfIcon,
   file: FileIcon,
   download: DownloadSimpleIcon,
