@@ -43,7 +43,7 @@ let settings = value(r, 's');
 check('every university starts with gentle placeholder thresholds',
   settings?.thresholds?.window_days === 7 && settings.thresholds.mood_at_most === 2 && settings.thresholds.mood_days === 4,
   JSON.stringify(r));
-check('anonymous campus trends start switched off', settings?.share_aggregates === false, JSON.stringify(settings));
+check('the care settings carry no campus-trends switch', settings !== undefined && !('share_aggregates' in settings), JSON.stringify(settings));
 
 // ── Check-ins ────────────────────────────────────────────────────────────────
 r = await user('student_1', 'select save_checkin(current_date, 4, 3, 2) as c');
@@ -274,37 +274,67 @@ r = await user('admin_1', "select count(*)::int as n from audit_events where act
 check('nothing about a student\'s health reaches the audit trail admins read', value(r, 'n') === 0, JSON.stringify(r));
 
 // ── The service students can contact ─────────────────────────────────────────
-const serviceSql = 'select update_care_service($1, $2, $3, $4, $5, $6) as s';
-r = await user('psych_1', serviceSql, ['Wellbeing service', 'Block A, ground floor', 'Mon–Fri 9:00–16:00', 'not an email', null, false]);
+const serviceSql = 'select update_care_service($1, $2, $3, $4, $5) as s';
+r = await user('psych_1', serviceSql, ['Wellbeing service', 'Block A, ground floor', 'Mon–Fri 9:00–16:00', 'not an email', null]);
 check('service email is checked', r.error?.includes('invalid_input'), r.error);
-r = await user('psych_1', serviceSql, ['Wellbeing service', 'Block A, ground floor', 'Mon–Fri 9:00–16:00', 'Ecoute@ISI.utm.tn', '+216 71 000 000', false]);
+r = await user('psych_1', serviceSql, ['Wellbeing service', 'Block A, ground floor', 'Mon–Fri 9:00–16:00', 'Ecoute@ISI.utm.tn', '+216 71 000 000']);
 check('psychologists set the service details', value(r, 's')?.service?.email === 'ecoute@isi.utm.tn', r.error);
 r = await user('student_1', 'select my_health_sharing() as s');
 check('students see them', value(r, 's')?.service?.place === 'Block A, ground floor', JSON.stringify(value(r, 's')?.service));
 
-// ── Optional anonymous campus trends (groups of 20 or more, never individuals) ─
-r = await user('admin_1', 'select campus_wellbeing() as w');
-check('admins get nothing while the care team keeps trends off', value(r, 'w')?.enabled === false && value(r, 'w')?.weeks?.length === 0, JSON.stringify(r));
-r = await user('psych_1', serviceSql, ['Wellbeing service', 'Block A, ground floor', 'Mon–Fri 9:00–16:00', 'ecoute@isi.utm.tn', null, true]);
-check('the care team can turn anonymous trends on', value(r, 's')?.share_aggregates === true, r.error);
-for (let i = 0; i < 20; i++) {
-  await db.query("insert into user_profiles (id, university_id, role, email) values ($1, $2, 'student', $3)", [`agg_${i}`, ISI, `agg${i}@isi.utm.tn`]);
+// ── No campus trends: admins never see health numbers, not even anonymous ones ─
+// The owner said no on 2026-11-28 (migration 20261202000100_no_campus_trends.sql).
+for (const who of ['admin_1', 'owner_1', 'psych_1']) {
+  r = await user(who, 'select campus_wellbeing() as w');
+  check(`${who.replace('_1', '')}: there is no campus-trends function to call`, /does not exist/.test(r.error ?? ''), r.error);
 }
-const twoWeeksAgo = "date_trunc('week', current_date::timestamp)::date - 14";
-for (let i = 0; i < 19; i++) {
-  await db.query(`insert into health_checkins (user_id, day, mood, sleep, stress) values ($1, ${twoWeeksAgo}, 3, 3, 3)`, [`agg_${i}`]);
-  await db.query('insert into health_checkins (user_id, day, mood, sleep, stress) values ($1, current_date, 3, 3, 3) on conflict do nothing', [`agg_${i}`]);
+r = await db.query("select count(*)::int as n from information_schema.columns where table_schema = 'public' and table_name = 'care_settings' and column_name = 'share_aggregates'");
+check('the care team has no switch that would share trends', value(r, 'n') === 0, JSON.stringify(r.rows));
+r = await user('psych_1', 'select update_care_service($1, $2, $3, $4, $5, $6) as s', ['Wellbeing service', null, null, null, null, true]);
+check('the service details no longer take a trends switch', /does not exist/.test(r.error ?? ''), r.error);
+
+// Every function a signed-in person can call that reads a health table, directly or through
+// another function, refuses admins and the owner, given the ids of real cases, offers and
+// times. The list comes from the database catalog, so a function added later is swept too.
+const HEALTH_TABLES = ['health_checkins', 'health_consent', 'psych_flags', 'care_outreach', 'care_slots', 'care_events', 'burnout_thresholds', 'care_settings'];
+const { rows: functions } = await db.query(`
+  select p.proname as name, p.prosrc as src, coalesce(p.proargnames, '{}') as arg_names,
+         array(select format_type(t, null) from unnest(p.proargtypes) t) as arg_types,
+         n.nspname = 'public' and has_function_privilege('authenticated', p.oid, 'execute') as callable
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname in ('public', 'app')`);
+const readsHealth = new Set(functions.filter((f) => HEALTH_TABLES.some((table) => f.src.includes(table))).map((f) => f.name));
+for (let grew = true; grew; ) {
+  grew = false;
+  for (const f of functions) {
+    if (!readsHealth.has(f.name) && [...readsHealth].some((name) => f.src.includes(`${name}(`))) {
+      readsHealth.add(f.name);
+      grew = true;
+    }
+  }
 }
-r = await user('admin_1', 'select campus_wellbeing() as w');
-check('a week with 19 students shows nothing', value(r, 'w')?.weeks?.length === 0, JSON.stringify(value(r, 'w')));
-await db.query(`insert into health_checkins (user_id, day, mood, sleep, stress) values ('agg_19', ${twoWeeksAgo}, 5, 5, 1)`);
-await db.query("insert into health_checkins (user_id, day, mood, sleep, stress) values ('agg_19', current_date, 3, 3, 3) on conflict do nothing");
-r = await user('admin_1', 'select campus_wellbeing() as w');
-let weeks = value(r, 'w')?.weeks ?? [];
-check('a completed week with 20 students shows averages only', weeks.length === 1 && weeks[0].students === 20 && Number(weeks[0].mood) === 3.1, JSON.stringify(weeks));
-check('the current week never shows (no mid-week comparisons)', !weeks.some((w) => w.students > 20), JSON.stringify(weeks));
-r = await user('psych_1', 'select campus_wellbeing() as w');
-check('this view is for admins only', r.error?.includes('not_allowed'), r.error);
+const exposed = functions.filter((f) => f.callable && readsHealth.has(f.name));
+check('the sweep finds the health functions people can call', exposed.length >= 17, exposed.map((f) => f.name).join(', '));
+const ids = {
+  flag: value(await db.query('select id from psych_flags order by raised_at limit 1'), 'id'),
+  outreach: value(await db.query('select id from care_outreach order by created_at limit 1'), 'id'),
+  slot: value(await db.query('select id from care_slots limit 1'), 'id'),
+};
+check('the sweep has a real case, offer and time to try', Boolean(ids.flag && ids.outreach && ids.slot), JSON.stringify(ids));
+for (const f of exposed) {
+  const params = f.arg_types.map((type, i) => {
+    const name = f.arg_names[i] ?? '';
+    if (type !== 'uuid') return null;
+    return name.includes('outreach') ? ids.outreach : name.includes('slot') ? ids.slot : ids.flag;
+  });
+  const call = `select public.${f.name}(${f.arg_types.map((type, i) => `$${i + 1}::${type}`).join(', ')}) as x`;
+  for (const who of ['admin_1', 'owner_1']) {
+    r = await user(who, call, params);
+    check(`${who === 'admin_1' ? 'admins' : 'the owner'}: ${f.name}() gives nothing`, /not_allowed|_not_found/.test(r.error ?? ''), r.error ?? JSON.stringify(r.rows));
+  }
+}
+r = await db.query(`select count(*)::int as n from pg_views where schemaname = 'public' and definition ~ '${HEALTH_TABLES.join('|')}'`);
+check('no view reads a health table', value(r, 'n') === 0, JSON.stringify(r.rows));
 
 // ── Paused accounts ──────────────────────────────────────────────────────────
 await db.exec("update user_profiles set status = 'suspended' where id = 'psych_1'");

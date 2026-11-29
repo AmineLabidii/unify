@@ -1206,8 +1206,6 @@
       "hours": "Opening hours",
       "email": "Email",
       "phone": "Phone",
-      "aggregates": "Anonymous campus trends for the administration",
-      "aggregatesBody": "Weekly averages only, for weeks when at least 20 students checked in. Never anyone's own answers.",
       "save": "Save details",
       "saved": "Saved.",
       "errors": {

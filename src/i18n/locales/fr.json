@@ -1212,8 +1212,6 @@
       "hours": "Horaires d'ouverture",
       "email": "E-mail",
       "phone": "Téléphone",
-      "aggregates": "Tendances anonymes du campus pour l'administration",
-      "aggregatesBody": "Uniquement des moyennes par semaine, pour les semaines où au moins 20 étudiant·es ont fait le point. Jamais les réponses de quelqu'un.",
       "save": "Enregistrer",
       "saved": "Enregistré.",
       "errors": {

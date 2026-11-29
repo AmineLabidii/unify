@@ -99,7 +99,6 @@ export type CareSettings = {
   thresholds: Thresholds;
   thresholdsUpdatedBy: string | null;
   service: CareService;
-  shareAggregates: boolean;
 };
 
 export type NewSlot = { startsAt: string; minutes: number; mode: 'in_person' | 'online'; place: string | null };
@@ -233,7 +232,6 @@ function toSettings(r: Row): CareSettings {
       email: (service.email as string | null) ?? null,
       phone: (service.phone as string | null) ?? null,
     },
-    shareAggregates: Boolean(r.share_aggregates),
   };
 }
 
@@ -383,10 +381,10 @@ export function useUpdateThresholds() {
 
 export function useUpdateService() {
   const queryClient = useQueryClient();
-  return useMutation<CareSettings, CareError, { service: CareService; shareAggregates: boolean }>({
-    mutationFn: async ({ service, shareAggregates }) => {
+  return useMutation<CareSettings, CareError, { service: CareService }>({
+    mutationFn: async ({ service }) => {
       try {
-        if (preview) return await previewCare.updateService(service, shareAggregates);
+        if (preview) return await previewCare.updateService(service);
         return toSettings(
           await rpc<Row>('update_care_service', {
             p_name: service.name,
@@ -394,7 +392,6 @@ export function useUpdateService() {
             p_hours: service.hours,
             p_email: service.email,
             p_phone: service.phone,
-            p_share_aggregates: shareAggregates,
           }),
         );
       } catch (error) {

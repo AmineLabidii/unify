@@ -109,7 +109,7 @@ Health runs entirely in Postgres (migration `20261129000100_health_core.sql`, ap
 1. open **Rule** and adjust the values to how their service works;
 2. open **Settings → Service details** and fill in the service's name, place, hours and contact, which students see on "Need to talk?".
 
-Admins never see anything about health. If the care team turns on "Anonymous campus trends", admins can read weekly averages for weeks with at least 20 students (the `campus_wellbeing()` function; there is no admin screen for it yet).
+Admins and the owner never see anything about health, not even anonymous averages: no screen, no function, no table (`supabase/tests/health.test.mjs` calls every health function as an admin and as the owner and expects a refusal). The earlier optional campus-trends view is removed by `20261202000100_no_campus_trends.sql`.
 
 ## 10. News, Campus and Study (nothing to deploy)
 

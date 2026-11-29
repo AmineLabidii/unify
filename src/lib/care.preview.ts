@@ -183,7 +183,6 @@ let settings: CareSettings = {
     email: 'ecoute@preview.tn',
     phone: null,
   },
-  shareAggregates: false,
 };
 
 const find = (id: string) => {
@@ -323,10 +322,10 @@ export const previewCare = {
     return settings;
   },
 
-  async updateService(service: CareSettings['service'], shareAggregates: boolean): Promise<CareSettings> {
+  async updateService(service: CareSettings['service']): Promise<CareSettings> {
     await wait(380);
     if (service.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(service.email)) throw new Error('invalid_input');
-    settings = { ...settings, service, shareAggregates };
+    settings = { ...settings, service };
     return settings;
   },
 };
