@@ -9,10 +9,11 @@ Health is a short daily check-in that stays private by default. A university psy
 a student only if that student opted in and their own check-ins cross a threshold the
 psychologist set. Nothing ever diagnoses or labels anyone, and admins never see health data.
 
-> **Status:** milestones 1 to 4 are built and checked in the dev preview, and most of milestone 5
-> (accessibility, translations check, demo data, admin moderation, server-side two-step, build
-> profiles) is done. What's left needs real Clerk and Supabase keys, a phone, or the owner's
-> decision. See [docs/HANDOFF.md](docs/HANDOFF.md) → "Next steps".
+> **Status:** milestones 1 to 4 are built and checked in the dev preview, and milestone 5 is done
+> as far as a cloud session can take it: accessibility, translations, demo data, moderation,
+> server-side two-step, build profiles, an offline cache, the focus-timer notification, club-post
+> push notifications and lost-and-found photos. What's left needs real Clerk and Supabase keys, a
+> phone, or a native speaker. See [docs/HANDOFF.md](docs/HANDOFF.md) → "Next steps".
 
 ## What's inside
 
