@@ -5,6 +5,7 @@ import { RoleGate } from '@/components/auth/RoleGate';
 import { useLayout } from '@/components/layout/useLayout';
 import { AccountButton } from '@/components/navigation/AccountButton';
 import { AppTabBar, type TabMeta } from '@/components/navigation/TabBar';
+import { useClubPushes } from '@/lib/push';
 import { useTheme } from '@/theme/ThemeProvider';
 
 export default function StudentLayout() {
@@ -20,6 +21,8 @@ function StudentTabs() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { rail } = useLayout();
+  // Phones: keep this device's club-post notifications current and open a post when one is tapped.
+  useClubPushes();
 
   const meta: Record<string, TabMeta> = {
     home: { icon: 'home', label: t('tabs.home') },

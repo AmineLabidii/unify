@@ -641,7 +641,20 @@
     "account": "Account",
     "email": "Email",
     "role": "Role",
-    "university": "University"
+    "university": "University",
+    "notifications": {
+      "title": "Notifications",
+      "clubPosts": "Club posts",
+      "clubPostsBody": "A notification when a club you follow posts something new.",
+      "blocked": "Notifications for Unify are turned off in your phone's settings.",
+      "openSettings": "Open phone settings",
+      "webNote": "Notifications come with the Unify phone app.",
+      "unavailable": "This version of the app can't receive notifications.",
+      "errors": {
+        "network": "You're offline. Check your connection and try again.",
+        "unknown": "That didn't work. Try again in a moment."
+      }
+    }
   },
   "areas": {
     "admin": {

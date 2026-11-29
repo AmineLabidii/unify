@@ -4,6 +4,7 @@ import { Platform, View } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
+import { ClubPushSection } from '@/components/settings/ClubPushSection';
 import { Button } from '@/components/ui/Button';
 import { ListRow } from '@/components/ui/ListRow';
 import { Section } from '@/components/ui/Section';
@@ -62,6 +63,8 @@ export function SettingsScreen({ standalone = false, extra }: { standalone?: boo
           </Text>
         ) : null}
       </Section>
+
+      {profile.data?.role === 'student' ? <ClubPushSection /> : null}
 
       <Section title={t('settings.account')}>
         <Surface>

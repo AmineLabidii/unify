@@ -641,7 +641,20 @@
     "account": "Compte",
     "email": "E-mail",
     "role": "Rôle",
-    "university": "Université"
+    "university": "Université",
+    "notifications": {
+      "title": "Notifications",
+      "clubPosts": "Publications des clubs",
+      "clubPostsBody": "Une notification quand un club que tu suis publie quelque chose.",
+      "blocked": "Les notifications d'Unify sont désactivées dans les réglages de ton téléphone.",
+      "openSettings": "Ouvrir les réglages",
+      "webNote": "Les notifications arrivent avec l'application Unify pour téléphone.",
+      "unavailable": "Cette version de l'application ne peut pas recevoir de notifications.",
+      "errors": {
+        "network": "Tu es hors ligne. Vérifie ta connexion et réessaie.",
+        "unknown": "Ça n'a pas marché. Réessaie dans un instant."
+      }
+    }
   },
   "areas": {
     "admin": {

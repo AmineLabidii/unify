@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { useFollow, type Club } from '@/lib/announcements';
 import { useSession } from '@/lib/auth';
+import { offerClubPushAfterFollow } from '@/lib/push';
 
 /** Follow or unfollow a club. Following puts its events first on Home and in "Following". */
 export function FollowButton({ club, fullWidth = false }: { club: Pick<Club, 'id' | 'name' | 'following'>; fullWidth?: boolean }) {
@@ -18,7 +19,13 @@ export function FollowButton({ club, fullWidth = false }: { club: Pick<Club, 'id
       fullWidth={fullWidth}
       loading={follow.isPending}
       accessibilityHint={club.following ? t('announcements.unfollow', { club: club.name }) : t('announcements.followClub', { club: club.name })}
-      onPress={() => follow.mutate({ clubId: club.id, follow: !club.following, userId })}
+      onPress={() =>
+        follow.mutate(
+          { clubId: club.id, follow: !club.following, userId },
+          // The first follow is when notifications start to matter: phones ask then, not at launch.
+          { onSuccess: (_, { follow: followed }) => (followed ? offerClubPushAfterFollow() : undefined) },
+        )
+      }
     />
   );
 }

@@ -129,6 +129,20 @@ These run on the migrations from step 4 (`20261130000100_announcements.sql`, `�
 
 To start over, or to take the demo out, run `supabase/seed/remove-demo.sql`. It removes everything seeded, including follows, group memberships and messages that real accounts made with seeded ones. The demo university stays only if real accounts have joined it.
 
+## 12. Push notifications for club posts (optional)
+
+Students who follow a club get a notification when it posts, on phones only. The app asks for permission the first time a student follows a club, and each student can switch it off in Settings → Notifications. The notification carries the club's name and the post's title, nothing else. Expo Go on Android can't receive remote pushes (SDK 53 and later), so test on a `preview` build: `npx eas-cli login`, `npx eas-cli init`, then `npx eas-cli build --profile preview` (an installable APK; no development client needed).
+
+1. **The database** is ready once the migrations from step 4 ran (`20261203000100_club_push.sql`).
+2. **The EAS project:** `npx eas-cli init` writes `extra.eas.projectId` into `app.json`. The app needs it to get a push token.
+3. **Android (FCM):** in the Firebase console, create a project, add an Android app with the package `org.unify.app`, download `google-services.json` into the repo root and add `"googleServicesFile": "./google-services.json"` under `android` in `app.json`. Then upload the FCM V1 service-account key to EAS: `npx eas-cli credentials` → Android → production → Google Service Account → FCM V1.
+4. **iOS (APNs):** `npx eas-cli credentials` → iOS → Push Notifications: let EAS create the key (needs the Apple Developer account).
+5. **The Edge Function:** `npx supabase functions deploy notify-club-post --no-verify-jwt`, then `npx supabase secrets set PUSH_WEBHOOK_SECRET=<a long random string>`. Keep that string in your own notes or `.env`; never paste it into chat. If you turned on "Enhanced push security" at expo.dev, also set `EXPO_ACCESS_TOKEN`.
+6. **The webhook:** Supabase → Database → Webhooks → Create a new hook: table `public.announcements`, event **Insert**, type **Supabase Edge Functions**, function `notify-club-post`, method POST, and add the HTTP header `x-unify-webhook-secret` with the same string as in step 5.
+7. **Try it:** on a phone with a preview build, sign in as a student, follow a club and allow notifications; then post as that club. The function's logs (Supabase → Edge Functions → notify-club-post) show how many phones it sent to.
+
+Each post is sent once, only to active students at the post's university who follow the club, and only within a day of posting. Phones that Expo reports as no longer registered are forgotten. Signing out unlinks the phone.
+
 ## Troubleshooting
 
 | You see | Fix |

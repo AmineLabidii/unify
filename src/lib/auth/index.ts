@@ -17,6 +17,7 @@ export const useEmailSignUp = impl.useEmailSignUp;
 export const useInvitationAcceptance = impl.useInvitationAcceptance;
 export const useTwoStep = impl.useTwoStep;
 
+export { beforeSignOut } from './hooks';
 export { getAccessToken } from './token';
 export { authErrorText, emailDomain, validateEmail } from './errors';
 export type {

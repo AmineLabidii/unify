@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 import { env } from '@/lib/env';
 
 import { authError, toAuthError } from './errors';
+import { runBeforeSignOut } from './hooks';
 import { setAccessTokenGetter } from './token';
 import type {
   AuthResult,
@@ -57,6 +58,7 @@ export function useSession(): Session {
 
   return useMemo<Session>(() => {
     const out = async () => {
+      await runBeforeSignOut();
       await signOut();
     };
     if (!isLoaded) return { status: 'loading', signOut: out };
