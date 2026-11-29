@@ -16,6 +16,7 @@ import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { OfflineFrame } from '@/components/system/OfflineBanner';
 import { PreviewFrame } from '@/components/system/PreviewBanner';
 import { SetupScreen } from '@/components/system/SetupScreen';
 import { LanguageProvider, useLanguage } from '@/i18n/LanguageProvider';
@@ -81,10 +82,14 @@ function App() {
         <Navigation>
           {env.previewRole ? (
             <PreviewFrame>
-              <Stack screenOptions={{ headerShown: false }} />
+              <OfflineFrame>
+                <Stack screenOptions={{ headerShown: false }} />
+              </OfflineFrame>
             </PreviewFrame>
           ) : (
-            <Stack screenOptions={{ headerShown: false }} />
+            <OfflineFrame>
+              <Stack screenOptions={{ headerShown: false }} />
+            </OfflineFrame>
           )}
         </Navigation>
       </QueryProvider>

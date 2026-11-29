@@ -1,6 +1,8 @@
 import { ClerkProvider, useAuth, useSignIn, useSignUp, useUser } from '@clerk/expo';
+import { resourceCache } from '@clerk/expo/resource-cache';
 import { tokenCache } from '@clerk/expo/token-cache';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Platform } from 'react-native';
 
 import { env } from '@/lib/env';
 
@@ -24,7 +26,13 @@ import type {
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   return (
-    <ClerkProvider publishableKey={env.clerkPublishableKey} tokenCache={tokenCache}>
+    <ClerkProvider
+      publishableKey={env.clerkPublishableKey}
+      tokenCache={tokenCache}
+      // Phones keep Clerk's last session and settings, so the app knows who is signed in while
+      // offline and can open what the device saved. (It stores through SecureStore: not on the web.)
+      __experimental_resourceCache={Platform.OS === 'web' ? undefined : resourceCache}
+    >
       <TokenBridge />
       {children}
     </ClerkProvider>

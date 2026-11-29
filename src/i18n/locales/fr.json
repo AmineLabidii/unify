@@ -13,6 +13,7 @@
     "settings": "Réglages",
     "signOut": "Se déconnecter",
     "previewBanner": "Mode aperçu. Aucun serveur n'est connecté.",
+    "offline": "Tu es hors ligne. Ce que tu vois peut dater un peu.",
     "labelValue": "{{label}} : {{value}}",
     "listSeparator": ", "
   },

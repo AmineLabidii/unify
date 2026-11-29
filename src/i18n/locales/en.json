@@ -13,6 +13,7 @@
     "settings": "Settings",
     "signOut": "Sign out",
     "previewBanner": "Preview mode. No backend is connected.",
+    "offline": "You're offline. What you see may be a little old.",
     "labelValue": "{{label}}: {{value}}",
     "listSeparator": ", "
   },

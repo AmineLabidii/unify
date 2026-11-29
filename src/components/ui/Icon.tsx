@@ -92,6 +92,7 @@ import { UsersThreeIcon } from 'phosphor-react-native/src/icons/UsersThree';
 import { VideoCameraIcon } from 'phosphor-react-native/src/icons/VideoCamera';
 import { WarningCircleIcon } from 'phosphor-react-native/src/icons/WarningCircle';
 import { WavesIcon } from 'phosphor-react-native/src/icons/Waves';
+import { WifiSlashIcon } from 'phosphor-react-native/src/icons/WifiSlash';
 import { WindIcon } from 'phosphor-react-native/src/icons/Wind';
 import { WrenchIcon } from 'phosphor-react-native/src/icons/Wrench';
 import { XIcon } from 'phosphor-react-native/src/icons/X';
@@ -173,6 +174,7 @@ const glyphs = {
   trash: TrashIcon,
   video: VideoCameraIcon,
   waves: WavesIcon,
+  offline: WifiSlashIcon,
   wind: WindIcon,
   trophy: TrophyIcon,
   code: CodeIcon,

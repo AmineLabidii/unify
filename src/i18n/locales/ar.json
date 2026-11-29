@@ -13,6 +13,7 @@
     "settings": "الإعدادات",
     "signOut": "تسجيل الخروج",
     "previewBanner": "وضع المعاينة. لا يوجد خادم متصل.",
+    "offline": "أنت غير متصل. قد يكون ما تراه قديمًا بعض الشيء.",
     "labelValue": "{{label}}: {{value}}",
     "listSeparator": "، "
   },
