@@ -1,21 +1,13 @@
 // Creates the owner's invitation: the root account that approves each university's first
-// administration account. Run once, on a trusted machine (uses the service-role key):
-//   OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=isi npm run owner:invite
+// administration account. Run once, on a trusted machine (uses the secret key):
+//   OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=insat npm run owner:invite
 // Then sign up in the app with that email; the account becomes the owner.
-import { createClient } from '@supabase/supabase-js';
+import { explain, requireSettings, serviceClient } from './lib/service-client.mjs';
 
 const env = process.env;
-const missing = ['EXPO_PUBLIC_SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'OWNER_EMAIL', 'UNIVERSITY_SLUG'].filter(
-  (name) => !env[name],
-);
-if (missing.length) {
-  console.error(`Missing: ${missing.join(', ')} (put them in .env or pass them on the command line)`);
-  process.exit(1);
-}
+requireSettings(['EXPO_PUBLIC_SUPABASE_URL', 'OWNER_EMAIL', 'UNIVERSITY_SLUG']);
 
-const db = createClient(env.EXPO_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
-  auth: { persistSession: false },
-});
+const db = serviceClient();
 const email = env.OWNER_EMAIL.trim().toLowerCase();
 
 const { data: university, error: uniError } = await db
@@ -24,7 +16,11 @@ const { data: university, error: uniError } = await db
   .eq('slug', env.UNIVERSITY_SLUG)
   .single();
 if (uniError || !university) {
-  console.error(`No university with slug "${env.UNIVERSITY_SLUG}". Run npm run db:seed first.`);
+  console.error(
+    uniError && uniError.code !== 'PGRST116'
+      ? `Could not read the universities: ${explain(uniError)}`
+      : `No university with slug "${env.UNIVERSITY_SLUG}". Run npm run db:seed first.`,
+  );
   process.exit(1);
 }
 
@@ -34,7 +30,7 @@ const { data: invitation, error } = await db
   .select('id')
   .single();
 if (error) {
-  console.error('Could not create the invitation:', error.message);
+  console.error('Could not create the invitation:', explain(error));
   process.exit(1);
 }
 

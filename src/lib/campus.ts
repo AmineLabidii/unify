@@ -209,8 +209,9 @@ export function useSetLostPhoto() {
 }
 
 /**
- * Takes a post's photo down: the poster, or an admin with a reason (audited). The photo stops
- * being readable as soon as the post no longer points at it; then the file is deleted.
+ * Takes a post's photo down: the poster, or an admin with a reason (audited). Other students lose
+ * the photo as soon as the post no longer points at it; then the file is deleted (the poster and
+ * the university's admins can still read the post's files, which Storage needs to delete them).
  */
 export function useRemoveLostPhoto() {
   const invalidate = useCampusInvalidate();
@@ -261,13 +262,13 @@ export function useRemoveLostItem() {
       try {
         if (preview) return await previewCampus.remove(id);
         if (!supabase) throw new CampusError('unknown');
-        // The poster may delete their files only while the post exists, so the photo goes first.
+        // The poster can reach their files only while the post exists, so the photo goes first.
         if (mine && photoPath) await supabase.storage.from(PHOTOS).remove([photoPath]);
         const { error } = mine
           ? await supabase.from('lost_items').delete().eq('id', id)
           : await supabase.rpc('remove_lost_item', { p_id: id, p_reason: reason });
         if (error) throw error;
-        // Admins may delete files at their university at any time.
+        // Admins can read, so delete, lost-and-found files at their university at any time.
         if (!mine && photoPath) await supabase.storage.from(PHOTOS).remove([photoPath]);
       } catch (error) {
         throw toCampusError(error);

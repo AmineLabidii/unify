@@ -174,13 +174,21 @@ export function useDeleteFolder() {
           if (error) throw error;
           return;
         }
-        // An admin removing a shared folder: note its files, remove the folder (checked and
-        // audited by the database), then delete the files, which nobody can open any more.
-        const { data: files } = await db().from('resources').select('storage_path').eq('folder_id', id);
+        // An admin removing a shared folder: delete its files first, while Storage can still find
+        // them through the folder (once the folder is gone nobody can read them, so nobody could
+        // delete them), then remove the folder, which the database checks and audits.
+        const { data: files, error: listError } = await db()
+          .from('resources')
+          .select('storage_path')
+          .eq('folder_id', id);
+        if (listError) throw listError;
+        const stored = (files ?? []).map((f) => f.storage_path as string);
+        if (stored.length) {
+          const { error: removeError } = await db().storage.from('resources').remove(stored);
+          if (removeError) throw removeError;
+        }
         const { error } = await db().rpc('remove_resource_folder', { p_id: id, p_reason: reason });
         if (error) throw error;
-        const stored = (files ?? []).map((f) => f.storage_path as string);
-        if (stored.length) await db().storage.from('resources').remove(stored);
       }),
     onSuccess: invalidate,
   });

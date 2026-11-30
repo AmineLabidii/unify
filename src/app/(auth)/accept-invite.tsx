@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
-import { authErrorText, useInvitationAcceptance } from '@/lib/auth';
+import { authErrorText, PASSWORD_MIN_LENGTH, useInvitationAcceptance } from '@/lib/auth';
 
 /**
  * Where the invitation email lands (club, administration and psychologist accounts). The
@@ -26,7 +26,7 @@ export default function AcceptInvite() {
   const [error, setError] = useState<string | null>(null);
 
   async function finish() {
-    if (mode === 'sign-up' && password.length < 8) {
+    if (mode === 'sign-up' && password.length < PASSWORD_MIN_LENGTH) {
       setError(authErrorText(t, { code: 'password_short' }));
       return;
     }

@@ -10,7 +10,7 @@ import { Notice } from '@/components/ui/Notice';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { TextLink } from '@/components/ui/TextLink';
-import { authErrorText, emailDomain, useEmailSignUp, validateEmail } from '@/lib/auth';
+import { authErrorText, emailDomain, PASSWORD_MIN_LENGTH, useEmailSignUp, validateEmail } from '@/lib/auth';
 import { domainAllowed, useStudentDomains } from '@/lib/universities';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -35,7 +35,7 @@ export default function SignUp() {
       !emailIssue && allowed.length > 0 && !domainAllowed(emailDomain(email), allowed)
         ? 'domain_not_allowed'
         : null;
-    const passwordIssue = !password ? 'password_required' : password.length < 8 ? 'password_short' : null;
+    const passwordIssue = !password ? 'password_required' : password.length < PASSWORD_MIN_LENGTH ? 'password_short' : null;
 
     const next: Errors = {
       email:

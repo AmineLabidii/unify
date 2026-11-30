@@ -12,7 +12,9 @@ import { isRole, type Role } from './roles';
  */
 const clerkPublishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY ?? '';
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
+// Supabase's publishable key (sb_publishable_…) or, on older projects, the anon key. Either name works.
+const supabaseAnonKey =
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '';
 const rawPreviewRole = process.env.EXPO_PUBLIC_DEV_PREVIEW_ROLE ?? '';
 
 /**

@@ -32,6 +32,14 @@ export function authErrorText(t: TFunction, error: { code: string; message?: str
   return error.message ?? t('auth.errors.unknown');
 }
 
+/**
+ * The shortest password Clerk accepts, as set in the Clerk dashboard (User & authentication →
+ * Password). New Clerk apps ask for 15 characters, NIST's minimum for a password used on its own.
+ * If you change it there, change it here and in auth.newPasswordHint, auth.errors.password_short
+ * and auth.errors.form_password_length_too_short (en, fr, ar).
+ */
+export const PASSWORD_MIN_LENGTH = 15;
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Client-side checks, so people get instant feedback before a network round trip. */

@@ -19,7 +19,7 @@ export const useTwoStep = impl.useTwoStep;
 
 export { beforeSignOut } from './hooks';
 export { getAccessToken } from './token';
-export { authErrorText, emailDomain, validateEmail } from './errors';
+export { authErrorText, emailDomain, PASSWORD_MIN_LENGTH, validateEmail } from './errors';
 export type {
   AuthResult,
   EmailSignUp,
