@@ -115,6 +115,7 @@ python3 scripts/a11y-scan.py <role> [en|fr|ar]   # axe-core on every screen of a
 npm run icons            # regenerates app icons from the mark
 npm run sounds           # regenerates the focus-timer sounds in assets/sounds/
 npm run db:seed          # adds a university + email domains from .env (service-role key)
+npm run db:bundle        # all migrations in one file for the Supabase SQL editor (SETUP step 4)
 npm run export:web       # static web build in dist/ (any static host, with SPA fallback)
 ```
 

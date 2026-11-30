@@ -5,15 +5,18 @@ Copy `.env.example` to `.env` as you go. Never commit `.env`.
 
 ## 1. Clerk: create the application
 
-1. In the Clerk dashboard, create an application. Sign-in options: **Email** with **Password**. Turn off phone, username and social logins for now.
-2. **User & authentication → Email**: require **email verification at sign-up**, with the **email verification code** method (the app's verify screen expects a 6-digit code).
-3. Copy the **Publishable key** into `.env` as `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`.
-4. Copy the **Secret key** into `.env` as `CLERK_SECRET_KEY`. It's only used by server code (milestone 2 Edge Functions) and never ships in the app.
+Dashboard names below are from Clerk's dashboard as of November 2026.
+
+1. In the Clerk dashboard, create an application with **Email** and **Password**. Turn off phone, username and social logins for now.
+2. **User & authentication → Email**: keep **Sign-up with email**, **Verify at sign-up** and the **Email verification code** method on (the app's verify screen expects a 6-digit code).
+3. **User & authentication → Password**: keep it on. New Clerk apps require **15 characters** (NIST's minimum for a password used on its own) and refuse breached passwords. The app checks the same number before it asks Clerk (`PASSWORD_MIN_LENGTH` in `src/lib/auth/errors.ts`); if you change one, change the other, and the `auth.newPasswordHint` and `auth.errors.password_short` strings.
+4. **User & authentication → Multi-factor**: turn on **Authenticator application** and **Backup codes**, and save. Admins and the owner must set up two-step sign-in before their console opens. Leave **Require multi-factor authentication** off: it would force it on students too. Clerk marks both options **Pro**: free on a development instance, part of a paid plan on a production one.
+5. **Developer → API keys**: copy the **Publishable key** into `.env` as `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`, and the **Secret key** (named "default") as `CLERK_SECRET_KEY`. The secret key is only used by the invitation Edge Function and never ships in the app. Note the **Frontend API URL** on the same page (like `https://your-app.clerk.accounts.dev`); step 3 needs it.
 
 ## 2. Clerk: connect it to Supabase
 
-1. **Integrations → Supabase**: activate it. Clerk's session tokens then carry `"role": "authenticated"`, which Supabase needs. Note the **Clerk domain** it shows (like `your-app.clerk.accounts.dev`).
-2. **Sessions → Customize session token**: add the email claim. The database uses it to check the university domain on first sign-in:
+1. **Developer → Integrations → Supabase**: switch it on. Clerk's session tokens then carry `"role": "authenticated"`, which Supabase needs.
+2. **Developer → Sessions → Customize session token**: put this in **Claims** and save. The database uses it to check the university domain on first sign-in:
 
    ```json
    {
@@ -23,25 +26,26 @@ Copy `.env.example` to `.env` as you go. Never commit `.env`.
 
    Without it, the app says "The sign-in token has no email".
 
-## 3. Supabase: trust Clerk
+## 3. Supabase: create the project and trust Clerk
 
-1. Create a Supabase project (pick the region closest to Tunisia, e.g. Frankfurt).
-2. **Authentication → Sign In / Providers → Third-party auth → Add provider → Clerk**, and paste the Clerk domain from step 2.
-3. Clerk is the only identity provider, so **turn off Supabase Auth's own sign-ups** (disable the Email provider), and no second door exists.
-4. **Project Settings → API**: copy the **Project URL** to `EXPO_PUBLIC_SUPABASE_URL` and the **anon** key (or the newer **publishable** key) to `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Copy the **service_role** key to `SUPABASE_SERVICE_ROLE_KEY` (scripts only, never the app).
+1. Create a Supabase project, in Europe (the closest region to Tunisia). Keep **Enable Data API** on and **Enable RLS on new tables automatically** on. **Grant API access to new tables automatically** can stay off: the migrations grant exactly what each table needs (`20261205000100_explicit_grants.sql`). Leave GitHub unconnected, or keep its **Deploy to production** off, so migrations don't run twice.
+2. **Authentication → Sign In / Providers → Third-Party Auth → Add provider → Clerk**, paste the Frontend API URL from step 1.5 and create the connection.
+3. Clerk is the only identity provider, so close Supabase Auth's own door: **Authentication → Sign In / Providers → Supabase Auth → Allow new users to sign up: off**, then save.
+4. **Project Settings → API Keys**: copy the **Project URL** to `EXPO_PUBLIC_SUPABASE_URL` and the **Publishable key** (`sb_publishable_…`) to `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Copy the **Secret key** (`sb_secret_…`) to `SUPABASE_SERVICE_ROLE_KEY`: it's for the seed scripts only, never the app, and never a chat. (Older projects have the legacy `anon` and `service_role` keys instead; both work, but Supabase retires them in 2027.)
 
 ## 4. Supabase: create the tables
 
 Pick one:
 
-- **SQL editor (simplest):** open each file in `supabase/migrations/` in name order, paste it into the SQL editor and run it.
+- **SQL editor (no tools needed):** run `npm run db:bundle`, open `supabase/.temp/migrations.sql`, paste all of it into **SQL editor → New query** and run it once. It's one transaction, so it applies everything or nothing, and it records each migration the way the Supabase CLI does. If the editor warns about destructive operations and a table without RLS, choose **Run and enable RLS** (the table it means is the CLI's migration history). For later migrations: `npm run db:bundle -- --from <first new version>`.
 - **Supabase CLI:**
   ```bash
   npx supabase login
-  npx supabase init            # keeps the existing supabase/migrations folder
-  npx supabase link --project-ref <your-project-ref>
+  npx supabase link --project-ref <your-project-ref>   # asks for the database password
   npx supabase db push
   ```
+
+Then check **Storage**: the buckets `resources` and `lost-photos` should exist.
 
 ## 5. Add your university
 
@@ -152,6 +156,9 @@ Each post is sent once, only to active students at the post's university who fol
 | "The database didn't accept the sign-in token" | Step 3.2 (Clerk as third-party auth in Supabase) or step 2.1 (Supabase integration in Clerk) is missing. |
 | "The sign-in token has no email" | Step 2.2: add the `email` claim. Then sign out and back in. |
 | "The database tables aren't there yet" | Step 4. |
+| "permission denied for table …" (in the app or from `npm run db:seed`) | The grants are missing: apply every migration, including `20261205000100_explicit_grants.sql` (step 4). |
+| A lost-and-found photo won't upload ("new row violates row-level security policy for table objects") | Apply `20261205000200_storage_read_rules.sql` (step 4). |
+| The app still shows "Preview mode" | `EXPO_PUBLIC_DEV_PREVIEW_ROLE` in `.env` must be empty. Restart `npm start`. |
 | "This email isn't on the list" | The domain isn't seeded (step 5), or it's a typo. |
 | Approving works but "the email function isn't set up yet" | Step 7. Meanwhile the person can sign up with the invited email. |
 | An administration application says "Use your official staff address" | Add the university's staff domain: `insert into university_domains (domain, university_id, kind) values ('staff.example.tn', '<university id>', 'staff');` |
