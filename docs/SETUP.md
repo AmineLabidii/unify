@@ -71,28 +71,35 @@ Create an account with an allowlisted email, enter the code from the email, and 
 
 ## 7. Invitation emails (club, administration and psychologist accounts)
 
-Approving an application creates an invitation. To have Clerk email it, deploy the small
-server function that holds your Clerk secret key:
+Approving an application, or inviting a psychologist, creates an invitation. Clerk then emails a
+link that opens the app's `/accept-invite` page, where the person sets a password and gets their
+account type. **The link is the only way in for these accounts:** the sign-up form takes student
+addresses only, and club, staff and psychologist addresses aren't student addresses. So deploy the
+small server function that holds your Clerk secret key (no Docker needed):
 
 ```bash
 npx supabase login
-npx supabase link --project-ref <your-project-ref>
-npx supabase functions deploy send-invitation --no-verify-jwt
-npx supabase secrets set CLERK_SECRET_KEY=sk_... APP_URL=https://<where the web app is hosted>
+npx supabase functions deploy send-invitation --no-verify-jwt --project-ref <your-project-ref>
+npx supabase secrets set --project-ref <your-project-ref> APP_URL=http://localhost:8081 \
+  CLERK_SECRET_KEY="$(grep '^CLERK_SECRET_KEY=' .env | cut -d= -f2-)"
 ```
 
-`--no-verify-jwt` is right here: the function forwards the admin's Clerk token to Postgres,
-which checks it on every query. Until the function is deployed, approved people can still
-sign up with the invited email address, and they get their account type automatically.
+`APP_URL` is where the links open: `http://localhost:8081` while you test with `npm run web`, and
+your hosted web app later (set it again then). `--no-verify-jwt` is right here: the function
+forwards the admin's Clerk token to Postgres, which checks it on every query.
 
-## 8. The first admin of a university (owner bootstrap)
+## 8. The owner account (it approves each university's first admin)
 
-The owner approves each university's first administration account. Create the owner's
-invitation once, then sign up with that email:
+The owner is the root account: it adds universities and approves each one's first
+administration account. With the app running (`npm run web`), run once:
 
 ```bash
-OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=isi npm run owner:invite
+OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=insat npm run owner:invite
 ```
+
+It saves the owner invitation and, because `CLERK_SECRET_KEY` is in `.env`, has Clerk email the
+owner an invitation link. Open the link on the computer running the app, set a password, then
+set up two-step sign-in when the console asks. Running the command again re-sends the email.
 
 ### Two-step sign-in, enforced by the database
 
