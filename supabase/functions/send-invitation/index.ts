@@ -10,6 +10,8 @@
 // (--no-verify-jwt because the token is a Clerk token; Postgres verifies it on every query.)
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
+import { publishableKey } from '../_shared/keys.mjs';
+
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -33,11 +35,14 @@ Deno.serve(async (request) => {
   const { invitationId } = await request.json().catch(() => ({}) as Record<string, unknown>);
   if (typeof invitationId !== 'string') return reply({ error: 'invalid_input' }, 400);
 
-  const db = createClient(
-    Deno.env.get('SUPABASE_URL') ?? '',
-    Deno.env.get('SUPABASE_ANON_KEY') ?? Deno.env.get('SUPABASE_PUBLISHABLE_KEY') ?? '',
-    { global: { headers: { Authorization: authorization } }, auth: { persistSession: false } },
-  );
+  // The publishable key (or the legacy anon key) plus the admin's own token: Postgres sees the
+  // admin, not the service role, so RLS and the RPC checks decide.
+  const key = publishableKey((name: string) => Deno.env.get(name));
+  if (!key) return reply({ error: 'function_unavailable' }, 500);
+  const db = createClient(Deno.env.get('SUPABASE_URL') ?? '', key, {
+    global: { headers: { Authorization: authorization } },
+    auth: { persistSession: false },
+  });
 
   const { data: invitation, error } = await db.rpc('invitation_for_sending', { p_id: invitationId });
   if (error) {

@@ -14,6 +14,7 @@
 // Functions" → notify-club-post, with the HTTP header x-unify-webhook-secret: <the same string>.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
+import { fromWebhook, secretKey } from '../_shared/keys.mjs';
 import { buildMessages, inBatches, newClubPost, unregisteredTokens } from './messages.mjs';
 
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
@@ -25,13 +26,12 @@ function reply(body: unknown, status = 200): Response {
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return reply({ error: 'method_not_allowed' }, 405);
 
-  // Only the webhook may call this: by the shared secret, or the service key the webhook can add.
-  const secret = Deno.env.get('PUSH_WEBHOOK_SECRET');
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-  const trusted =
-    (secret && request.headers.get('x-unify-webhook-secret') === secret) ||
-    (serviceKey !== '' && request.headers.get('Authorization') === `Bearer ${serviceKey}`);
-  if (!trusted) return reply({ error: 'not_allowed' }, 401);
+  // Only the webhook may call this: with the shared secret, or with one of the project's secret
+  // keys (on `apikey`, or as a Bearer token when the dashboard adds the auth header).
+  const env = (name: string) => Deno.env.get(name);
+  if (!fromWebhook(request.headers, env)) return reply({ error: 'not_allowed' }, 401);
+  const serviceKey = secretKey(env);
+  if (!serviceKey) return reply({ error: 'function_unavailable' }, 500);
 
   const post = newClubPost(await request.json().catch(() => null));
   if (!post) return reply({ skipped: 'not_a_new_club_post' });
