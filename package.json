@@ -72,7 +72,8 @@
     "db:seed": "node --env-file-if-exists=.env scripts/seed-university.mjs",
     "db:bundle": "node scripts/bundle-migrations.mjs",
     "test:db": "node supabase/tests/run-all.mjs",
-    "owner:invite": "node --env-file-if-exists=.env scripts/invite-owner.mjs",
+    "owner:invite": "node --env-file-if-exists=.env scripts/invite.mjs --role owner",
+    "invite": "node --env-file-if-exists=.env scripts/invite.mjs",
     "sounds": "node scripts/generate-sounds.mjs",
     "check:i18n": "node scripts/check-i18n.mjs"
   },

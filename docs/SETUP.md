@@ -98,7 +98,8 @@ OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=insat npm run owner:invite
 ```
 
 It saves the owner invitation and, because `CLERK_SECRET_KEY` is in `.env`, has Clerk email the
-owner an invitation link. Open the link on the computer running the app, set a password, then
+owner an invitation link. (`npm run invite -- --role owner --email you@example.com --university insat` does the same;
+`npm run invite` also makes a university's first admin, a psychologist or a club account, see step 11.) Open the link on the computer running the app, set a password, then
 set up two-step sign-in when the console asks. Running the command again re-sends the email.
 
 ### Two-step sign-in, enforced by the database
@@ -137,7 +138,12 @@ These run on the migrations from step 4 (`20261130000100_announcements.sql`, `�
 
 1. In Supabase → SQL editor, paste `supabase/seed/demo.sql` and run it.
 2. Sign up to the demo university with any `@example.org` address (student). With a Clerk **development** instance, use test addresses like `amira+clerk_test@example.org`: Clerk sends no email and the code is always `424242`.
-3. For the staff side, invite yourself from the admin console with a `@staff.example.org` address (for example `care+clerk_test@staff.example.org` as a psychologist), or make the first admin with `npm run owner:invite` (step 8).
+3. For the staff side, use addresses that reach your own inbox (most email services deliver `you+anything@…` to you), because these accounts come in through an emailed link. With the app running:
+   ```bash
+   npm run invite -- --role psychologist --email you+psy@gmail.com  --university demo --name "Dr. Leila Ben Salah"
+   npm run invite -- --role club         --email you+club@gmail.com --university demo --club "Robotics Club"
+   ```
+   Open each link on the computer running the app and set a password. The psychologist sees Sami and Ines, who had a hard week; the club account posts as the Robotics Club. Admins and the owner can also invite and approve people from the console, at their own university.
 
 To start over, or to take the demo out, run `supabase/seed/remove-demo.sql`. It removes everything seeded, including follows, group memberships and messages that real accounts made with seeded ones. The demo university stays only if real accounts have joined it.
 
