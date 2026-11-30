@@ -958,7 +958,7 @@
       "not_allowed": "Tu n'as pas l'autorisation pour ça.",
       "already_decided": "Quelqu'un a déjà traité cette demande. Actualise pour la voir.",
       "note_required": "Écris une courte note. La personne la lira.",
-      "invitation_exists": "Cet e-mail a déjà une invitation en cours.",
+      "invitation_exists": "Cet e-mail a déjà une invitation en cours. La personne peut s’inscrire avec dès maintenant, ou retirez-la dans Personnes → Invitations puis approuvez de nouveau.",
       "email_has_account": "Cet e-mail a déjà un compte sur Unify.",
       "club_exists": "Un club porte déjà ce nom.",
       "invalid_input": "Vérifie l'adresse e-mail.",
