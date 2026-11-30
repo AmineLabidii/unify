@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cn } from '@/lib/cn';
+import { useTheme } from '@/theme/ThemeProvider';
 
 import { useLayout } from './useLayout';
 
@@ -23,6 +24,11 @@ type ScreenProps = {
   safeBottom?: boolean;
   /** Lift content above the keyboard (forms). */
   keyboard?: boolean;
+  /**
+   * Pull to refresh (iOS and Android): called when the page is pulled down, with the spinner
+   * shown until the promise settles. Pass the refetches of the screen's own lists.
+   */
+  onRefresh?: () => Promise<unknown>;
   className?: string;
 };
 
@@ -34,10 +40,23 @@ export function Screen({
   safeTop = true,
   safeBottom = false,
   keyboard = false,
+  onRefresh,
   className,
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
   const { gutter } = useLayout();
+  const { colors } = useTheme();
+  const [refreshing, setRefreshing] = useState(false);
+
+  const refresh = async () => {
+    if (!onRefresh) return;
+    setRefreshing(true);
+    try {
+      await onRefresh();
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const column = (
     <View
@@ -54,6 +73,17 @@ export function Screen({
       contentContainerStyle={{ paddingBottom: (safeBottom ? insets.bottom : 0) + 48 }}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
+      refreshControl={
+        onRefresh && Platform.OS !== 'web' ? (
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={refresh}
+            tintColor={colors['primary-text']}
+            colors={[colors.primary]}
+            progressBackgroundColor={colors.surface}
+          />
+        ) : undefined
+      }
     >
       {column}
     </ScrollView>

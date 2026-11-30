@@ -8,8 +8,8 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { PressableScale } from '@/components/ui/PressableScale';
-import { EmptyLine } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
@@ -23,15 +23,15 @@ export default function Chats() {
   const appointments = useCareAppointments();
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => appointments.refetch()}>
       <AreaHeader title={t('care.chats.title')} subtitle={t('care.chats.subtitle')} settingsHref="/care/settings" />
       <View className="mt-4 gap-5">
         {appointments.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : appointments.isError ? (
           <Notice tone="danger">{t('care.loadError')}</Notice>
         ) : appointments.data.length === 0 ? (
-          <EmptyLine icon="calendar">{t('care.chats.empty')}</EmptyLine>
+          <EmptyState icon="calendar">{t('care.chats.empty')}</EmptyState>
         ) : (
           <Surface>
             {appointments.data.map((a, i) => (
@@ -63,7 +63,7 @@ function ChatRow({ appointment: a, divider }: { appointment: Appointment; divide
       accessibilityRole="button"
       accessibilityHint={t('care.chats.openCase')}
       onPress={() => router.push({ pathname: '/care/people/[id]', params: { id: a.flagId } })}
-      className={divider ? 'flex-row items-start gap-3 border-b border-line p-4 active:bg-surface-2' : 'flex-row items-start gap-3 p-4 active:bg-surface-2'}
+      className={divider ? 'flex-row items-start gap-3 border-b border-line p-4 hover:bg-surface-2/60 active:bg-surface-2' : 'flex-row items-start gap-3 p-4 hover:bg-surface-2/60 active:bg-surface-2'}
     >
       <Avatar name={a.name} />
       <View className="flex-1 gap-1">

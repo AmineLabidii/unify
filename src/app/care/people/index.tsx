@@ -9,9 +9,9 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { PressableScale } from '@/components/ui/PressableScale';
-import { EmptyLine } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { flagTone } from '@/components/care/tones';
 import { Tag } from '@/components/ui/Tag';
@@ -29,7 +29,7 @@ export default function People() {
   const flags = useCareFlags(closed);
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => flags.refetch()}>
       <AreaHeader title={t('care.people.title')} subtitle={t('care.people.subtitle')} settingsHref="/care/settings" />
       <View className="mt-4 gap-5">
         <Segmented<'open' | 'closed'>
@@ -42,11 +42,11 @@ export default function People() {
           ]}
         />
         {flags.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : flags.isError ? (
           <Notice tone="danger">{t('care.loadError')}</Notice>
         ) : flags.data.length === 0 ? (
-          <EmptyLine icon="checkCircle">{closed ? t('care.people.emptyClosed') : t('care.people.emptyOpen')}</EmptyLine>
+          <EmptyState icon="checkCircle">{closed ? t('care.people.emptyClosed') : t('care.people.emptyOpen')}</EmptyState>
         ) : (
           <Surface>
             {flags.data.map((flag, i) => (
@@ -82,7 +82,7 @@ function CaseRow({ flag, divider }: { flag: CareFlagListItem; divider: boolean }
       scaleTo={0.99}
       accessibilityRole="button"
       onPress={() => router.push({ pathname: '/care/people/[id]', params: { id: flag.id } })}
-      className={divider ? 'flex-row items-start gap-3 border-b border-line p-4 active:bg-surface-2' : 'flex-row items-start gap-3 p-4 active:bg-surface-2'}
+      className={divider ? 'flex-row items-start gap-3 border-b border-line p-4 hover:bg-surface-2/60 active:bg-surface-2' : 'flex-row items-start gap-3 p-4 hover:bg-surface-2/60 active:bg-surface-2'}
     >
       <Avatar name={flag.name} />
       <View className="flex-1 gap-1.5">

@@ -8,9 +8,9 @@ import { Screen } from '@/components/layout/Screen';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { useSession } from '@/lib/auth';
 import { useLostItems, useLostPhotoUrls, useReports, type LostKind } from '@/lib/campus';
@@ -31,7 +31,7 @@ export default function Campus() {
   const reports = useReports();
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => Promise.all([items.refetch(), reports.refetch()])}>
       <ScreenHeader title={t('campus.title')} subtitle={t('campus.subtitle')} />
       <View className="mt-4 gap-5">
         <Segmented<Section>
@@ -59,13 +59,13 @@ export default function Campus() {
               </View>
             </View>
             {items.isPending ? (
-              <Spinner className="mt-4" />
+              <SkeletonList />
             ) : items.isError ? (
               <Notice tone="danger">{t('campus.loadError')}</Notice>
             ) : items.data.length === 0 ? (
-              <EmptyLine icon={kind === 'found' ? 'package' : 'search'}>
+              <EmptyState icon={kind === 'found' ? 'package' : 'search'}>
                 {kind === 'found' ? t('campus.lost.emptyFound') : t('campus.lost.emptyLost')}
-              </EmptyLine>
+              </EmptyState>
             ) : (
               <Surface>
                 {items.data.map((item, i) => (
@@ -86,11 +86,11 @@ export default function Campus() {
           <>
             <Button label={t('campus.report.new')} icon="plus" size="lg" fullWidth onPress={() => router.push('/campus/report/new')} />
             {reports.isPending ? (
-              <Spinner className="mt-4" />
+              <SkeletonList />
             ) : reports.isError ? (
               <Notice tone="danger">{t('campus.loadError')}</Notice>
             ) : reports.data.length === 0 ? (
-              <EmptyLine icon="wrench">{t('campus.report.empty')}</EmptyLine>
+              <EmptyState icon="wrench">{t('campus.report.empty')}</EmptyState>
             ) : (
               <Surface>
                 {reports.data.map((report, i) => (

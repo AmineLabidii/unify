@@ -130,7 +130,7 @@ function Choices({
               onPress={() => onChange(o.value)}
               className={cn(
                 'min-h-11 flex-row items-center gap-2 rounded-full border-[1.5px] px-3.5',
-                selected ? 'border-primary bg-primary-soft' : 'border-line bg-surface active:bg-surface-2',
+                selected ? 'border-primary bg-primary-soft' : 'border-line bg-surface hover:bg-surface-2/60 active:bg-surface-2',
               )}
             >
               <Icon name={o.icon} size={18} color={selected ? colors['on-primary-soft'] : colors['ink-2']} weight={selected ? 'fill' : 'regular'} />

@@ -326,7 +326,7 @@ function Chips<T extends string>({ label, value, options, word, onChange }: { la
             onPress={() => onChange(o)}
             className={cn(
               'min-h-11 items-center justify-center rounded-full border-[1.5px] px-3.5',
-              o === value ? 'border-primary bg-primary-soft' : 'border-line bg-surface active:bg-surface-2',
+              o === value ? 'border-primary bg-primary-soft' : 'border-line bg-surface hover:bg-surface-2/60 active:bg-surface-2',
             )}
           >
             <Text variant="label" tone={o === value ? 'on-primary-soft' : 'ink'}>

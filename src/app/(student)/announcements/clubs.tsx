@@ -6,8 +6,8 @@ import { FollowButton } from '@/components/posts/FollowButton';
 import { Screen } from '@/components/layout/Screen';
 import { Avatar } from '@/components/ui/Avatar';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useClubs } from '@/lib/announcements';
@@ -25,11 +25,11 @@ export default function Clubs() {
           {t('announcements.clubs.subtitle')}
         </Text>
         {clubs.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : clubs.isError ? (
           <Notice tone="danger">{t('announcements.loadError')}</Notice>
         ) : clubs.data.length === 0 ? (
-          <EmptyLine icon="users">{t('announcements.clubs.empty')}</EmptyLine>
+          <EmptyState icon="users">{t('announcements.clubs.empty')}</EmptyState>
         ) : (
           <Surface>
             {clubs.data.map((club, i) => (

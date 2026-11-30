@@ -231,7 +231,7 @@ Depth is soft and warm: offset shadows tinted with the palette's warm brown, nev
 - The bottom tab bar casts a faint upward shadow in light mode and gets a hairline in dark mode.
 
 ### Named Rules
-- **Never nest surfaces.** One raised panel per group. Empty states are text, not cards.
+- **Never nest surfaces.** One raised panel per group. Empty states are a sentence (under a small decorative tile cluster), not cards.
 - **Dark mode leans on lighter surfaces, not shadows.**
 
 ## Shapes
@@ -241,7 +241,7 @@ Generous, continuous corners (`borderCurve: continuous` on iOS): 12 px for small
 ## Components
 
 ### Buttons
-Primary (green fill, white label), secondary (soft green), outline (1.5 px outline border on surface), ghost (green text). 48 px tall, 56 px for main calls to action. They sink to 0.97 scale on a short spring when pressed (off under Reduce Motion) and darken. Loading keeps the label and adds a spinner.
+Primary (green fill, white label), secondary (soft green), outline (1.5 px outline border on surface), ghost (green text). 48 px tall, 56 px for main calls to action. They sink to 0.97 scale on a short spring when pressed (off under Reduce Motion) and darken. On the web, hover deepens the fill (primary) or tints the ground (outline, ghost). Loading keeps the label and adds a spinner. When a button's icon changes to confirm something (Copy → Copied), the new icon pops in on the press spring.
 
 ### Inputs / Fields
 The label is always visible above the field. 56 px tall, 1.5 px `outline` border. Focus turns the border green and adds a 3 px soft ring. Errors replace the hint with an icon and a sentence that says how to fix the problem. Passwords get a 48 px show/hide button. Every field supports autofill and paste.
@@ -250,9 +250,11 @@ The label is always visible above the field. 56 px tall, 1.5 px `outline` border
 - **Bottom bar:** five tabs with icon and label. The active tab gets a filled icon on a soft green pill that springs open, plus a semibold label. iOS and Android get a selection haptic.
 - **Side rail:** logo, five full-width rows (the active row is a white raised row with a filled green icon), and the account button pinned at the bottom.
 - The Announcements tab is labelled "News" on the narrow bar and "Announcements" on the rail. On the bar, screen readers hear "News, Announcements".
+- **Rows and options** (list rows, chips, choice rows) tint `surface-2` at 60% on hover (web) and fully when pressed.
+- **Pull to refresh** (iOS, Android) on the main lists: the five student tabs, the staff lists, the club studio and Chats. The spinner is leaf green.
 
 ### Segmented control
-A `surface-2` track with the selected option raised in white. Used for theme, language, the announcement streams, Campus and Study sections, and form choices. Exposed as a radio group. An option whose label won't fit on a phone gives a `shortLabel` (shown below 600 px); screen readers always hear the full label.
+A `surface-2` track with the selected option raised in white. Switching grows the new white thumb in (scale 0.92 → 1 with opacity, on the indicator spring) while the old one fades, so the change reads as one movement in either reading direction; Reduce Motion switches it at once. Unselected options tint on hover. Used for theme, language, the announcement streams, Campus and Study sections, and form choices. Exposed as a radio group. An option whose label won't fit on a phone gives a `shortLabel` (shown below 600 px); screen readers always hear the full label.
 
 ### Week strip (signature)
 The deep green band on Home and Health: a title, a caption, seven rounded tiles for Monday to Sunday, and one action (Check in, or Open Health). A day with a check-in becomes a framed tile glazed in its mood colour; a missed day stays translucent; days still to come are a thin outline on the band (numbers at full contrast); today is outlined until it is filled. The trends view grows the same tiles into a month mosaic.
@@ -264,7 +266,11 @@ Full screen, one question per screen, three tiny progress pills. Each answer is 
 The month (or week, or a case's four weeks) as rounded tiles: a day with a check-in is glazed in its mood colour with the date on it; a day without one is just its number. A legend of the five words sits underneath. Trends add three small line charts (mood, sleep, stress): hairline grid at 1, 3 and 5, a 2 px `primary` line that breaks where a day was missed, 8 px dots with a 2 px surface ring, the two end glyphs instead of axis words, and higher always meaning an easier day. Tap or hover finds the nearest day; a list view gives every value without the charts.
 
 ### Welcome mosaic (signature)
-Soft tiles on the green band. Five white tiles carry the five sections' icons, and the Health tile is the warm one. On wide screens it becomes a panel on the start side of every auth screen.
+Soft tiles on the green band. Five white tiles carry the five sections' icons, and the Health tile is the warm one. On wide screens it becomes a panel on the start side of every auth screen. The first time it appears in a session, the tiles settle into place along the diagonals from the top-left corner (each diagonal starts 45 ms after the one before, from 55% scale, on the gentle spring; about 0.8 s in all). This is the app's one orchestrated moment: it doesn't replay beside the next sign-in step, and Reduce Motion shows the finished mosaic.
+
+### Loading and empty states
+- **Loading** is a skeleton in the shape of what's coming: a list is rows with a 44 px tile and two bars on one raised panel; a page is a title bar, a short line and a paragraph of lines. Only the shapes breathe (opacity 1 to 0.5 over 900 ms; still at 0.75 under Reduce Motion). Screen readers hear one "Loading" progress indicator, not the shapes. Spinners remain only inside buttons and on the start-up splash.
+- **Empty lists** show a small cluster of mosaic tiles (26% corners; accent-soft, tint, surface-2 and primary-soft, with the list's icon in duotone on the green one) above one centred, balanced sentence that invites the next step. Decorative only, and it never mirrors. Sections inside a page (Home's lists, a club's posts) keep a single line of text.
 
 ### Posts and events
 A post row leads with a 44 px tile: the flag's icon for administration posts (Important is pomegranate with a warning sign, Opportunity leaf green with a sparkle, Deadline honey with an hourglass, Info sea blue), the category's icon for club posts. Then the title, the club or "Administration", and for events only the start time, so the row never wraps into a third line. Flags and categories are tags with a word as well as a colour. The post page puts the event's when, where and sign-up link in a framed block above the body. Hidden posts show their author why, in a notice.
@@ -296,3 +302,4 @@ Every delete starts as a red outline button (`danger`) and asks once in place be
 - Don't diagnose or label students anywhere in copy. Health language is gentle and descriptive. Say "harder days", never "bad", "at risk" or "flagged" to a student.
 - Don't use faces for moods.
 - Don't use `left` and `right` in layout. Use `start` and `end`.
+- Don't give an element with a `className` a style array. On the web the classes pile up (HANDOFF → Gotchas); write one object or `StyleSheet.flatten`. `npm run typecheck` checks it.

@@ -36,7 +36,7 @@ export function AuthScaffold({ children, hero = false, back = false }: AuthScaff
       accessibilityRole="button"
       accessibilityLabel={t('common.back')}
       onPress={() => (router.canGoBack() ? router.back() : router.replace('/welcome'))}
-      className="-ms-2 h-12 w-12 items-center justify-center rounded-full active:bg-surface-2"
+      className="-ms-2 h-12 w-12 items-center justify-center rounded-full hover:bg-surface-2/60 active:bg-surface-2"
     >
       <Icon name="back" size={24} color={colors.ink} />
     </Pressable>

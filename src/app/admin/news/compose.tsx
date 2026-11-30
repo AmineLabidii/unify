@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { PostComposer } from '@/components/posts/PostComposer';
 import { Screen } from '@/components/layout/Screen';
 import { usePost, useSavePost } from '@/lib/announcements';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 
 /** New administration news, or editing it (?id=…). */
 export default function AdminCompose() {
@@ -19,7 +19,7 @@ export default function AdminCompose() {
       {id ? <Stack.Screen options={{ title: t('posts.edit') }} /> : null}
       <View className="pt-4">
         {id && existing.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonDetail />
         ) : (
           <PostComposer
             stream="admin"

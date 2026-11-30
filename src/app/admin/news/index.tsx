@@ -8,9 +8,9 @@ import { PostRow } from '@/components/posts/PostRow';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useModerationFeed, type Stream } from '@/lib/announcements';
@@ -26,7 +26,7 @@ export default function AdminNews() {
   const isAdmin = profile.data?.role === 'admin';
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => feed.refetch()}>
       <AreaHeader
         title={t('admin.news.title')}
         subtitle={t('admin.news.subtitle', { university: profile.data?.university.name ?? '' })}
@@ -47,11 +47,11 @@ export default function AdminNews() {
           {t('admin.news.moderationHint')}
         </Text>
         {feed.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : feed.isError ? (
           <Notice tone="danger">{t('announcements.loadError')}</Notice>
         ) : feed.data.length === 0 ? (
-          <EmptyLine icon="announcements">{t('admin.news.empty')}</EmptyLine>
+          <EmptyState icon="announcements">{t('admin.news.empty')}</EmptyState>
         ) : (
           <Surface>
             {feed.data.map((post, i) => (

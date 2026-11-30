@@ -118,7 +118,17 @@ export default function Home() {
   );
 
   return (
-    <Screen>
+    <Screen
+      onRefresh={() =>
+        Promise.all([
+          checkins.refetch(),
+          sharing.refetch(),
+          importantPosts.refetch(),
+          upcomingPosts.refetch(),
+          myReports.refetch(),
+        ])
+      }
+    >
       <View className="flex-row items-center gap-4 pb-6 pt-6">
         <View className="flex-1 gap-1">
           <Text variant="title" accessibilityRole="header">

@@ -8,7 +8,7 @@ import { Screen } from '@/components/layout/Screen';
 import { Avatar } from '@/components/ui/Avatar';
 import { Notice } from '@/components/ui/Notice';
 import { EmptyLine, Section } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { useClubPosts, useClubs, type Post } from '@/lib/announcements';
@@ -30,7 +30,7 @@ export default function ClubPage() {
   if (clubs.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <Spinner className="mt-10" />
+        <SkeletonDetail />
       </Screen>
     );
   }

@@ -1,6 +1,14 @@
 import { useState, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
+import {
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputInstance,
+  type TextInputProps,
+} from 'react-native';
 
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { cn } from '@/lib/cn';
@@ -75,7 +83,8 @@ export function TextField({
             onBlur?.(event);
           }}
           className={multiline ? 'flex-1 px-4 py-3 text-ink' : 'h-full flex-1 px-4 text-ink'}
-          style={[
+          // One object, never an array: see scripts/check-styles.mjs.
+          style={StyleSheet.flatten([
             typeScale.body,
             multiline ? { minHeight: 104, textAlignVertical: 'top' } : null,
             language === 'ar' && { letterSpacing: 0 },
@@ -83,14 +92,14 @@ export function TextField({
             // pushes the show-password button off a 320 px screen.
             { textAlign: isRTL ? 'right' : 'left', minWidth: 0 },
             Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null,
-          ]}
+          ])}
         />
         {passwordToggle ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={hidden ? t('auth.showPassword') : t('auth.hidePassword')}
             onPress={() => setHidden((value) => !value)}
-            className="me-1 h-12 w-12 items-center justify-center rounded-sm active:bg-surface-2"
+            className="me-1 h-12 w-12 items-center justify-center rounded-sm hover:bg-surface-2/60 active:bg-surface-2"
           >
             <Icon name={hidden ? 'eye' : 'eyeOff'} size={22} color={colors['ink-2']} />
           </Pressable>

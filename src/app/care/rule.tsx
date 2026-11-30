@@ -8,7 +8,7 @@ import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 import { Stepper } from '@/components/ui/Stepper';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
@@ -37,7 +37,7 @@ export default function RuleScreen() {
   if (settings.isPending) {
     return (
       <Screen width="reading">
-        <Spinner className="mt-16" />
+        <SkeletonDetail />
       </Screen>
     );
   }

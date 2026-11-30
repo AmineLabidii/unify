@@ -42,7 +42,7 @@ export function FolderRow({ folder, mine, onPress, divider }: { folder: Folder; 
       scaleTo={0.99}
       accessibilityRole="button"
       onPress={onPress}
-      className={cn('flex-row items-center gap-3 p-4 active:bg-surface-2', divider && 'border-b border-line')}
+      className={cn('flex-row items-center gap-3 p-4 hover:bg-surface-2/60 active:bg-surface-2', divider && 'border-b border-line')}
     >
       <View className={cn('h-12 w-12 items-center justify-center rounded-md', folder.visibility === 'public' ? 'bg-primary-soft' : 'bg-surface-2')} style={{ borderCurve: 'continuous' }}>
         <Icon name={folder.visibility === 'public' ? 'folder' : 'lock'} size={24} color={folder.visibility === 'public' ? colors['on-primary-soft'] : colors['ink-2']} weight="duotone" />

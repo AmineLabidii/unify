@@ -8,9 +8,9 @@ import { Screen } from '@/components/layout/Screen';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { PressableScale } from '@/components/ui/PressableScale';
-import { EmptyLine } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { applicationKindTone, applicationStatusTone } from '@/components/admin/tones';
 import { Tag } from '@/components/ui/Tag';
@@ -31,7 +31,7 @@ export default function ApplicationsQueue() {
   const applications = useApplications(filter);
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => applications.refetch()}>
       <AreaHeader
         title={t('admin.applications.title')}
         subtitle={profile.data?.university.name}
@@ -48,13 +48,13 @@ export default function ApplicationsQueue() {
           ]}
         />
         {applications.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : applications.isError ? (
           <Notice tone="danger">{t('admin.errors.load')}</Notice>
         ) : applications.data.length === 0 ? (
-          <EmptyLine icon="checkCircle">
+          <EmptyState icon="checkCircle">
             {filter === 'open' ? t('admin.applications.emptyOpen') : t('admin.applications.emptyDecided')}
-          </EmptyLine>
+          </EmptyState>
         ) : (
           <Surface>
             {applications.data.map((application, index) => (
@@ -84,7 +84,7 @@ function ApplicationRow({ application, divider }: { application: Application; di
       accessibilityRole="button"
       onPress={() => router.push(`/admin/applications/${application.id}` as Href)}
       scaleTo={0.99}
-      className={cn('flex-row items-center gap-3 px-4 py-4 active:bg-surface-2', divider && 'border-b border-line')}
+      className={cn('flex-row items-center gap-3 px-4 py-4 hover:bg-surface-2/60 active:bg-surface-2', divider && 'border-b border-line')}
     >
       <View className="flex-1 gap-1.5">
         <Text variant="body-strong" numberOfLines={1}>

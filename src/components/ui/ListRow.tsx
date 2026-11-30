@@ -65,7 +65,7 @@ export function ListRow({
       accessibilityRole="button"
       accessibilityHint={accessibilityHint}
       onPress={onPress}
-      className="active:bg-surface-2"
+      className="hover:bg-surface-2/60 active:bg-surface-2"
     >
       {body}
     </Pressable>

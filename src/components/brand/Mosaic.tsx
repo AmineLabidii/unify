@@ -1,9 +1,16 @@
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import Svg, { Rect } from 'react-native-svg';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withSpring,
+} from 'react-native-reanimated';
 
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { useTheme } from '@/theme/ThemeProvider';
-import type { SchemeName } from '@/theme/tokens';
+import { motion, type SchemeName } from '@/theme/tokens';
 
 /**
  * The welcome mosaic: campus life as soft tiles on the deep green band. Five white tiles carry
@@ -29,11 +36,21 @@ const FILLS: Record<SchemeName, Record<string, string>> = {
   dark: { a: '#1F4A32', b: '#2A5C40', c: '#3E7E58', z: '#FF9D52', tile: '#E8F3EC', icon: '#1F6B41', warmIcon: '#2A1406' },
 };
 
-type Tile = { key: string; x: number; y: number; fill: string; icon?: IconName; warm: boolean };
+type Tile = { key: string; x: number; y: number; order: number; fill: string; icon?: IconName; warm: boolean };
+
+/**
+ * The tiles assemble once per app session. Wide screens show the mosaic beside every sign-in
+ * form, and replaying the moment on each step would turn it into a wait.
+ */
+let assembled = false;
 
 export function Mosaic({ width, compact = false }: { width: number; compact?: boolean }) {
   const { scheme } = useTheme();
   const fills = FILLS[scheme];
+  const [assemble] = useState(() => !assembled);
+  useEffect(() => {
+    assembled = true;
+  }, []);
   const pattern = compact ? COMPACT : PATTERN;
   const cols = pattern[0]?.length ?? 6;
   const rows = pattern.length;
@@ -52,6 +69,7 @@ export function Mosaic({ width, compact = false }: { width: number; compact?: bo
         key: `${row}-${col}`,
         x: col * (cell + gap),
         y: row * (cell + gap),
+        order: row + col,
         fill: warm ? fills.z : icon ? fills.tile : fills[ch],
         icon,
         warm,
@@ -60,44 +78,78 @@ export function Mosaic({ width, compact = false }: { width: number; compact?: bo
   });
 
   return (
-    // Positions are physical (they line up with the SVG), so the mosaic never mirrors.
+    // Positions are physical, so the mosaic never mirrors.
     <View style={{ width, height, direction: 'ltr' }} aria-hidden>
-      <Svg width={width} height={height}>
-        {tiles.map((tile) => (
-          <Rect
-            key={tile.key}
-            x={tile.x}
-            y={tile.y}
-            width={cell}
-            height={cell}
-            rx={radius}
-            fill={tile.fill}
-          />
-        ))}
-      </Svg>
-      {tiles
-        .filter((tile) => tile.icon)
-        .map((tile) => (
-          <View
-            key={`icon-${tile.key}`}
-            style={{
-              position: 'absolute',
-              left: tile.x,
-              top: tile.y,
-              width: cell,
-              height: cell,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Icon
-              name={tile.icon as IconName}
-              size={Math.round(cell * 0.46)}
-              weight={tile.warm ? 'fill' : 'duotone'}
-              color={tile.warm ? fills.warmIcon : fills.icon}
-            />
-          </View>
-        ))}
+      {tiles.map((tile) => (
+        <MosaicTile
+          key={tile.key}
+          tile={tile}
+          size={cell}
+          radius={radius}
+          fills={fills}
+          assemble={assemble}
+        />
+      ))}
     </View>
+  );
+}
+
+/**
+ * One tile. On first appearance the tiles settle into place from the top-left corner along the
+ * diagonals, on the gentle spring: the welcome screen's one orchestrated moment. Reduced Motion
+ * shows the finished mosaic at once.
+ */
+function MosaicTile({
+  tile,
+  size,
+  radius,
+  fills,
+  assemble,
+}: {
+  tile: Tile;
+  size: number;
+  radius: number;
+  fills: Record<string, string>;
+  assemble: boolean;
+}) {
+  const reduceMotion = useReducedMotion();
+  const still = reduceMotion || !assemble;
+  const progress = useSharedValue(still ? 1 : 0);
+  useEffect(() => {
+    if (still) return;
+    const delay = 80 + tile.order * 45;
+    progress.set(withDelay(delay, withSpring(1, motion.gentle)));
+  }, [still, progress, tile.order]);
+  const style = useAnimatedStyle(() => ({
+    opacity: Math.min(1, progress.get() * 1.6),
+    transform: [{ scale: 0.55 + 0.45 * progress.get() }],
+  }));
+  return (
+    <Animated.View
+      style={[
+        {
+          position: 'absolute',
+          left: tile.x,
+          top: tile.y,
+          width: size,
+          height: size,
+          borderRadius: radius,
+          borderCurve: 'continuous',
+          backgroundColor: tile.fill,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        style,
+      ]}
+    >
+      {tile.icon ? (
+        <Icon
+          name={tile.icon}
+          size={Math.round(size * 0.46)}
+          weight={tile.warm ? 'fill' : 'duotone'}
+          color={tile.warm ? fills.warmIcon : fills.icon}
+        />
+      ) : null}
+    </Animated.View>
   );
 }

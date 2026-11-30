@@ -9,8 +9,9 @@ import { FileRow } from '@/components/study/StudyRows';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine, Section } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Section } from '@/components/ui/Section';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -55,7 +56,7 @@ export default function FolderScreen() {
   if (folder.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <Spinner className="mt-10" />
+        <SkeletonDetail />
       </Screen>
     );
   }
@@ -93,7 +94,7 @@ export default function FolderScreen() {
         ) : null}
         <Section title={t('study.resources.files')} first>
           {files.length === 0 ? (
-            <EmptyLine icon="file">{t('study.resources.noFiles')}</EmptyLine>
+            <EmptyState icon="file">{t('study.resources.noFiles')}</EmptyState>
           ) : (
             <Surface>
               {files.map((file, i) => (

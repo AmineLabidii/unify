@@ -5,8 +5,8 @@ import { AreaHeader } from '@/components/area/AreaHeader';
 import { Screen } from '@/components/layout/Screen';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import i18n from '@/i18n';
@@ -40,11 +40,11 @@ export default function AuditLog() {
       <AreaHeader title={t('admin.audit.title')} subtitle={t('admin.audit.subtitle')} settingsHref="/admin/settings" />
       <View className="mt-4">
         {log.isPending ? (
-          <Spinner />
+          <SkeletonList />
         ) : log.isError ? (
           <Notice tone="danger">{t('admin.errors.load')}</Notice>
         ) : log.data.length === 0 ? (
-          <EmptyLine icon="scroll">{t('admin.audit.empty')}</EmptyLine>
+          <EmptyState icon="scroll">{t('admin.audit.empty')}</EmptyState>
         ) : (
           <Surface>
             {log.data.map((event, index) => (

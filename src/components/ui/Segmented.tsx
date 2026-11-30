@@ -1,8 +1,9 @@
-import { View } from 'react-native';
+import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 
-import { cn } from '@/lib/cn';
 import { useTheme } from '@/theme/ThemeProvider';
-import { elevation } from '@/theme/tokens';
+import { elevation, motion } from '@/theme/tokens';
 
 import { useLayout } from '@/components/layout/useLayout';
 
@@ -24,9 +25,38 @@ type SegmentedProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
+/**
+ * The white raised thumb behind the selected option. It grows in on the indicator spring while
+ * the previous one fades, like the tab bar's pill, so a switch reads as one movement and works the
+ * same in both reading directions. Reduced Motion switches it instantly.
+ */
+function Thumb({ selected }: { selected: boolean }) {
+  const { colors, scheme } = useTheme();
+  const reduceMotion = useReducedMotion();
+  const progress = useSharedValue(selected ? 1 : 0);
+  useEffect(() => {
+    const target = selected ? 1 : 0;
+    progress.set(reduceMotion ? target : withSpring(target, motion.indicator));
+  }, [selected, reduceMotion, progress]);
+  const style = useAnimatedStyle(() => ({
+    opacity: progress.get(),
+    transform: [{ scale: 0.92 + 0.08 * progress.get() }],
+  }));
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        StyleSheet.absoluteFill,
+        { borderRadius: 12, borderCurve: 'continuous', backgroundColor: colors.surface, boxShadow: elevation('raised', scheme) },
+        style,
+      ]}
+    />
+  );
+}
+
 /** A row of mutually exclusive options (theme, language, announcement stream). */
 export function Segmented<T extends string>({ label, options, value, onChange }: SegmentedProps<T>) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   const { width } = useLayout();
 
   return (
@@ -48,15 +78,13 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
             aria-checked={selected}
             onPress={() => onChange(option.value)}
             containerStyle={{ flex: 1 }}
-            className={cn(
-              'min-h-11 flex-row items-center justify-center gap-2 rounded-sm px-3',
-              selected ? 'bg-surface' : 'active:bg-surface/60',
-            )}
-            style={[
-              { borderCurve: 'continuous' },
-              selected ? { boxShadow: elevation('raised', scheme) } : null,
-            ]}
+            // The hover and press tints stay on every option (the thumb covers them once selected):
+            // NativeWind keeps stale styles when a mounted component gains or loses interaction
+            // modifiers, which left the newly selected label in the muted colour.
+            className="min-h-11 flex-row items-center justify-center gap-2 rounded-sm px-3 hover:bg-surface/50 active:bg-surface/60"
+            style={{ borderCurve: 'continuous' }}
           >
+            <Thumb selected={selected} />
             {option.icon ? (
               <Icon
                 name={option.icon}

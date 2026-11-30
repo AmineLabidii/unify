@@ -118,7 +118,7 @@ function Cell({
           'flex-1 items-center justify-center rounded-[10px]',
           selected ? 'border-2 border-ink' : isToday && !checkin ? 'border-2 border-primary' : null,
         )}
-        style={[{ borderCurve: 'continuous' }, checkin ? { backgroundColor: steps.fill[checkin.mood - 1] } : null]}
+        style={{ borderCurve: 'continuous', backgroundColor: checkin ? steps.fill[checkin.mood - 1] : undefined }}
       >
         <Text
           variant="caption"

@@ -56,7 +56,7 @@ export default function CreateAccount() {
               onPress={() => router.push(option.href)}
               scaleTo={0.985}
               className={cn(
-                'min-h-20 flex-row items-center gap-4 px-4 py-4 active:bg-surface-2',
+                'min-h-20 flex-row items-center gap-4 px-4 py-4 hover:bg-surface-2/60 active:bg-surface-2',
                 index < OPTIONS.length - 1 && 'border-b border-line',
               )}
             >

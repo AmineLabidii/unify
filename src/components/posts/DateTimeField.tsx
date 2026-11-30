@@ -140,7 +140,7 @@ export function DateTimeField({ label, value, onChange }: { label: string; value
                 onPress={() => onChange({ day: value.day, time })}
                 className={cn(
                   'min-h-11 items-center justify-center rounded-full border-[1.5px] px-3',
-                  value.time === time ? 'border-primary bg-primary-soft' : 'border-line bg-surface active:bg-surface-2',
+                  value.time === time ? 'border-primary bg-primary-soft' : 'border-line bg-surface hover:bg-surface-2/60 active:bg-surface-2',
                 )}
               >
                 <Text variant="label" tone={value.time === time ? 'on-primary-soft' : 'ink'} style={{ fontVariant: ['tabular-nums'] }}>
@@ -173,7 +173,7 @@ function RoundButton({ icon, label, onPress, disabled = false }: { icon: 'previo
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      className="h-11 w-11 items-center justify-center rounded-full active:bg-surface-2"
+      className="h-11 w-11 items-center justify-center rounded-full hover:bg-surface-2/60 active:bg-surface-2"
       style={{ opacity: disabled ? 0.35 : 1 }}
     >
       <Icon name={icon} size={20} color={colors.ink} />

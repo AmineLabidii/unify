@@ -152,7 +152,7 @@ function BandTile({
       >
         <View
           className="flex-1 items-center justify-center"
-          style={[{ borderRadius: 9, borderCurve: 'continuous' }, filled ? { backgroundColor: bandMoodSteps.fill[mood - 1] } : null]}
+          style={{ borderRadius: 9, borderCurve: 'continuous', backgroundColor: filled ? bandMoodSteps.fill[mood - 1] : undefined }}
         >
           <Text
             variant="label"

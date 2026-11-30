@@ -11,8 +11,9 @@ import { Icon } from '@/components/ui/Icon';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { TextField } from '@/components/ui/TextField';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine, Section } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Section } from '@/components/ui/Section';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -41,7 +42,7 @@ export default function People() {
   const [message, setMessage] = useState<{ tone: 'success' | 'warning'; text: string } | null>(null);
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => invitations.refetch()}>
       <AreaHeader
         title={t('admin.people.title')}
         subtitle={t('admin.people.subtitle', { university: profile.data?.university.name ?? '' })}
@@ -59,11 +60,11 @@ export default function People() {
 
       <Section title={t('admin.people.invitations')}>
         {invitations.isPending ? (
-          <Spinner />
+          <SkeletonList />
         ) : invitations.isError ? (
           <Notice tone="danger">{t('admin.errors.load')}</Notice>
         ) : invitations.data.length === 0 ? (
-          <EmptyLine icon="mail">{t('admin.people.empty')}</EmptyLine>
+          <EmptyState icon="mail">{t('admin.people.empty')}</EmptyState>
         ) : (
           <Surface>
             {invitations.data.map((invitation, index) => (
@@ -99,11 +100,11 @@ function AccountsSection() {
         returnKeyType="search"
       />
       {accounts.isPending ? (
-        <Spinner />
+        <SkeletonList />
       ) : accounts.isError ? (
         <Notice tone="danger">{t('admin.errors.load')}</Notice>
       ) : accounts.data.length === 0 ? (
-        <EmptyLine icon="search">{t('admin.people.noAccounts')}</EmptyLine>
+        <EmptyState icon="search">{t('admin.people.noAccounts')}</EmptyState>
       ) : (
         <Surface>
           {accounts.data.map((account, index) => (
@@ -126,7 +127,7 @@ function AccountRow({ account, divider }: { account: Account; divider: boolean }
       accessibilityRole="button"
       onPress={() => router.push(`/admin/people/${account.id}` as Href)}
       scaleTo={0.99}
-      className={cn('flex-row items-center gap-3 px-4 py-3.5 active:bg-surface-2', divider && 'border-b border-line')}
+      className={cn('flex-row items-center gap-3 px-4 py-3.5 hover:bg-surface-2/60 active:bg-surface-2', divider && 'border-b border-line')}
     >
       <View className="flex-1 gap-1">
         <Text variant="body-strong" numberOfLines={1}>

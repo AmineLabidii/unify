@@ -64,7 +64,7 @@
     "web": "expo start --web",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && node scripts/check-styles.mjs",
     "lint": "expo lint",
     "export:web": "expo export --platform web",
     "check:contrast": "node scripts/check-contrast.mjs",
@@ -75,7 +75,8 @@
     "owner:invite": "node --env-file-if-exists=.env scripts/invite.mjs --role owner",
     "invite": "node --env-file-if-exists=.env scripts/invite.mjs",
     "sounds": "node scripts/generate-sounds.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:styles": "node scripts/check-styles.mjs"
   },
   "private": true
 }

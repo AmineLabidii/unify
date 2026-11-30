@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { tx } from '@/i18n/tx';
@@ -25,7 +25,7 @@ export default function ServiceDetails() {
   if (settings.isPending) {
     return (
       <Screen width="form" safeTop={false}>
-        <Spinner className="mt-10" />
+        <SkeletonDetail />
       </Screen>
     );
   }

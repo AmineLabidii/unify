@@ -37,7 +37,7 @@ export function LevelOption({ measure, level, selected, onPress }: LevelOptionPr
       onPress={onPress}
       className={cn(
         'min-h-16 flex-row items-center gap-4 rounded-lg border-[1.5px] px-3 py-2.5',
-        selected ? 'border-primary bg-primary-soft' : 'border-line bg-surface active:bg-surface-2',
+        selected ? 'border-primary bg-primary-soft' : 'border-line bg-surface hover:bg-surface-2/60 active:bg-surface-2',
       )}
       style={{ borderCurve: 'continuous' }}
     >

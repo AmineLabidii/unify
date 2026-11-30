@@ -8,9 +8,9 @@ import { Screen } from '@/components/layout/Screen';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { useFeed, type FeedKind } from '@/lib/announcements';
 
@@ -28,7 +28,7 @@ export default function Announcements() {
     kind === 'admin' ? t('announcements.emptyAdministration') : kind === 'club' ? t('announcements.emptyClubs') : t('announcements.emptyFollowing');
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => feed.refetch()}>
       <ScreenHeader title={t('announcements.title')} subtitle={t('announcements.subtitle')} />
       <View className="mt-4 gap-5">
         <Segmented<FeedKind>
@@ -42,11 +42,11 @@ export default function Announcements() {
           ]}
         />
         {feed.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : feed.isError ? (
           <Notice tone="danger">{t('announcements.loadError')}</Notice>
         ) : feed.data.length === 0 ? (
-          <EmptyLine icon={kind === 'admin' ? 'announcements' : 'users'}>{empty}</EmptyLine>
+          <EmptyState icon={kind === 'admin' ? 'announcements' : 'users'}>{empty}</EmptyState>
         ) : (
           <Surface>
             {feed.data.map((post, i) => (

@@ -91,7 +91,7 @@ export default function Health() {
   );
 
   return (
-    <Screen width={wide ? 'content' : 'reading'}>
+    <Screen width={wide ? 'content' : 'reading'} onRefresh={() => Promise.all([recent.refetch(), sharing.refetch()])}>
       <ScreenHeader title={t('health.title')} subtitle={t('health.subtitle')} />
       {recent.isError ? (
         <Notice tone="danger" className="mt-4">

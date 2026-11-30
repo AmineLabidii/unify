@@ -218,7 +218,7 @@ function StepButton({
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      className="h-11 w-11 items-center justify-center rounded-full bg-surface active:bg-surface-2"
+      className="h-11 w-11 items-center justify-center rounded-full bg-surface hover:bg-surface-2/60 active:bg-surface-2"
       style={{ opacity: disabled ? 0.4 : 1 }}
     >
       <Icon name={icon} size={20} color={colors.ink} />

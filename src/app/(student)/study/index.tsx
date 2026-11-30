@@ -9,9 +9,9 @@ import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -34,7 +34,7 @@ export default function Study() {
   const groups = useStudyGroups();
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => Promise.all([folders.refetch(), groups.refetch()])}>
       <ScreenHeader title={t('study.title')} subtitle={t('study.subtitle')} />
       <View className="mt-6 gap-5">
         <View className="gap-4 rounded-2xl bg-band p-5" style={{ borderCurve: 'continuous' }}>
@@ -64,11 +64,11 @@ export default function Study() {
         {section === 'resources' ? (
           <>
             {folders.isPending ? (
-              <Spinner className="mt-4" />
+              <SkeletonList />
             ) : folders.isError ? (
               <Notice tone="danger">{tx(t, `study.resources.errors.${folders.error.code === 'network' ? 'network' : 'unknown'}`)}</Notice>
             ) : folders.data.length === 0 ? (
-              <EmptyLine icon="folder">{t('study.resources.empty')}</EmptyLine>
+              <EmptyState icon="folder">{t('study.resources.empty')}</EmptyState>
             ) : (
               <Surface>
                 {folders.data.map((folder, i) => (
@@ -87,11 +87,11 @@ export default function Study() {
         ) : (
           <>
             {groups.isPending ? (
-              <Spinner className="mt-4" />
+              <SkeletonList />
             ) : groups.isError ? (
               <Notice tone="danger">{tx(t, `study.groups.errors.${groups.error.code === 'network' ? 'network' : 'unknown'}`)}</Notice>
             ) : groups.data.length === 0 ? (
-              <EmptyLine icon="users">{t('study.groups.empty')}</EmptyLine>
+              <EmptyState icon="users">{t('study.groups.empty')}</EmptyState>
             ) : (
               groups.data.map((group) => <GroupCard key={group.id} group={group} />)
             )}

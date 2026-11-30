@@ -1,4 +1,4 @@
-import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
+import { Text as RNText, StyleSheet, type TextProps as RNTextProps } from 'react-native';
 
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { cn } from '@/lib/cn';
@@ -55,11 +55,12 @@ export function Text({
       {...rest}
       maxFontSizeMultiplier={cap}
       className={cn(tones[tone], className)}
-      style={[
+      // One object, never an array: see scripts/check-styles.mjs.
+      style={StyleSheet.flatten([
         scale,
         arabic && { letterSpacing: 0, lineHeight: Math.round(scale.lineHeight * 1.15) },
         style,
-      ]}
+      ])}
     />
   );
 }

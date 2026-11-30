@@ -8,9 +8,10 @@ import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine, Section } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Section } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -46,11 +47,11 @@ export default function Universities() {
       <NewUniversity />
       <Section title={t('admin.universities.list')}>
         {universities.isPending ? (
-          <Spinner />
+          <SkeletonList />
         ) : universities.isError ? (
           <Notice tone="danger">{t('admin.errors.load')}</Notice>
         ) : universities.data.length === 0 ? (
-          <EmptyLine icon="campus">{t('admin.universities.empty')}</EmptyLine>
+          <EmptyState icon="campus">{t('admin.universities.empty')}</EmptyState>
         ) : (
           <View className="gap-4">
             {universities.data.map((university) => (
@@ -158,7 +159,7 @@ function UniversityCard({ university }: { university: ManagedUniversity }) {
                 accessibilityRole="button"
                 accessibilityLabel={t('admin.universities.removeDomain', { domain: d.domain })}
                 onPress={() => remove.mutate(d.domain)}
-                className="h-11 w-11 items-center justify-center rounded-sm active:bg-surface-2"
+                className="h-11 w-11 items-center justify-center rounded-sm hover:bg-surface-2/60 active:bg-surface-2"
               >
                 <Icon name="close" size={18} color={colors['ink-2']} />
               </Pressable>

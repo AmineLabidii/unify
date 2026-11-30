@@ -7,7 +7,7 @@ import { PostDetail } from '@/components/posts/PostDetail';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { useDeletePost, usePost } from '@/lib/announcements';
 
@@ -24,7 +24,7 @@ export default function ClubPost() {
     <Screen width="reading" safeTop={false}>
       <View className="pt-4">
         {post.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonDetail />
         ) : !post.data ? (
           <Notice tone="info">{t('announcements.notFound')}</Notice>
         ) : (

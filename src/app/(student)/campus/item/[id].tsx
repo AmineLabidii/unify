@@ -8,7 +8,7 @@ import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -44,7 +44,7 @@ export default function LostItemScreen() {
     <Screen width="reading" safeTop={false}>
       <View className="gap-5 pt-4">
         {item.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonDetail />
         ) : !item.data ? (
           <Notice tone="info">{resolve.isSuccess ? t('campus.lost.resolved') : t('campus.lost.notFound')}</Notice>
         ) : (

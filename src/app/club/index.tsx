@@ -10,8 +10,9 @@ import { Screen } from '@/components/layout/Screen';
 import { useLayout } from '@/components/layout/useLayout';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine, Section } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Section } from '@/components/ui/Section';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
@@ -34,11 +35,11 @@ export default function ClubStudio() {
   const list = (
     <Section title={t('clubStudio.posts')} first>
       {posts.isPending ? (
-        <Spinner className="mt-4" />
+        <SkeletonList />
       ) : posts.isError ? (
         <Notice tone="danger">{t('announcements.loadError')}</Notice>
       ) : posts.data.length === 0 ? (
-        <EmptyLine icon="calendar">{t('clubStudio.empty')}</EmptyLine>
+        <EmptyState icon="calendar">{t('clubStudio.empty')}</EmptyState>
       ) : (
         <Surface>
           {posts.data.map((p, i) => (
@@ -84,7 +85,7 @@ export default function ClubStudio() {
   );
 
   return (
-    <Screen width={wide ? 'content' : 'reading'}>
+    <Screen width={wide ? 'content' : 'reading'} onRefresh={() => Promise.all([posts.refetch(), clubs.refetch()])}>
       <View className="pt-6">
         <Logo size={24} />
       </View>

@@ -32,7 +32,7 @@ export function PostRow({ post, onPress, divider = false, showStatus = false }: 
       scaleTo={0.99}
       accessibilityRole="button"
       onPress={onPress}
-      className={divider ? 'flex-row gap-3 border-b border-line p-4 active:bg-surface-2' : 'flex-row gap-3 p-4 active:bg-surface-2'}
+      className={divider ? 'flex-row gap-3 border-b border-line p-4 hover:bg-surface-2/60 active:bg-surface-2' : 'flex-row gap-3 p-4 hover:bg-surface-2/60 active:bg-surface-2'}
     >
       <LeadTile post={post} />
       <View className="flex-1 gap-1">

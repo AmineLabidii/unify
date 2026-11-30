@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { Section } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
@@ -40,7 +40,7 @@ export default function OutreachScreen() {
   if (sharing.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <Spinner className="mt-10" />
+        <SkeletonDetail />
       </Screen>
     );
   }
@@ -207,7 +207,7 @@ function SlotOption({ slot, selected, onPress }: { slot: CareSlot; selected: boo
       onPress={onPress}
       className={cn(
         'flex-row items-center gap-3 rounded-lg border-[1.5px] p-4',
-        selected ? 'border-primary bg-primary-soft' : 'border-line bg-surface active:bg-surface-2',
+        selected ? 'border-primary bg-primary-soft' : 'border-line bg-surface hover:bg-surface-2/60 active:bg-surface-2',
       )}
       style={{ borderCurve: 'continuous' }}
     >

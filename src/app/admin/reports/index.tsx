@@ -8,9 +8,10 @@ import { ReportRow } from '@/components/campus/CampusRows';
 import { Screen } from '@/components/layout/Screen';
 import { ListRow } from '@/components/ui/ListRow';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine, Section } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Section } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { useReports, type ReportStatus } from '@/lib/campus';
 import { useProfile } from '@/lib/profile';
@@ -27,7 +28,7 @@ export default function AdminReports() {
   const reports = useReports(filter === 'todo' ? TODO : DONE);
 
   return (
-    <Screen width="reading">
+    <Screen width="reading" onRefresh={() => reports.refetch()}>
       <AreaHeader
         title={t('admin.reports.title')}
         subtitle={t('admin.reports.subtitle', { university: profile.data?.university.name ?? '' })}
@@ -44,11 +45,11 @@ export default function AdminReports() {
           ]}
         />
         {reports.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : reports.isError ? (
           <Notice tone="danger">{t('campus.loadError')}</Notice>
         ) : reports.data.length === 0 ? (
-          <EmptyLine icon="checkCircle">{filter === 'todo' ? t('admin.reports.empty') : t('admin.reports.emptyDone')}</EmptyLine>
+          <EmptyState icon="checkCircle">{filter === 'todo' ? t('admin.reports.empty') : t('admin.reports.emptyDone')}</EmptyState>
         ) : (
           <Surface>
             {reports.data.map((report, i) => (

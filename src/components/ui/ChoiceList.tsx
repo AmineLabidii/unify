@@ -35,7 +35,7 @@ export function ChoiceList({ label, choices, value, onChange, error }: ChoiceLis
                 aria-checked={selected}
                 onPress={() => onChange(choice.value)}
                 className={cn(
-                  'min-h-14 flex-row items-center gap-3 px-4 py-3 active:bg-surface-2',
+                  'min-h-14 flex-row items-center gap-3 px-4 py-3 hover:bg-surface-2/60 active:bg-surface-2',
                   index < choices.length - 1 && 'border-b border-line',
                 )}
               >

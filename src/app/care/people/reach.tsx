@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { Section } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonDetail } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
@@ -59,7 +59,7 @@ export default function ReachOut() {
   if (flag.isPending) {
     return (
       <Screen width="reading" safeTop={false}>
-        <Spinner className="mt-10" />
+        <SkeletonDetail />
       </Screen>
     );
   }
@@ -198,7 +198,7 @@ function Chip({ label, selected, onPress }: { label: string; selected: boolean; 
       onPress={onPress}
       className={cn(
         'min-h-11 items-center justify-center rounded-full border-[1.5px] px-3.5',
-        selected ? 'border-primary bg-primary-soft' : 'border-line bg-surface active:bg-surface-2',
+        selected ? 'border-primary bg-primary-soft' : 'border-line bg-surface hover:bg-surface-2/60 active:bg-surface-2',
       )}
     >
       <Text variant="label" tone={selected ? 'on-primary-soft' : 'ink'} style={{ fontVariant: ['tabular-nums'] }}>

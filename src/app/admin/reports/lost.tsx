@@ -6,9 +6,9 @@ import { RemoveWithReason } from '@/components/admin/RemoveWithReason';
 import { LostPhoto } from '@/components/campus/PhotoPicker';
 import { Screen } from '@/components/layout/Screen';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Segmented } from '@/components/ui/Segmented';
-import { Spinner } from '@/components/ui/Spinner';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -50,11 +50,11 @@ export default function AdminLostScreen() {
         />
         {error ? <Notice tone="danger">{tx(t, `admin.moderation.errors.${error.code}`)}</Notice> : null}
         {items.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : items.isError ? (
           <Notice tone="danger">{t('campus.loadError')}</Notice>
         ) : items.data.length === 0 ? (
-          <EmptyLine icon="checkCircle">{t('admin.moderation.empty')}</EmptyLine>
+          <EmptyState icon="checkCircle">{t('admin.moderation.empty')}</EmptyState>
         ) : (
           items.data.map((item) => (
             <Surface key={item.id} className="gap-3 p-4">

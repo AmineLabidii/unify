@@ -4,8 +4,8 @@ import { View } from 'react-native';
 import { RemoveWithReason } from '@/components/admin/RemoveWithReason';
 import { Screen } from '@/components/layout/Screen';
 import { Notice } from '@/components/ui/Notice';
-import { EmptyLine } from '@/components/ui/Section';
-import { Spinner } from '@/components/ui/Spinner';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Surface } from '@/components/ui/Surface';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
@@ -33,11 +33,11 @@ export default function AdminFoldersScreen() {
         </Text>
         {remove.error ? <Notice tone="danger">{tx(t, `admin.moderation.errors.${remove.error.code}`)}</Notice> : null}
         {folders.isPending ? (
-          <Spinner className="mt-6" />
+          <SkeletonList />
         ) : folders.isError ? (
           <Notice tone="danger">{t('study.resources.errors.unknown')}</Notice>
         ) : shared.length === 0 ? (
-          <EmptyLine icon="checkCircle">{t('admin.moderation.empty')}</EmptyLine>
+          <EmptyState icon="checkCircle">{t('admin.moderation.empty')}</EmptyState>
         ) : (
           shared.map((folder) => (
             <Surface key={folder.id} className="gap-3 p-4">

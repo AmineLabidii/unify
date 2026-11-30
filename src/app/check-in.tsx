@@ -232,7 +232,7 @@ function IconButton({ icon, label, onPress }: { icon: 'back' | 'close'; label: s
       accessibilityLabel={label}
       onPress={onPress}
       hitSlop={6}
-      className="h-11 w-11 items-center justify-center rounded-full active:bg-surface-2"
+      className="h-11 w-11 items-center justify-center rounded-full hover:bg-surface-2/60 active:bg-surface-2"
     >
       <Icon name={icon} size={22} color={colors.ink} />
     </Pressable>

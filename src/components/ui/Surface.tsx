@@ -1,4 +1,4 @@
-import { View, type ViewProps } from 'react-native';
+import { StyleSheet, View, type ViewProps } from 'react-native';
 
 import { cn } from '@/lib/cn';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -17,11 +17,12 @@ export function Surface({ className, raised = true, style, children, ...rest }: 
     <View
       {...rest}
       className={cn('rounded-xl bg-surface', className)}
-      style={[
+      // One object, never an array: see scripts/check-styles.mjs.
+      style={StyleSheet.flatten([
         { borderCurve: 'continuous' },
         raised ? { boxShadow: elevation('raised', scheme) } : null,
         style,
-      ]}
+      ])}
     >
       {children}
     </View>

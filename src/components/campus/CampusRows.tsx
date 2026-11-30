@@ -33,7 +33,7 @@ function RowShell({ children, onPress, divider }: { children: React.ReactNode; o
       scaleTo={0.99}
       accessibilityRole="button"
       onPress={onPress}
-      className={cn('flex-row gap-3 p-4 active:bg-surface-2', divider && 'border-b border-line')}
+      className={cn('flex-row gap-3 p-4 hover:bg-surface-2/60 active:bg-surface-2', divider && 'border-b border-line')}
     >
       {children}
     </PressableScale>

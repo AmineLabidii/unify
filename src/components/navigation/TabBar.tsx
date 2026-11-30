@@ -176,7 +176,7 @@ function RailItem({ focused, info, onPress, onLongPress }: ItemProps) {
         'h-12 flex-row items-center gap-3 rounded-md px-3',
         focused ? 'bg-surface' : 'hover:bg-surface/60 active:bg-surface/80',
       )}
-      style={[{ borderCurve: 'continuous' }, focused ? { boxShadow: elevation('raised', scheme) } : null]}
+      style={{ borderCurve: 'continuous', boxShadow: focused ? elevation('raised', scheme) : undefined }}
     >
       <Icon
         name={info.icon}
