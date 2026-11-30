@@ -13,7 +13,7 @@ psychologist set. Nothing ever diagnoses or labels anyone, and admins never see 
 > as far as a cloud session can take it: accessibility, translations, demo data, moderation,
 > server-side two-step, build profiles, an offline cache, the focus-timer notification, club-post
 > push notifications and lost-and-found photos. What's left needs real Clerk and Supabase keys, a
-> phone, or a native speaker. See [docs/HANDOFF.md](docs/HANDOFF.md) → "Next steps".
+> phone, or a native speaker. See [docs/HANDOFF.md](docs/HANDOFF.md) → "Next steps"
 
 ## What's inside
 
