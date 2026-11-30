@@ -145,6 +145,17 @@ These run on the migrations from step 4 (`20261130000100_announcements.sql`, `â€
    ```
    Open each link on the computer running the app and set a password. The psychologist sees Sami and Ines, who had a hard week; the club account posts as the Robotics Club. Admins and the owner can also invite and approve people from the console, at their own university.
 
+**Four test accounts (development instance only).** After the demo data, run `supabase/seed/test-accounts.sql` in the SQL editor. Then sign up in the app (Create an account â†’ Student) with each address, any password of 15 characters or more, and the code `424242` (Clerk development instances accept it for `+clerk_test` addresses and send no email):
+
+| Address | Becomes |
+|---|---|
+| `unify.student+clerk_test@example.org` | a student at Demo University |
+| `unify.club+clerk_test@example.org` | the club account of "Test Club" |
+| `unify.admin+clerk_test@example.org` | an admin (sets up two-step sign-in with an authenticator app first) |
+| `unify.psychologist+clerk_test@example.org` | a psychologist, who sees Sami and Ines |
+
+Never run it on a production instance: anyone who knows the addresses could claim them.
+
 To start over, or to take the demo out, run `supabase/seed/remove-demo.sql`. It removes everything seeded, including follows, group memberships and messages that real accounts made with seeded ones. The demo university stays only if real accounts have joined it.
 
 ## 12. Push notifications for club posts (optional)
