@@ -10,6 +10,7 @@ import { Notice } from '@/components/ui/Notice';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import {
+  APPLICATION_KINDS,
   ApplicationError,
   useSubmitApplication,
   useUniversities,
@@ -29,11 +30,12 @@ type Field =
   | 'proofUrl';
 type Errors = Partial<Record<Field | 'form', string>>;
 
-/** Application for a club or administration account. Reviewed by the university. */
+/** Application for a club, administration or psychologist account. Reviewed by the university. */
 export default function Apply() {
   const params = useLocalSearchParams<{ kind?: string }>();
-  if (params.kind !== 'club' && params.kind !== 'admin') return <Redirect href="/create-account" />;
-  return <ApplicationForm kind={params.kind} />;
+  const kind = APPLICATION_KINDS.find((k) => k === params.kind);
+  if (!kind) return <Redirect href="/create-account" />;
+  return <ApplicationForm kind={kind} />;
 }
 
 function ApplicationForm({ kind }: { kind: ApplicationKind }) {
@@ -73,6 +75,9 @@ function ApplicationForm({ kind }: { kind: ApplicationKind }) {
     const emailIssue = validateEmail(values.contactEmail);
     if (emailIssue) next.contactEmail = emailIssue === 'email_required' ? required : t('apply.errors.email');
     if (values.description.trim().length < 20) next.description = t('apply.errors.short');
+    // A psychologist will see students who share with the care team, so their credentials are
+    // required (the database checks it too).
+    if (kind === 'psychologist' && values.proof.trim().length < 10) next.proof = t('apply.errors.credentials_required');
     if (values.proofUrl.trim() && !/^https?:\/\//i.test(values.proofUrl.trim())) next.proofUrl = t('apply.errors.link');
     return next;
   }
@@ -109,6 +114,7 @@ function ApplicationForm({ kind }: { kind: ApplicationKind }) {
       const message = tx(t, `apply.errors.${code}`);
       if (code === 'staff_email_required') setErrors({ contactEmail: message });
       else if (code === 'club_exists') setErrors({ organizationName: message });
+      else if (code === 'credentials_required') setErrors({ proof: message });
       else setErrors({ form: message });
     }
   }
@@ -200,6 +206,7 @@ function ApplicationForm({ kind }: { kind: ApplicationKind }) {
           hint={copy('proofHint')}
           value={values.proof}
           onChangeText={set('proof')}
+          error={errors.proof}
           multiline
           maxLength={2000}
         />

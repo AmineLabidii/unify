@@ -1,4 +1,5 @@
 import type { TagTone } from '@/components/ui/Tag';
+import type { ApplicationKind } from '@/lib/applications';
 import type { ApplicationStatus, InvitationStatus } from '@/lib/admin';
 
 /** Tag colours for review states. The words always say the state too. */
@@ -21,4 +22,10 @@ export const accountStatusTone: Record<'active' | 'pending' | 'suspended' | 'rev
   pending: 'honey',
   suspended: 'honey',
   revoked: 'pomegranate',
+};
+
+export const applicationKindTone: Record<ApplicationKind, TagTone> = {
+  club: 'zhar',
+  admin: 'sea',
+  psychologist: 'honey',
 };

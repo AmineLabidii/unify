@@ -4,10 +4,12 @@ import { env } from './env';
 import { supabase } from './supabase';
 
 /**
- * Club and administration accounts start as applications. Anyone can apply; an admin of the
- * university (or the owner) reviews. Rules live in public.submit_application().
+ * Club, administration and psychologist accounts start as applications. Anyone can apply; an
+ * admin of the university (or the owner) reviews. Rules live in public.submit_application().
  */
-export type ApplicationKind = 'club' | 'admin';
+export type ApplicationKind = 'club' | 'admin' | 'psychologist';
+
+export const APPLICATION_KINDS: ApplicationKind[] = ['club', 'admin', 'psychologist'];
 
 export type University = { id: string; name: string; shortName: string | null };
 
@@ -26,6 +28,7 @@ export type ApplicationInput = {
 /** Error codes raised by the database, mapped to strings under apply.errors.*. */
 export type ApplicationErrorCode =
   | 'staff_email_required'
+  | 'credentials_required'
   | 'club_exists'
   | 'duplicate_application'
   | 'too_many_applications'
@@ -43,6 +46,7 @@ export class ApplicationError extends Error {
 
 const KNOWN: ApplicationErrorCode[] = [
   'staff_email_required',
+  'credentials_required',
   'club_exists',
   'duplicate_application',
   'too_many_applications',

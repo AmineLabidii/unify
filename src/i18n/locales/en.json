@@ -745,7 +745,11 @@
       "body": "Post official news. For university staff with an official email."
     },
     "haveAccount": "Already have an account?",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "psychologist": {
+      "title": "Psychologist",
+      "body": "Support the students who ask for help. Your university checks your credentials first."
+    }
   },
   "apply": {
     "club": {
@@ -788,13 +792,14 @@
       "university": "Choose your university.",
       "staff_email_required": "Use your official staff address for this university.",
       "club_exists": "This club already has an account. Ask whoever runs it for access.",
-      "duplicate_application": "An application with this name is already waiting for review.",
+      "duplicate_application": "An application with this name or email is already waiting for review.",
       "too_many_applications": "This email already has three applications waiting. Wait for a reply first.",
       "invalid_input": "Something in the form isn't valid. Check each field.",
       "university_not_found": "That university isn't on Unify. Refresh and try again.",
       "network": "You seem to be offline. Check your connection and try again.",
       "unknown": "The application didn't send. Try again.",
-      "checkFields": "Some fields need a look. They are marked above."
+      "checkFields": "Some fields need a look. They are marked above.",
+      "credentials_required": "Add your registration or licence number and your diploma."
     },
     "sent": {
       "title": "Application sent",
@@ -806,6 +811,19 @@
       "reference": "Your reference",
       "referenceHint": "Keep it in case you need to ask about your application.",
       "done": "Back to the start"
+    },
+    "psychologist": {
+      "title": "Apply for a psychologist account",
+      "intro": "An approved psychologist sees the students who choose to share their check-ins, so the university checks every application first, usually within a few days.",
+      "organization": "Centre or practice",
+      "role": "Your title",
+      "roleHint": "For example: clinical psychologist.",
+      "email": "Your email",
+      "emailHint": "Your invitation arrives here, and it becomes your sign-in.",
+      "description": "How you work with students",
+      "descriptionHint": "Your experience, what you help with, the languages you speak. At least 20 characters.",
+      "proof": "Your credentials",
+      "proofHint": "Your professional registration or licence number and your diploma, so the university can check them."
     }
   },
   "admin": {
@@ -827,7 +845,8 @@
       "submitted": "Sent {{date}}",
       "kind": {
         "club": "Club",
-        "admin": "Administration"
+        "admin": "Administration",
+        "psychologist": "Psychologist"
       },
       "status": {
         "pending": "New",
@@ -855,7 +874,8 @@
       "decline": "Decline",
       "approved": "Approved. An invitation for {{email}} is ready.",
       "askedInfo": "Saved. The applicant can read your question with their reference.",
-      "declined": "Declined. The applicant can read your note."
+      "declined": "Declined. The applicant can read your note.",
+      "psychologistWarning": "Once approved, this person sees the students who choose to share their check-ins. Check their credentials before you approve."
     },
     "invitation": {
       "title": "Invitation",

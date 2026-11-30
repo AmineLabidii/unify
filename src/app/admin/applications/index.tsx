@@ -12,7 +12,7 @@ import { EmptyLine } from '@/components/ui/Section';
 import { Segmented } from '@/components/ui/Segmented';
 import { Spinner } from '@/components/ui/Spinner';
 import { Surface } from '@/components/ui/Surface';
-import { applicationStatusTone } from '@/components/admin/tones';
+import { applicationKindTone, applicationStatusTone } from '@/components/admin/tones';
 import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
@@ -97,7 +97,7 @@ function ApplicationRow({ application, divider }: { application: Application; di
           })}
         </Text>
         <View className="flex-row flex-wrap gap-2">
-          <Tag label={kind} tone={application.kind === 'club' ? 'zhar' : 'sea'} />
+          <Tag label={kind} tone={applicationKindTone[application.kind]} />
           <Tag label={status} tone={applicationStatusTone[application.status]} />
         </View>
       </View>

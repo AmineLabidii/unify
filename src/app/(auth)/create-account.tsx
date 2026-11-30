@@ -13,7 +13,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import type { ColorToken } from '@/theme/tokens';
 
 type Option = {
-  key: 'student' | 'club' | 'admin';
+  key: 'student' | 'club' | 'admin' | 'psychologist';
   icon: IconName;
   tile: string;
   ink: ColorToken;
@@ -24,11 +24,12 @@ const OPTIONS: Option[] = [
   { key: 'student', icon: 'study', tile: 'bg-primary-soft', ink: 'on-primary-soft', href: '/sign-up' },
   { key: 'club', icon: 'users', tile: 'bg-accent-soft', ink: 'on-accent-soft', href: '/apply/club' },
   { key: 'admin', icon: 'announcements', tile: 'bg-sea-soft', ink: 'sea', href: '/apply/admin' },
+  { key: 'psychologist', icon: 'care', tile: 'bg-honey-soft', ink: 'honey', href: '/apply/psychologist' },
 ];
 
 /**
- * Which account? Students sign up straight away; clubs and administration apply and are
- * checked by the university first (docs/BRIEF.md → Owner additions).
+ * Which account? Students sign up straight away; clubs, administration and psychologists apply
+ * and are checked by the university first (docs/BRIEF.md → Owner additions).
  */
 export default function CreateAccount() {
   const { t } = useTranslation();

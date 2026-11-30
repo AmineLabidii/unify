@@ -745,7 +745,11 @@
       "body": "Publie les actualités officielles. Pour le personnel avec une adresse officielle."
     },
     "haveAccount": "Tu as déjà un compte ?",
-    "signIn": "Se connecter"
+    "signIn": "Se connecter",
+    "psychologist": {
+      "title": "Psychologue",
+      "body": "Accompagne les étudiant·es qui demandent de l'aide. Ton université vérifie d'abord tes qualifications."
+    }
   },
   "apply": {
     "club": {
@@ -788,13 +792,14 @@
       "university": "Choisis ton université.",
       "staff_email_required": "Utilise ton adresse professionnelle officielle de cette université.",
       "club_exists": "Ce club a déjà un compte. Demande l'accès à la personne qui le gère.",
-      "duplicate_application": "Une demande à ce nom attend déjà d'être examinée.",
+      "duplicate_application": "Une demande à ce nom ou à cette adresse attend déjà d’être examinée.",
       "too_many_applications": "Cet e-mail a déjà trois demandes en attente. Attends une réponse d'abord.",
       "invalid_input": "Un champ du formulaire n'est pas valide. Vérifie chaque champ.",
       "university_not_found": "Cette université n'est pas sur Unify. Actualise et réessaie.",
       "network": "Tu sembles hors ligne. Vérifie ta connexion et réessaie.",
       "unknown": "La demande n'est pas partie. Réessaie.",
-      "checkFields": "Certains champs sont à revoir. Ils sont signalés plus haut."
+      "checkFields": "Certains champs sont à revoir. Ils sont signalés plus haut.",
+      "credentials_required": "Ajoute ton numéro d'inscription ou d'autorisation et ton diplôme."
     },
     "sent": {
       "title": "Demande envoyée",
@@ -806,6 +811,19 @@
       "reference": "Ta référence",
       "referenceHint": "Garde-la au cas où tu aurais une question sur ta demande.",
       "done": "Retour au début"
+    },
+    "psychologist": {
+      "title": "Demander un compte psychologue",
+      "intro": "Un·e psychologue accepté·e voit les étudiant·es qui choisissent de partager leurs points du jour, alors l'université vérifie chaque demande, en général sous quelques jours.",
+      "organization": "Centre ou cabinet",
+      "role": "Ton titre",
+      "roleHint": "Par exemple : psychologue clinicien·ne.",
+      "email": "Ton e-mail",
+      "emailHint": "Ton invitation arrive ici, et cette adresse sert à te connecter.",
+      "description": "Comment tu accompagnes les étudiant·es",
+      "descriptionHint": "Ton expérience, ce que tu accompagnes, les langues que tu parles. Au moins 20 caractères.",
+      "proof": "Tes qualifications",
+      "proofHint": "Ton numéro d'inscription ou d'autorisation d'exercer et ton diplôme, pour que l'université puisse les vérifier."
     }
   },
   "admin": {
@@ -827,7 +845,8 @@
       "submitted": "Envoyée le {{date}}",
       "kind": {
         "club": "Club",
-        "admin": "Administration"
+        "admin": "Administration",
+        "psychologist": "Psychologue"
       },
       "status": {
         "pending": "Nouvelle",
@@ -855,7 +874,8 @@
       "decline": "Refuser",
       "approved": "Acceptée. Une invitation pour {{email}} est prête.",
       "askedInfo": "Enregistré. La personne peut lire ta question avec sa référence.",
-      "declined": "Refusée. La personne peut lire ta note."
+      "declined": "Refusée. La personne peut lire ta note.",
+      "psychologistWarning": "Une fois acceptée, cette personne voit les étudiant·es qui choisissent de partager leurs points du jour. Vérifie ses qualifications avant d'accepter."
     },
     "invitation": {
       "title": "Invitation",

@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, View } from 'react-native';
 
-import { applicationStatusTone, invitationStatusTone } from '@/components/admin/tones';
+import { applicationKindTone, applicationStatusTone, invitationStatusTone } from '@/components/admin/tones';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { ListRow } from '@/components/ui/ListRow';
@@ -117,7 +117,7 @@ export default function ApplicationDetail() {
         <View className="flex-row flex-wrap items-center gap-2">
           <Tag
             label={tx(t, `admin.applications.kind.${application.kind}`)}
-            tone={application.kind === 'club' ? 'zhar' : 'sea'}
+            tone={applicationKindTone[application.kind]}
           />
           <Tag
             label={tx(t, `admin.applications.status.${application.status}`)}
@@ -171,6 +171,12 @@ export default function ApplicationDetail() {
             </Text>
           ) : null}
         </Section>
+      ) : null}
+
+      {open && application.kind === 'psychologist' ? (
+        <View className="mt-5">
+          <Notice tone="warning">{t('admin.review.psychologistWarning')}</Notice>
+        </View>
       ) : null}
 
       {open ? (
