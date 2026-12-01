@@ -17,16 +17,15 @@ import { Tag } from '@/components/ui/Tag';
 import { Text } from '@/components/ui/Text';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { useApplications, type Application, type QueueFilter } from '@/lib/admin';
+import { useUniversityName } from '@/lib/applications';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
 import { tx } from '@/i18n/tx';
-import { useProfile } from '@/lib/profile';
 import { useTheme } from '@/theme/ThemeProvider';
 
-/** The review queue: club and administration applications for this university. */
+/** The owner's review queue: club, administration and psychologist applications, every university. */
 export default function ApplicationsQueue() {
   const { t } = useTranslation();
-  const profile = useProfile();
   const [filter, setFilter] = useState<QueueFilter>('open');
   const applications = useApplications(filter);
 
@@ -34,7 +33,7 @@ export default function ApplicationsQueue() {
     <Screen width="reading" onRefresh={() => applications.refetch()}>
       <AreaHeader
         title={t('admin.applications.title')}
-        subtitle={profile.data?.university.name}
+        subtitle={t('admin.applications.subtitle')}
         settingsHref="/admin/settings"
       />
       <View className="mt-4 gap-5">
@@ -73,6 +72,7 @@ export default function ApplicationsQueue() {
 
 function ApplicationRow({ application, divider }: { application: Application; divider: boolean }) {
   const { t } = useTranslation();
+  const university = useUniversityName(application.universityId);
   const router = useRouter();
   const { colors } = useTheme();
   const { localeTag } = useLanguage();
@@ -91,8 +91,9 @@ function ApplicationRow({ application, divider }: { application: Application; di
           {application.organizationName}
         </Text>
         <Text variant="caption" tone="ink-2" numberOfLines={1}>
-          {t('admin.applications.byOn', {
+          {t('admin.applications.byOnAt', {
             name: application.contactName,
+            university,
             date: formatDate(application.createdAt, localeTag),
           })}
         </Text>

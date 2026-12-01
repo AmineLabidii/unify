@@ -17,7 +17,8 @@ await db.exec(`
     ('student_2', '${ISI}', 'student', 'sami@isi.utm.tn'),
     ('student_3', '${ENIT}', 'student', 'nour@enit.utm.tn'),
     ('admin_1', '${ISI}', 'admin', 'a1@admin.isi.tn'),
-    ('admin_2', '${ENIT}', 'admin', 'a2@admin.enit.tn');
+    ('admin_2', '${ENIT}', 'admin', 'a2@admin.enit.tn'),
+    ('unify_owner', '${ISI}', 'owner', 'owner@unify.tn');
 `);
 const user = (sub, sql, params) => as('authenticated', { sub }, sql, params);
 const value = (r, key) => r.rows?.[0]?.[key];
@@ -44,12 +45,13 @@ r = await upload('student_1', PHOTOS, first);
 check('the poster uploads a photo into their post (insert … returning)', !r.error, r.error);
 await setPhoto('student_1', first);
 check('students at the university open the current photo', (await opens('student_2', PHOTOS, first)) && (await opens('student_1', PHOTOS, first)));
-check('so do its admins', await opens('admin_1', PHOTOS, first));
+check("so does the university's administration, like everyone there", await opens('admin_1', PHOTOS, first));
+check('and the owner, who moderates every university', await opens('unify_owner', PHOTOS, first));
 check('nobody at another university does', !(await opens('student_3', PHOTOS, first)) && !(await opens('admin_2', PHOTOS, first)));
 r = await upload('student_2', PHOTOS, photoPath(1764370000001));
 check("nobody uploads into someone else's post", !!r.error, JSON.stringify(r));
 check("nobody deletes someone else's photo", (await remove('student_2', PHOTOS, [first])) === 0 && (await stored(PHOTOS, first)));
-check('an admin at another university deletes nothing', (await remove('admin_2', PHOTOS, [first])) === 0);
+check("no university's administration deletes anything", (await remove('admin_2', PHOTOS, [first])) === 0 && (await remove('admin_1', PHOTOS, [first])) === 0);
 
 // The poster replaces the photo: the new one becomes current, then the old file goes.
 const second = photoPath(1764380000000);
@@ -66,23 +68,25 @@ await setPhoto('student_1', null);
 check('a photo taken down is closed to other students at once', !(await opens('student_2', PHOTOS, second)));
 check('the poster deletes it afterwards', (await remove('student_1', PHOTOS, [second])) === 1);
 
-// An admin takes a photo down with a reason: the post stays, then the file goes.
+// The owner takes a photo down with a reason: the post stays, then the file goes.
 const third = photoPath(1764390000000);
 await upload('student_1', PHOTOS, third);
 await setPhoto('student_1', third);
 r = await user('admin_1', 'select public.remove_lost_item_photo($1, $2) as path', [bottle, 'Shows a student card']);
-check('an admin takes the photo down (audited)', value(r, 'path') === third, r.error);
-check('nobody but the poster and admins can open it now', !(await opens('student_2', PHOTOS, third)));
-check('the admin deletes the file afterwards', (await remove('admin_1', PHOTOS, [third])) === 1 && !(await stored(PHOTOS, third)));
+check("the university's administration cannot take it down", r.error?.includes('not_found'), r.error);
+r = await user('unify_owner', 'select public.remove_lost_item_photo($1, $2) as path', [bottle, 'Shows a student card']);
+check('the owner takes the photo down (audited)', value(r, 'path') === third, r.error);
+check('nobody but the poster and the owner can open it now', !(await opens('student_2', PHOTOS, third)) && !(await opens('admin_1', PHOTOS, third)));
+check('the owner deletes the file afterwards', (await remove('unify_owner', PHOTOS, [third])) === 1 && !(await stored(PHOTOS, third)));
 
-// An admin removes the whole post: the row goes first (audited), then its photo.
+// The owner removes the whole post: the row goes first (audited), then its photo.
 const fourth = photoPath(1764400000000);
 await upload('student_1', PHOTOS, fourth);
 await setPhoto('student_1', fourth);
-r = await user('admin_1', 'select public.remove_lost_item($1, $2)', [bottle, 'Not a real item']);
-check('an admin removes the post', !r.error, r.error);
+r = await user('unify_owner', 'select public.remove_lost_item($1, $2)', [bottle, 'Not a real item']);
+check('the owner removes the post', !r.error, r.error);
 check("the removed post's photo is closed to students", !(await opens('student_2', PHOTOS, fourth)) && !(await opens('student_1', PHOTOS, fourth)));
-check('the admin still deletes its photo afterwards', (await remove('admin_1', PHOTOS, [fourth])) === 1 && !(await stored(PHOTOS, fourth)));
+check('the owner still deletes its photo afterwards', (await remove('unify_owner', PHOTOS, [fourth])) === 1 && !(await stored(PHOTOS, fourth)));
 
 // The poster deletes their own post: the photo first, while the post still exists.
 r = await user('student_1', "insert into lost_items (kind, title, place) values ('lost', 'Black umbrella', 'Library') returning id");
@@ -116,15 +120,16 @@ check("nobody uploads under another university's path", !!r.error, JSON.stringif
 
 check('students at the university open files in shared folders', await opens('student_2', FILES, sharedFile));
 check('nobody else opens files in a private folder', !(await opens('student_2', FILES, privateFile)) && (await opens('student_1', FILES, privateFile)));
-check("admins open shared files but never a student's private files", (await opens('admin_1', FILES, sharedFile)) && !(await opens('admin_1', FILES, privateFile)));
+check("the university's administration opens shared files like any member, never a student's private files", (await opens('admin_1', FILES, sharedFile)) && !(await opens('admin_1', FILES, privateFile)));
 check('nobody at another university opens anything', !(await opens('student_3', FILES, sharedFile)) && !(await opens('admin_2', FILES, sharedFile)));
 check("nobody deletes someone else's files", (await remove('student_2', FILES, [sharedFile])) === 0 && (await remove('admin_1', FILES, [privateFile])) === 0);
 check('the owner deletes their own file', (await remove('student_1', FILES, [privateFile])) === 1);
 
-// An admin removes a shared folder: its files go first, while they can still be found, then the
+// The owner removes a shared folder: its files go first, while they can still be found, then the
 // folder (audited). In the other order the files would be left behind for good.
-check('an admin deletes the files of a shared folder', (await remove('admin_1', FILES, [sharedFile])) === 1 && !(await stored(FILES, sharedFile)));
-r = await user('admin_1', 'select public.remove_resource_folder($1, $2)', [shared, 'Copyrighted book scans']);
+check("the university's administration deletes none of its files", (await remove('admin_1', FILES, [sharedFile])) === 0);
+check('the owner deletes the files of a shared folder', (await remove('unify_owner', FILES, [sharedFile])) === 1 && !(await stored(FILES, sharedFile)));
+r = await user('unify_owner', 'select public.remove_resource_folder($1, $2)', [shared, 'Copyrighted book scans']);
 check('then removes the folder', !r.error, r.error);
 const orphan = `${ISI}/${mine}/1764370000003-Notes.pdf`;
 await upload('student_1', FILES, orphan);

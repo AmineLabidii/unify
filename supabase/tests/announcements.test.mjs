@@ -63,22 +63,32 @@ check('a club cannot edit another club\'s post', r.error?.includes('not_found'),
 r = await user('club_robotics', 'select update_announcement($1, $2, $3, null, $4, $5::timestamptz, null, $6, false, null)', [hackathon, 'Robotics hackathon, 2nd edition', '48 hours.', 'hackathon', soon, 'Lab 3']);
 check('the author edits their post', !r.error, r.error);
 
-// Post-moderation.
-r = await user('admin_1', 'select moderate_announcement($1, true, null)', [hackathon]);
+// Post-moderation: the owner (the Unify team) moderates; a university's administration doesn't.
+r = await user('owner_1', 'select moderate_announcement($1, true, null)', [hackathon]);
 check('hiding a post needs a reason', r.error?.includes('note_required'), r.error);
+r = await user('admin_1', 'select moderate_announcement($1, true, $2)', [hackathon, 'Spam']);
+check("the university's administration cannot moderate", r.error?.includes('not_found'), r.error);
 r = await user('admin_enit', 'select moderate_announcement($1, true, $2)', [hackathon, 'Spam']);
-check('admins of another university cannot moderate', r.error?.includes('not_found'), r.error);
-r = await user('admin_1', 'select moderate_announcement($1, true, $2)', [hackathon, 'The sign-up link is broken']);
-check('an admin hides a post with a reason', !r.error, r.error);
+check('nor can another university\'s administration', r.error?.includes('not_found'), r.error);
+r = await user('owner_1', 'select moderate_announcement($1, true, $2)', [hackathon, 'The sign-up link is broken']);
+check('the owner hides a post with a reason', !r.error, r.error);
 r = await user('student_1', 'select count(*)::int as n from announcements where id = $1', [hackathon]);
 check('students no longer see a hidden post', value(r, 'n') === 0, JSON.stringify(r));
+r = await user('admin_1', 'select count(*)::int as n from announcements where id = $1', [hackathon]);
+check("the administration doesn't see a club's hidden post", value(r, 'n') === 0, JSON.stringify(r));
 r = await user('club_robotics', 'select status, hidden_reason from announcements where id = $1', [hackathon]);
 check('the club still sees it, with the reason', value(r, 'status') === 'hidden' && value(r, 'hidden_reason') === 'The sign-up link is broken', JSON.stringify(r));
-r = await user('admin_1', "select action from audit_events where target_id = $1 order by id", [hackathon]);
+r = await user('owner_1', "select action from audit_events where target_id = $1 order by id", [hackathon]);
 check('posting, editing and hiding are audited', JSON.stringify(r.rows?.map((x) => x.action)) === JSON.stringify(['announcement.published', 'announcement.edited', 'announcement.hidden']), JSON.stringify(r.rows));
-r = await user('admin_1', 'select moderate_announcement($1, false, null)', [hackathon]);
+r = await user('admin_1', 'select count(*)::int as n from audit_events');
+check("the administration doesn't read the audit trail", value(r, 'n') === 0, JSON.stringify(r));
+r = await user('owner_1', 'select moderate_announcement($1, false, null)', [hackathon]);
 r = await user('student_1', 'select count(*)::int as n from announcements where id = $1', [hackathon]);
 check('a restored post is visible again', value(r, 'n') === 1, JSON.stringify(r));
+r = await user('owner_1', 'select moderate_announcement($1, true, $2)', [news, 'Wrong date']);
+r = await user('admin_1', 'select status from announcements where id = $1', [news]);
+check('the administration still sees its own stream when the owner hides a post', value(r, 'status') === 'hidden', JSON.stringify(r));
+r = await user('owner_1', 'select moderate_announcement($1, false, null)', [news]);
 
 // Following.
 r = await user('student_1', 'insert into club_follows (student_id, club_id) values ($1, $2)', ['student_1', ROBOTICS]);

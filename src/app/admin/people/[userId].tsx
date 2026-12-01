@@ -54,12 +54,8 @@ export default function AccountDetail() {
   }
 
   const target = account.data;
-  const isOwnerMe = me.data?.role === 'owner';
-  const canManage =
-    target.id !== me.data?.id &&
-    target.role !== 'owner' &&
-    target.status !== 'revoked' &&
-    (isOwnerMe || target.role !== 'admin');
+  // People belong to the owner (the route is owner-only); the database checks the same.
+  const canManage = target.id !== me.data?.id && target.role !== 'owner' && target.status !== 'revoked';
 
   async function change(status: Target) {
     setMessage(null);

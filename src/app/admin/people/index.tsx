@@ -29,15 +29,13 @@ import {
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
 import { tx } from '@/i18n/tx';
-import { useProfile } from '@/lib/profile';
 import { useTheme } from '@/theme/ThemeProvider';
 import { type Href } from 'expo-router';
 
-/** Invitations to join this university's staff and club accounts. */
+/** The owner's people: invitations and accounts, at every university. */
 export default function People() {
   const { t } = useTranslation();
   const router = useRouter();
-  const profile = useProfile();
   const invitations = useInvitations();
   const [message, setMessage] = useState<{ tone: 'success' | 'warning'; text: string } | null>(null);
 
@@ -45,7 +43,7 @@ export default function People() {
     <Screen width="reading" onRefresh={() => invitations.refetch()}>
       <AreaHeader
         title={t('admin.people.title')}
-        subtitle={t('admin.people.subtitle', { university: profile.data?.university.name ?? '' })}
+        subtitle={t('admin.people.subtitle')}
         settingsHref="/admin/settings"
       />
       <View className="mt-4">

@@ -9,6 +9,7 @@ const ENIT = '00000000-0000-0000-0000-000000000002';
 await db.exec(`
   insert into universities (id, slug, name) values ('${ISI}', 'isi', 'ISI'), ('${ENIT}', 'enit', 'ENIT');
   insert into user_profiles (id, university_id, role, email) values
+    ('owner_1', '${ISI}', 'owner', 'owner@unify.tn'),
     ('admin_1', '${ISI}', 'admin', 'a@admin.isi.tn'), ('student_1', '${ISI}', 'student', 's1@isi.utm.tn'),
     ('student_2', '${ISI}', 'student', 's2@isi.utm.tn'), ('student_3', '${ISI}', 'student', 's3@isi.utm.tn'),
     ('student_enit', '${ENIT}', 'student', 'e@enit.utm.tn');
@@ -37,10 +38,17 @@ r = await user('student_2', 'select count(*)::int as n from resources');
 check('files in public folders are readable', value(r, 'n') === 1, JSON.stringify(r));
 r = await user('student_2', 'select remove_resource_folder($1, $2)', [shared, 'Spam']);
 check('students cannot remove others\' folders', r.error?.includes('not_found'), r.error);
-r = await user('admin_1', 'select remove_resource_folder($1, $2)', [priv, 'Spam']);
-check('admins cannot touch private folders', r.error?.includes('not_found'), r.error);
 r = await user('admin_1', 'select remove_resource_folder($1, $2)', [shared, 'Copyrighted textbook']);
-check('admins remove a public folder with a reason, audited', !r.error, r.error);
+check("the university's administration cannot remove folders (the owner moderates)", r.error?.includes('not_found'), r.error);
+r = await user('student_enit', "insert into resource_folders (name, subject, visibility) values ('Signals', 'Maths', 'public') returning id");
+r = await user('owner_1', "select count(*)::int as n from resource_folders where visibility = 'public'");
+check("the owner reads every university's shared folders, to moderate", value(r, 'n') === 2, JSON.stringify(r));
+r = await user('owner_1', 'select count(*)::int as n from resource_folders where id = $1', [priv]);
+check("the owner never sees a student's private folder", value(r, 'n') === 0, JSON.stringify(r));
+r = await user('owner_1', 'select remove_resource_folder($1, $2)', [priv, 'Spam']);
+check('nor touches it', r.error?.includes('not_found'), r.error);
+r = await user('owner_1', 'select remove_resource_folder($1, $2)', [shared, 'Copyrighted textbook']);
+check('the owner removes a public folder with a reason, audited', !r.error, r.error);
 r = await user('student_1', 'select count(*)::int as n from resources');
 check('…and its files go with it', value(r, 'n') === 0, JSON.stringify(r));
 

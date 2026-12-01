@@ -131,6 +131,7 @@ export function useApplications(filter: QueueFilter) {
   return useQuery<Application[]>({
     queryKey: ['applications', filter],
     queryFn: async () => {
+      if (env.previewRole) return PREVIEW_APPLICATIONS.filter((a) => (filter === 'open') === OPEN.includes(a.status));
       if (!supabase) return [];
       const statuses = filter === 'open' ? ['pending', 'needs_info'] : ['approved', 'rejected'];
       const { data, error } = await supabase
@@ -150,6 +151,10 @@ export function useApplication(id: string | undefined) {
     queryKey: ['application', id],
     enabled: Boolean(id),
     queryFn: async () => {
+      if (env.previewRole) {
+        const application = PREVIEW_APPLICATIONS.find((a) => a.id === id);
+        return application ? { application, invitation: null } : null;
+      }
       if (!supabase || !id) return null;
       const { data, error } = await supabase.from('account_applications').select('*').eq('id', id).maybeSingle();
       if (error) throw toAdminError(error);
@@ -208,12 +213,17 @@ export function useInvitations() {
   });
 }
 
+/** The owner invites a psychologist straight to the university they pick. */
 export function useInvitePsychologist() {
   const queryClient = useQueryClient();
-  return useMutation<{ invitationId: string }, AdminError, { email: string; name: string }>({
-    mutationFn: async ({ email, name }) => {
+  return useMutation<{ invitationId: string }, AdminError, { email: string; name: string; universityId: string }>({
+    mutationFn: async ({ email, name, universityId }) => {
       if (!supabase) throw new AdminError('unknown');
-      const { data, error } = await supabase.rpc('invite_psychologist', { p_email: email, p_name: name });
+      const { data, error } = await supabase.rpc('invite_psychologist', {
+        p_email: email,
+        p_name: name,
+        p_university: universityId,
+      });
       if (error) throw toAdminError(error);
       return { invitationId: (data as { invitation_id: string }).invitation_id };
     },
@@ -274,15 +284,41 @@ export function useSendInvitation() {
   });
 }
 
-// Dev preview: one event of each kind an admin meets most, newest first.
+// Dev preview: one event of each kind the owner meets most, newest first. The administration
+// moves reports along; everything else here is the owner's (decision 36).
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
 const PREVIEW_AUDIT: AuditEvent[] = [
-  { id: 6, occurredAt: minutesAgo(12), actorRole: 'admin', action: 'announcement.hidden', targetType: 'announcement', targetId: 'c3', details: { stream: 'club', title: 'Free phones for the first 50 people', reason: 'Not a club event.' } },
+  { id: 6, occurredAt: minutesAgo(12), actorRole: 'owner', action: 'announcement.hidden', targetType: 'announcement', targetId: 'c3', details: { stream: 'club', title: 'Free phones for the first 50 people', reason: 'Not a club event.' } },
   { id: 5, occurredAt: minutesAgo(95), actorRole: 'admin', action: 'report.status_changed', targetType: 'maintenance_report', targetId: 'r2', details: { from: 'open', to: 'in_progress', category: 'plumbing' } },
   { id: 4, occurredAt: minutesAgo(240), actorRole: 'psychologist', action: 'care.thresholds_updated', targetType: 'university', targetId: 'preview', details: {} },
-  { id: 3, occurredAt: minutesAgo(60 * 26), actorRole: 'admin', action: 'lost_item.removed', targetType: 'lost_item', targetId: 'l9', details: { title: 'Student card, name visible', reason: 'Shows a student ID number.' } },
-  { id: 2, occurredAt: minutesAgo(60 * 50), actorRole: 'admin', action: 'application.approved', targetType: 'account_application', targetId: 'a1', details: { organization: 'Robotics Club' } },
+  { id: 3, occurredAt: minutesAgo(60 * 26), actorRole: 'owner', action: 'lost_item.removed', targetType: 'lost_item', targetId: 'l9', details: { title: 'Student card, name visible', reason: 'Shows a student ID number.' } },
+  { id: 2, occurredAt: minutesAgo(60 * 50), actorRole: 'owner', action: 'application.approved', targetType: 'account_application', targetId: 'a1', details: { organization: 'Robotics Club' } },
   { id: 1, occurredAt: minutesAgo(60 * 75), actorRole: null, action: 'profile.self_registered', targetType: 'user_profile', targetId: 'u1', details: {} },
+];
+
+// Dev preview: what the owner's queue looks like on a normal day.
+const OPEN: ApplicationStatus[] = ['pending', 'needs_info'];
+const PREVIEW_APPLICATIONS: Application[] = [
+  {
+    id: 'preview-app-debate', kind: 'club', universityId: 'preview', organizationName: 'Debate Club',
+    contactName: 'Nour Ben Salah', contactEmail: 'nour.bensalah@preview.tn', roleTitle: 'President',
+    description: 'Weekly debates in Arabic, French and English, open to every student.',
+    proof: 'Founding members list and a letter from our faculty sponsor.', proofUrl: null, status: 'pending',
+    reviewerNote: null, createdAt: minutesAgo(60 * 20), decidedAt: null,
+  },
+  {
+    id: 'preview-app-affairs', kind: 'admin', universityId: 'preview', organizationName: 'Student affairs office',
+    contactName: 'Karim Jaziri', contactEmail: 'karim.jaziri@preview.tn', roleTitle: 'Head of student affairs',
+    description: 'We publish exam timetables, room changes and scholarship news for the whole faculty.',
+    proof: 'Staff address on the university domain; the director can confirm.', proofUrl: null, status: 'pending',
+    reviewerNote: null, createdAt: minutesAgo(60 * 6), decidedAt: null,
+  },
+  {
+    id: 'preview-app-robotics', kind: 'club', universityId: 'preview', organizationName: 'Robotics Club',
+    contactName: 'Yasmine Ben Ali', contactEmail: 'robotics@preview.tn', roleTitle: 'President',
+    description: 'We build robots and run soldering workshops every week.', proof: null, proofUrl: null,
+    status: 'approved', reviewerNote: null, createdAt: minutesAgo(60 * 80), decidedAt: minutesAgo(60 * 50),
+  },
 ];
 
 export function useAuditLog() {

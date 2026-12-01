@@ -207,8 +207,10 @@ r = await user('psych_1', updateSql, rule({}));
 check('a psychologist changes the rule', value(r, 's')?.thresholds?.mood_days === 3 && value(r, 's')?.thresholds_updated_by === 'Amira Ben Ali', r.error);
 r = await user('psych_3', 'select get_care_settings() as s');
 check('each university keeps its own rule', value(r, 's')?.thresholds?.mood_days === 4, JSON.stringify(r));
-r = await user('admin_1', "select details from audit_events where action = 'care.thresholds_updated'");
+r = await user('owner_1', "select details from audit_events where action = 'care.thresholds_updated'");
 check('rule changes are on the audit trail (no personal data in them)', r.rows?.length === 1 && !JSON.stringify(r.rows).includes('student'), JSON.stringify(r));
+r = await user('admin_1', "select count(*)::int as n from audit_events where action = 'care.thresholds_updated'");
+check("a university's administration doesn't read the trail at all", value(r, 'n') === 0, JSON.stringify(r));
 
 // The new rule applies from the next check-in: student_1 is sharing with three low days.
 r = await user('student_1', "select set_health_sharing(true, null, 1, 'en') as s");

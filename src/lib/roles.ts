@@ -12,7 +12,7 @@ export function isRole(value: unknown): value is Role {
 export const ROLE_HOME: Record<Role, Href> = {
   student: '/home',
   club: '/club',
-  admin: '/admin/applications',
+  admin: '/admin/news', // a university's administration: its news and maintenance reports
   psychologist: '/care',
-  owner: '/admin/applications', // the owner uses the admin console, across all universities
+  owner: '/admin/applications', // the Unify team: accounts, moderation and the audit trail, everywhere
 };

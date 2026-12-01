@@ -44,13 +44,16 @@ r = await as('authenticated', { sub: 'user_a' }, 'select action, actor_role from
 ok('a student sees audit events about themselves only', r.rows?.length === 1 && r.rows[0].action === 'profile.self_registered', JSON.stringify(r.rows ?? r.error));
 r = await as('authenticated', { sub: 'user_a' }, "insert into audit_events (action) values ('fake.event')");
 ok('nobody can insert audit events through the API', !!r.error, r.error);
-// Promote user_b to admin via the superuser (stands in for the milestone-2 approval function).
+// Promote user_b via the superuser (stands in for the milestone-2 approval function).
 await db.exec("update user_profiles set role='admin' where id='user_b'");
 r = await as('authenticated', { sub: 'user_b' }, 'select id from user_profiles order by id');
-ok('an admin reads profiles in their university', r.rows?.length === 2, JSON.stringify(r.rows ?? r.error));
+ok("a university's administration reads only its own profile (people are the owner's)", r.rows?.length === 1, JSON.stringify(r.rows ?? r.error));
+await db.exec("update user_profiles set role='owner' where id='user_b'");
+r = await as('authenticated', { sub: 'user_b' }, 'select id from user_profiles order by id');
+ok('the owner reads every profile', r.rows?.length === 2, JSON.stringify(r.rows ?? r.error));
 await db.exec("update user_profiles set status='suspended' where id='user_b'");
 r = await as('authenticated', { sub: 'user_b' }, 'select id from user_profiles order by id');
-ok('a suspended admin loses admin reads', r.rows?.length === 1, JSON.stringify(r.rows ?? r.error));
+ok('a suspended owner loses those reads', r.rows?.length === 1, JSON.stringify(r.rows ?? r.error));
 r = await as('authenticated', { sub: 'user_b', email: 'b@etudiant.isi.utm.tn' }, 'select ensure_my_profile() as p');
 ok('a suspended account still learns its status', r.rows?.[0]?.p?.status === 'suspended');
 let e = null; try { await db.exec("update audit_events set action='x.y'"); } catch (err) { e = err.message; }

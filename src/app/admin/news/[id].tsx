@@ -13,9 +13,10 @@ import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { tx } from '@/i18n/tx';
 import { useDeletePost, useModeratePost, usePost } from '@/lib/announcements';
+import { useProfile } from '@/lib/profile';
 import { useSession } from '@/lib/auth';
 
-/** A post seen by the administration: edit or delete your own news; hide or restore anything. */
+/** A post in the console: the administration edits or deletes its own news; the owner hides or restores. */
 export default function AdminPost() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -27,7 +28,9 @@ export default function AdminPost() {
   const [reason, setReason] = useState('');
   const [hiding, setHiding] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const profile = useProfile();
   const mine = session.status === 'signed-in' && post.data?.authorId === session.userId;
+  const moderates = profile.data?.role === 'owner';
   const error = moderate.error ?? remove.error;
 
   return (
@@ -44,33 +47,35 @@ export default function AdminPost() {
               {mine ? (
                 <Button label={t('posts.edit')} icon="edit" variant="outline" onPress={() => router.push({ pathname: '/admin/news/compose', params: { id: post.data!.id } })} />
               ) : null}
-              <Section title={post.data.status === 'hidden' ? t('posts.moderation.restore') : t('posts.moderation.hide')} first>
-                {post.data.status === 'hidden' ? (
-                  <Button
-                    label={t('posts.moderation.restore')}
-                    icon="eye"
-                    variant="secondary"
-                    loading={moderate.isPending}
-                    onPress={() => moderate.mutate({ id: post.data!.id, hide: false, reason: null })}
-                  />
-                ) : hiding ? (
-                  <View className="gap-3">
-                    <TextField label={t('posts.moderation.reason')} value={reason} onChangeText={setReason} multiline maxLength={500} />
-                    <View className="flex-row flex-wrap gap-3">
-                      <Button
-                        label={t('posts.moderation.hideConfirm')}
-                        icon="eyeOff"
-                        variant="danger"
-                        loading={moderate.isPending}
-                        onPress={() => moderate.mutate({ id: post.data!.id, hide: true, reason: reason.trim() || null }, { onSuccess: () => setHiding(false) })}
-                      />
-                      <Button label={t('common.cancel')} variant="ghost" onPress={() => setHiding(false)} />
+              {moderates ? (
+                <Section title={post.data.status === 'hidden' ? t('posts.moderation.restore') : t('posts.moderation.hide')} first>
+                  {post.data.status === 'hidden' ? (
+                    <Button
+                      label={t('posts.moderation.restore')}
+                      icon="eye"
+                      variant="secondary"
+                      loading={moderate.isPending}
+                      onPress={() => moderate.mutate({ id: post.data!.id, hide: false, reason: null })}
+                    />
+                  ) : hiding ? (
+                    <View className="gap-3">
+                      <TextField label={t('posts.moderation.reason')} value={reason} onChangeText={setReason} multiline maxLength={500} />
+                      <View className="flex-row flex-wrap gap-3">
+                        <Button
+                          label={t('posts.moderation.hideConfirm')}
+                          icon="eyeOff"
+                          variant="danger"
+                          loading={moderate.isPending}
+                          onPress={() => moderate.mutate({ id: post.data!.id, hide: true, reason: reason.trim() || null }, { onSuccess: () => setHiding(false) })}
+                        />
+                        <Button label={t('common.cancel')} variant="ghost" onPress={() => setHiding(false)} />
+                      </View>
                     </View>
-                  </View>
-                ) : (
-                  <Button label={t('posts.moderation.hide')} icon="eyeOff" variant="outline" onPress={() => setHiding(true)} />
-                )}
-              </Section>
+                  ) : (
+                    <Button label={t('posts.moderation.hide')} icon="eyeOff" variant="outline" onPress={() => setHiding(true)} />
+                  )}
+                </Section>
+              ) : null}
               {mine ? (
                 confirmDelete ? (
                   <View className="gap-3">

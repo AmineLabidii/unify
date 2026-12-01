@@ -10,7 +10,7 @@ Dashboard names below are from Clerk's dashboard as of November 2026.
 1. In the Clerk dashboard, create an application with **Email** and **Password**. Turn off phone, username and social logins for now.
 2. **User & authentication → Email**: keep **Sign-up with email**, **Verify at sign-up** and the **Email verification code** method on (the app's verify screen expects a 6-digit code).
 3. **User & authentication → Password**: keep it on. New Clerk apps require **15 characters** (NIST's minimum for a password used on its own) and refuse breached passwords. The app checks the same number before it asks Clerk (`PASSWORD_MIN_LENGTH` in `src/lib/auth/errors.ts`); if you change one, change the other, and the `auth.newPasswordHint` and `auth.errors.password_short` strings.
-4. **User & authentication → Multi-factor**: turn on **Authenticator application** and **Backup codes**, and save. Admins and the owner must set up two-step sign-in before their console opens. Leave **Require multi-factor authentication** off: it would force it on students too. Clerk marks both options **Pro**: free on a development instance, part of a paid plan on a production one.
+4. **User & authentication → Multi-factor**: turn on **Authenticator application** and **Backup codes**, and save. Administration accounts and the owner must set up two-step sign-in before their console opens. Leave **Require multi-factor authentication** off: it would force it on students too. Clerk marks both options **Pro**: free on a development instance, part of a paid plan on a production one.
 5. **Developer → API keys**: copy the **Publishable key** into `.env` as `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`, and the **Secret key** (named "default") as `CLERK_SECRET_KEY`. The secret key is only used by the invitation Edge Function and never ships in the app. Note the **Frontend API URL** on the same page (like `https://your-app.clerk.accounts.dev`); step 3 needs it.
 
 ## 2. Clerk: connect it to Supabase
@@ -88,10 +88,12 @@ npx supabase secrets set --project-ref <your-project-ref> APP_URL=http://localho
 your hosted web app later (set it again then). `--no-verify-jwt` is right here: the function
 forwards the admin's Clerk token to Postgres, which checks it on every query.
 
-## 8. The owner account (it approves each university's first admin)
+## 8. The owner account (it approves every account that isn't a student)
 
-The owner is the root account: it adds universities and approves each one's first
-administration account. With the app running (`npm run web`), run once:
+The owner is the Unify team's account: it adds universities, approves every club, administration
+and psychologist application, moderates, and keeps the audit log (decision 36 in HANDOFF). A
+university's administration account only posts its news and follows up on maintenance reports.
+With the app running (`npm run web`), run once:
 
 ```bash
 OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=insat npm run owner:invite
@@ -99,7 +101,7 @@ OWNER_EMAIL=you@example.com UNIVERSITY_SLUG=insat npm run owner:invite
 
 It saves the owner invitation and, because `CLERK_SECRET_KEY` is in `.env`, has Clerk email the
 owner an invitation link. (`npm run invite -- --role owner --email you@example.com --university insat` does the same;
-`npm run invite` also makes a university's first admin, a psychologist or a club account, see step 11.) Open the link on the computer running the app, set a password, then
+`npm run invite` also makes an administration, a psychologist or a club account, see step 11.) Open the link on the computer running the app, set a password, then
 set up two-step sign-in when the console asks. Running the command again re-sends the email.
 
 ### Two-step sign-in, enforced by the database
@@ -116,12 +118,12 @@ Admin and owner accounts must turn on two-step sign-in before the console opens.
 
 ## 9. Health (nothing to deploy)
 
-Health runs entirely in Postgres (migration `20261129000100_health_core.sql`, applied with the others in step 4). Every university starts with placeholder values for the rule that decides when a sharing student appears to the psychologists (the last 7 days; low mood on 4, poor sleep on 5 or high stress on 5 of them). Once a psychologist account exists (invite one from the admin console: People → Invite a psychologist), they:
+Health runs entirely in Postgres (migration `20261129000100_health_core.sql`, applied with the others in step 4). Every university starts with placeholder values for the rule that decides when a sharing student appears to the psychologists (the last 7 days; low mood on 4, poor sleep on 5 or high stress on 5 of them). Once a psychologist account exists (they apply, or the owner invites one: People → Invite a psychologist), they:
 
 1. open **Rule** and adjust the values to how their service works;
 2. open **Settings → Service details** and fill in the service's name, place, hours and contact, which students see on "Need to talk?".
 
-Admins and the owner never see anything about health, not even anonymous averages: no screen, no function, no table (`supabase/tests/health.test.mjs` calls every health function as an admin and as the owner and expects a refusal). The earlier optional campus-trends view is removed by `20261202000100_no_campus_trends.sql`.
+Neither the owner nor a university's administration ever sees anything about health, not even anonymous averages: no screen, no function, no table (`supabase/tests/health.test.mjs` calls every health function as an admin and as the owner and expects a refusal). The earlier optional campus-trends view is removed by `20261202000100_no_campus_trends.sql`.
 
 ## 10. News, Campus and Study (nothing to deploy)
 
@@ -143,7 +145,7 @@ These run on the migrations from step 4 (`20261130000100_announcements.sql`, `�
    npm run invite -- --role psychologist --email you+psy@gmail.com  --university demo --name "Dr. Leila Ben Salah"
    npm run invite -- --role club         --email you+club@gmail.com --university demo --club "Robotics Club"
    ```
-   Open each link on the computer running the app and set a password. The psychologist sees Sami and Ines, who had a hard week; the club account posts as the Robotics Club. Admins and the owner can also invite and approve people from the console, at their own university.
+   Open each link on the computer running the app and set a password. The psychologist sees Sami and Ines, who had a hard week; the club account posts as the Robotics Club. The owner can also approve applications and invite psychologists from the console, for any university.
 
 **Four test accounts (development instance only).** After the demo data, run `supabase/seed/test-accounts.sql` in the SQL editor. Then sign up in the app (Create an account → Student) with each address, any password of 15 characters or more, and the code `424242` (Clerk development instances accept it for `+clerk_test` addresses and send no email):
 
@@ -151,7 +153,7 @@ These run on the migrations from step 4 (`20261130000100_announcements.sql`, `�
 |---|---|
 | `unify.student+clerk_test@example.org` | a student at Demo University |
 | `unify.club+clerk_test@example.org` | the club account of "Test Club" |
-| `unify.admin+clerk_test@example.org` | an admin (sets up two-step sign-in with an authenticator app first) |
+| `unify.admin+clerk_test@example.org` | the administration of Demo University: posts news, follows up on reports (sets up two-step sign-in with an authenticator app first) |
 | `unify.psychologist+clerk_test@example.org` | a psychologist, who sees Sami and Ines |
 
 Never run it on a production instance: anyone who knows the addresses could claim them.

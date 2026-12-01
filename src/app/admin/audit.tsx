@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { AreaHeader } from '@/components/area/AreaHeader';
+import { RoleGate } from '@/components/auth/RoleGate';
 import { Screen } from '@/components/layout/Screen';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
@@ -31,8 +32,16 @@ const ICONS: Record<string, IconName> = {
   care: 'sliders',
 };
 
-/** The append-only trail of privileged actions. Transparency is the point. */
-export default function AuditLog() {
+/** The append-only trail of privileged actions, for the owner. Transparency is the point. */
+export default function AuditLogGate() {
+  return (
+    <RoleGate role="owner">
+      <AuditLog />
+    </RoleGate>
+  );
+}
+
+function AuditLog() {
   const { t } = useTranslation();
   const log = useAuditLog();
   return (

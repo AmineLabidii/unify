@@ -7,7 +7,7 @@ Expo codebase for iOS, Android and the web. Built for the IEEE SIGHT "Vision 17.
 Students get five sections: **Home**, **Health**, **Study**, **Campus** and **Announcements**.
 Health is a short daily check-in that stays private by default. A university psychologist sees
 a student only if that student opted in and their own check-ins cross a threshold the
-psychologist set. Nothing ever diagnoses or labels anyone, and admins never see health data.
+psychologist set. Nothing ever diagnoses or labels anyone, and neither the owner nor a university's administration ever sees health data.
 
 > **Status:** milestones 1 to 4 are built and checked in the dev preview, and milestone 5 is done
 > as far as a cloud session can take it: accessibility, translations, demo data, moderation,
@@ -19,9 +19,9 @@ psychologist set. Nothing ever diagnoses or labels anyone, and admins never see 
 
 - **Students:** a daily check-in (mood, sleep, stress) with private trends; opt-in sharing with the university's psychologists, in the brief's exact words; "Need to talk?" with emergency numbers; News from the administration and clubs (follow clubs, upcoming events on Home); Lost and found and maintenance reports; shared and private study folders, a study-group finder and a focus timer with sounds (on phones, a notification when time is up). Home, News, Campus and Study open offline with the last data; health data is never stored on the device.
 - **Clubs:** a studio to post events (hackathons, competitions, workshops, shows, talks).
-- **Administration:** applications and invitations, accounts (pause, resume, close), news, moderation of club posts, lost-and-found posts and shared folders, maintenance reports, and the audit log. Two-step sign-in required. No health data, ever.
+- **Administration** (a university's own account, like a club's): posts the administration's news (Important, Opportunity, Deadline, Info) and follows up on maintenance reports. Two-step sign-in required. No health data, ever.
 - **Psychologists:** the students who share and meet the rule (which they set), by name; reach out with times to choose from; booked chats; private notes.
-- **Owner:** universities and their email domains, across the whole platform.
+- **Owner** (the Unify team, one or more accounts): approves every club, administration and psychologist account, sends and withdraws invitations, pauses and closes accounts, moderates posts, lost-and-found and shared folders, keeps the audit log, and manages universities and their email domains, across the whole platform. Two-step sign-in required. No health data, ever.
 
 ## Quick start
 

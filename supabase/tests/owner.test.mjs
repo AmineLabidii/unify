@@ -41,27 +41,29 @@ check('a new student domain works for sign-up right away', (r.rows ?? []).some((
 r = await user('owner_1', "select remove_university_domain('enit.utm.tn')");
 check('the owner removes a domain', !r.error, r.error);
 
-r = await user('admin_1', "select set_account_status('student_1', 'suspended', '')");
+r = await user('owner_1', "select set_account_status('student_1', 'suspended', '')");
 check('pausing an account needs a reason', r.error?.includes('note_required'), r.error);
 r = await user('student_1', "select set_account_status('club_1', 'suspended', 'spam')");
 check('students cannot pause accounts', r.error?.includes('not_allowed'), r.error);
+r = await user('admin_1', "select set_account_status('club_1', 'suspended', 'Posted spam twice')");
+check("a university's administration cannot pause accounts (people are the owner's)", r.error?.includes('not_allowed'), r.error);
 r = await user('admin_1', "select set_account_status('admin_2', 'suspended', 'test')");
-check('admins cannot pause other admins', r.error?.includes('not_allowed'), r.error);
-r = await user('admin_1', "select set_account_status('admin_1', 'suspended', 'test')");
+check('nor other administration accounts', r.error?.includes('not_allowed'), r.error);
+r = await user('owner_1', "select set_account_status('owner_1', 'suspended', 'test')");
 check('nobody pauses themselves', r.error?.includes('not_yourself'), r.error);
 r = await user('admin_1', "select set_account_status('owner_1', 'suspended', 'test')");
 check('the owner cannot be paused', r.error?.includes('not_allowed'), r.error);
-r = await user('admin_1', "select set_account_status('club_1', 'suspended', 'Posted spam twice')");
-check('an admin pauses a club account', !r.error, r.error);
+r = await user('owner_1', "select set_account_status('club_1', 'suspended', 'Posted spam twice')");
+check('the owner pauses a club account', !r.error, r.error);
 r = await user('club_1', 'select count(*)::int as n from clubs');
 check('a paused account loses access at once', r.rows?.[0]?.n === 0, JSON.stringify(r));
-r = await user('admin_1', "select set_account_status('club_1', 'active', 'Talked it through')");
-check('an admin resumes the account', !r.error, r.error);
+r = await user('owner_1', "select set_account_status('club_1', 'active', 'Talked it through')");
+check('the owner resumes the account', !r.error, r.error);
 r = await user('owner_1', "select set_account_status('admin_2', 'revoked', 'Left the university')");
-check('the owner closes an admin account', !r.error, r.error);
+check('the owner closes an administration account', !r.error, r.error);
 r = await user('owner_1', "select set_account_status('admin_2', 'active', 'Oops')");
 check('closing an account is final', r.error?.includes('account_closed'), r.error);
-r = await user('admin_1', "select action, details->>'reason' as reason from audit_events where action like 'account.%' order by id");
+r = await user('owner_1', "select action, details->>'reason' as reason from audit_events where action like 'account.%' order by id");
 const trail = (r.rows ?? []).map((x) => `${x.action}:${x.reason}`);
 check('every status change is audited with its reason',
   trail.includes('account.suspended:Posted spam twice') && trail.includes('account.reactivated:Talked it through') && trail.includes('account.closed:Left the university'),

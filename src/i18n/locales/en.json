@@ -26,7 +26,7 @@
   "roles": {
     "student": "Student",
     "club": "Club",
-    "admin": "Admin",
+    "admin": "Administration",
     "psychologist": "Psychologist",
     "owner": "Owner"
   },
@@ -104,7 +104,7 @@
       "verification_expired": "That code has expired. Send a new one.",
       "verification_failed": "That code didn't work. Send a new one and try again.",
       "too_many_requests": "Too many tries. Wait a minute, then try again.",
-      "second_factor_required": "This account needs a second verification step that this app can't complete yet. Contact your university admin.",
+      "second_factor_required": "This account needs a second verification step that this app can't complete yet. Contact the Unify team.",
       "not_ready": "Sign-in is still starting. Try again in a moment.",
       "network": "You seem to be offline. Check your connection and try again.",
       "unknown": "Something went wrong. Try again."
@@ -672,8 +672,8 @@
   },
   "areas": {
     "admin": {
-      "title": "Admin console",
-      "body": "Review account applications, moderate posts and keep the audit log for {{university}}."
+      "title": "Administration",
+      "body": "Post news for {{university}} and follow up on maintenance reports."
     },
     "care": {
       "title": "Care",
@@ -681,7 +681,7 @@
     },
     "owner": {
       "title": "Owner console",
-      "body": "Set up universities, appoint their first admin and read the full audit trail."
+      "body": "Review account applications, moderate, manage people and read the audit trail, for every university."
     },
     "club": {
       "title": "Club studio",
@@ -697,15 +697,15 @@
     },
     "pending": {
       "title": "Your account is almost ready",
-      "body": "An administrator still needs to finish setting it up. You'll be able to sign in once they do."
+      "body": "The Unify team still needs to finish setting it up. You'll be able to sign in once they do."
     },
     "suspended": {
       "title": "Your account is paused",
-      "body": "An administrator paused this account. If you think this is a mistake, contact your university's student office."
+      "body": "The Unify team paused this account. If you think this is a mistake, contact your university's student office."
     },
     "revoked": {
       "title": "This account is closed",
-      "body": "An administrator closed this account. Contact your university's student office if you need it back."
+      "body": "The Unify team closed this account. Contact your university's student office if you need it back."
     }
   },
   "problems": {
@@ -754,7 +754,7 @@
   "apply": {
     "club": {
       "title": "Apply for a club account",
-      "intro": "Tell us about your club. An administrator of your university reviews every application, usually within a few days.",
+      "intro": "Tell us about your club. The Unify team reviews every application, usually within a few days.",
       "organization": "Club name",
       "role": "Your role in the club",
       "roleHint": "For example: president, secretary.",
@@ -803,9 +803,9 @@
     },
     "sent": {
       "title": "Application sent",
-      "body": "Thanks, {{name}}. An administrator of {{university}} will review it, usually within a few days.",
+      "body": "Thanks, {{name}}. The Unify team will review it, usually within a few days.",
       "nextTitle": "What happens next",
-      "step1": "An administrator reviews your application.",
+      "step1": "The Unify team reviews your application.",
       "step2": "If it's approved, an invitation arrives at {{email}}.",
       "step3": "Open it, set a password, and you're in.",
       "reference": "Your reference",
@@ -814,7 +814,7 @@
     },
     "psychologist": {
       "title": "Apply for a psychologist account",
-      "intro": "An approved psychologist sees the students who choose to share their check-ins, so the university checks every application first, usually within a few days.",
+      "intro": "An approved psychologist sees the students who choose to share their check-ins, so the Unify team checks every application first, usually within a few days.",
       "organization": "Centre or practice",
       "role": "Your title",
       "roleHint": "For example: clinical psychologist.",
@@ -833,15 +833,18 @@
       "audit": "Audit log",
       "universities": "Universities",
       "news": "News",
+      "moderation": "Moderation",
       "reports": "Reports"
     },
     "applications": {
       "title": "Applications",
+      "subtitle": "Club, administration and psychologist accounts, at every university.",
       "open": "Waiting",
       "decided": "Decided",
       "emptyOpen": "No applications waiting. New ones show up here.",
       "emptyDecided": "Nothing decided yet.",
       "byOn": "{{name}}, {{date}}",
+      "byOnAt": "{{name}}, {{university}}, {{date}}",
       "submitted": "Sent {{date}}",
       "kind": {
         "club": "Club",
@@ -858,6 +861,7 @@
     "review": {
       "title": "Application",
       "contact": "Contact",
+      "university": "University",
       "name": "Name",
       "role": "Role",
       "email": "Email",
@@ -894,7 +898,7 @@
     },
     "people": {
       "title": "People",
-      "subtitle": "Invitations to join {{university}}.",
+      "subtitle": "Invitations and accounts, at every university.",
       "invite": "Invite a psychologist",
       "invitations": "Invitations",
       "empty": "No invitations yet.",
@@ -910,7 +914,7 @@
     },
     "invite": {
       "title": "Invite a psychologist",
-      "intro": "Psychologists are provided by the university, so they don't apply. They receive an invitation by email and only ever see students who chose to share their check-ins.",
+      "intro": "Psychologists can apply, or you can invite one directly. They get an invitation by email and only ever see students who chose to share their check-ins.",
       "name": "Name",
       "email": "Email",
       "submit": "Send invitation",
@@ -988,8 +992,8 @@
       "slugHint": "Lowercase letters, digits and dashes, for example isi or enit.",
       "save": "Save university",
       "counts": "$t(admin.universities.admins, {\"count\": {{admins}} }), $t(admin.universities.students, {\"count\": {{students}} })",
-      "admins_one": "{{count}} admin",
-      "admins_other": "{{count}} admins",
+      "admins_one": "{{count}} administration account",
+      "admins_other": "{{count}} administration accounts",
       "students_one": "{{count}} student",
       "students_other": "{{count}} students",
       "noDomains": "No email domains yet, so nobody can join.",
@@ -1018,7 +1022,7 @@
       "closeConfirmTitle": "Close this account for good?",
       "closeConfirmBody": "The person loses access and this can't be undone. To stop access for a while, pause the account instead.",
       "closeConfirm": "Yes, close it",
-      "noActions": "You can't change this account. Only the owner changes admin accounts, and nobody changes their own.",
+      "noActions": "You can't change this account: nobody changes the owner's account or their own, and a closed account stays closed.",
       "status": {
         "active": "Active",
         "pending": "Pending",
@@ -1033,7 +1037,7 @@
     },
     "news": {
       "title": "News",
-      "subtitle": "Post news for {{university}} and keep both streams tidy.",
+      "subtitle": "Post news for {{university}}. Students see it in Announcements.",
       "streams": "Stream",
       "administration": "Administration news",
       "clubs": "Club posts",
@@ -1056,6 +1060,9 @@
     },
     "moderation": {
       "title": "Moderation",
+      "subtitle": "Posts, lost and found and shared folders, at every university.",
+      "postsTitle": "Posts",
+      "postsBody": "Hide club posts or administration news that break the rules. The author sees your reason.",
       "lostTitle": "Lost and found",
       "lostBody": "Remove posts that break the rules or share someone's private details.",
       "foldersTitle": "Shared folders",
@@ -1089,7 +1096,7 @@
   },
   "twoStep": {
     "title": "Turn on two-step sign-in",
-    "body": "Admin accounts look after a whole university, so signing in needs a code from an authenticator app as well as your password.",
+    "body": "Owner and administration accounts change what a whole university sees, so signing in needs a code from an authenticator app as well as your password.",
     "apps": "You need an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, 2FAS or Aegis.",
     "start": "Set it up",
     "qrLabel": "QR code to add Unify to your authenticator app",

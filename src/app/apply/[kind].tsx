@@ -30,7 +30,7 @@ type Field =
   | 'proofUrl';
 type Errors = Partial<Record<Field | 'form', string>>;
 
-/** Application for a club, administration or psychologist account. Reviewed by the university. */
+/** Application for a club, administration or psychologist account. Reviewed by the Unify team (the owner). */
 export default function Apply() {
   const params = useLocalSearchParams<{ kind?: string }>();
   const kind = APPLICATION_KINDS.find((k) => k === params.kind);

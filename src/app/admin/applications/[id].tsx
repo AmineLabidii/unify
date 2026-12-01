@@ -23,18 +23,20 @@ import {
   useRevokeInvitation,
   useSendInvitation,
 } from '@/lib/admin';
+import { useUniversityName } from '@/lib/applications';
 import { formatDate } from '@/lib/format';
 import { tx } from '@/i18n/tx';
 
 type Message = { tone: 'success' | 'info' | 'warning' | 'danger'; text: string };
 type Decision = 'approved' | 'needs_info' | 'rejected';
 
-/** One application: everything the applicant said, and the three decisions. */
+/** One application: everything the applicant said, and the owner's three decisions. */
 export default function ApplicationDetail() {
   const { t } = useTranslation();
   const { localeTag } = useLanguage();
   const { id } = useLocalSearchParams<{ id: string }>();
   const query = useApplication(id);
+  const university = useUniversityName(query.data?.application.universityId);
   const review = useReviewApplication();
   const send = useSendInvitation();
   const revoke = useRevokeInvitation();
@@ -137,6 +139,7 @@ export default function ApplicationDetail() {
 
       <Section title={t('admin.review.contact')}>
         <Surface>
+          <ListRow title={t('admin.review.university')} value={university} divider />
           <ListRow title={t('admin.review.name')} value={application.contactName} divider />
           <ListRow title={t('admin.review.role')} value={application.roleTitle ?? '–'} divider />
           <ListRow

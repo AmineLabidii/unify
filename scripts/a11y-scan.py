@@ -17,9 +17,11 @@ ROUTES = {
              '/study', '/study/folder/f2', '/study/folder/new', '/study/groups/new', '/study/focus',
              '/campus', '/campus/item/l1', '/campus/post', '/campus/report/new', '/campus/report/r1',
              '/announcements', '/announcements/n1', '/announcements/e1', '/announcements/clubs', '/announcements/club/club-ieee'],
- 'admin': ['/admin/applications', '/admin/people', '/admin/people/invite', '/admin/news', '/admin/news/compose', '/admin/reports', '/admin/reports/r2', '/admin/reports/lost', '/admin/reports/folders', '/admin/audit', '/admin/settings'],
+ 'admin': ['/admin/news', '/admin/news/compose', '/admin/news/n1', '/admin/reports', '/admin/reports/r2', '/admin/settings'],
  'psychologist': ['/care/people', '/care/people/case-sami', '/care/people/reach?id=case-sami', '/care/chats', '/care/rule', '/care/settings', '/care/settings/service'],
- 'owner': ['/admin/universities', '/admin/applications', '/admin/people', '/admin/audit', '/admin/settings'],
+ 'owner': ['/admin/applications', '/admin/applications/preview-app-debate', '/admin/moderation', '/admin/moderation/posts',
+           '/admin/moderation/post/e1', '/admin/moderation/lost', '/admin/moderation/folders', '/admin/people', '/admin/people/invite',
+           '/admin/universities', '/admin/audit', '/admin/settings'],
  'club': ['/club', '/club/compose', '/club/settings'],
  'signed-out': ['/welcome', '/sign-in', '/sign-up', '/create-account', '/apply/club', '/verify-email'],
 }[ROLE]

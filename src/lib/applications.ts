@@ -80,6 +80,13 @@ export function useUniversities() {
   });
 }
 
+/** A university's short name (or its full name) for labels, from the cached directory. */
+export function useUniversityName(id: string | null | undefined): string {
+  const universities = useUniversities();
+  const university = universities.data?.find((u) => u.id === id);
+  return university ? (university.shortName ?? university.name) : '';
+}
+
 export function useSubmitApplication() {
   return useMutation<{ id: string }, ApplicationError, ApplicationInput>({
     mutationFn: async (input) => {

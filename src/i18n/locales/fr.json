@@ -104,7 +104,7 @@
       "verification_expired": "Ce code a expiré. Demande-en un nouveau.",
       "verification_failed": "Ce code n'a pas fonctionné. Demande-en un nouveau et réessaie.",
       "too_many_requests": "Trop d'essais. Attends une minute, puis réessaie.",
-      "second_factor_required": "Ce compte demande une deuxième vérification que l'app ne gère pas encore. Contacte l'administration de ton université.",
+      "second_factor_required": "Ce compte demande une deuxième vérification que l'app ne gère pas encore. Contacte l'équipe Unify.",
       "not_ready": "La connexion démarre encore. Réessaie dans un instant.",
       "network": "Tu sembles hors ligne. Vérifie ta connexion et réessaie.",
       "unknown": "Un problème est survenu. Réessaie."
@@ -672,8 +672,8 @@
   },
   "areas": {
     "admin": {
-      "title": "Console d'administration",
-      "body": "Examine les demandes de compte, modère les publications et tiens le journal d'audit de {{university}}."
+      "title": "Administration",
+      "body": "Publie les nouvelles de {{university}} et suis les signalements de maintenance."
     },
     "care": {
       "title": "Accompagnement",
@@ -681,7 +681,7 @@
     },
     "owner": {
       "title": "Console propriétaire",
-      "body": "Configure les universités, nomme leur premier administrateur et consulte tout le journal d'audit."
+      "body": "Examine les demandes de compte, modère, gère les comptes et consulte le journal d'audit, pour toutes les universités."
     },
     "club": {
       "title": "Espace club",
@@ -697,15 +697,15 @@
     },
     "pending": {
       "title": "Ton compte est presque prêt",
-      "body": "Un administrateur doit encore finir de le configurer. Tu pourras te connecter dès que ce sera fait."
+      "body": "L'équipe Unify doit encore finir de le configurer. Tu pourras te connecter dès que ce sera fait."
     },
     "suspended": {
       "title": "Ton compte est en pause",
-      "body": "Un administrateur a mis ce compte en pause. Si c'est une erreur, contacte le service étudiant de ton université."
+      "body": "L'équipe Unify a mis ce compte en pause. Si c'est une erreur, contacte le service étudiant de ton université."
     },
     "revoked": {
       "title": "Ce compte est fermé",
-      "body": "Un administrateur a fermé ce compte. Contacte le service étudiant de ton université si tu en as besoin."
+      "body": "L'équipe Unify a fermé ce compte. Contacte le service étudiant de ton université si tu en as besoin."
     }
   },
   "problems": {
@@ -754,7 +754,7 @@
   "apply": {
     "club": {
       "title": "Demander un compte de club",
-      "intro": "Parle-nous de ton club. Un administrateur de ton université examine chaque demande, en général sous quelques jours.",
+      "intro": "Parle-nous de ton club. L'équipe Unify examine chaque demande, en général sous quelques jours.",
       "organization": "Nom du club",
       "role": "Ton rôle dans le club",
       "roleHint": "Par exemple : président·e, secrétaire.",
@@ -803,9 +803,9 @@
     },
     "sent": {
       "title": "Demande envoyée",
-      "body": "Merci, {{name}}. Un administrateur de {{university}} va l'examiner, en général sous quelques jours.",
+      "body": "Merci, {{name}}. L'équipe Unify va l'examiner, en général sous quelques jours.",
       "nextTitle": "La suite",
-      "step1": "Un administrateur examine ta demande.",
+      "step1": "L'équipe Unify examine ta demande.",
       "step2": "Si elle est acceptée, une invitation arrive à {{email}}.",
       "step3": "Ouvre-la, choisis un mot de passe, et c'est parti.",
       "reference": "Ta référence",
@@ -814,7 +814,7 @@
     },
     "psychologist": {
       "title": "Demander un compte psychologue",
-      "intro": "Un·e psychologue accepté·e voit les étudiant·es qui choisissent de partager leurs points du jour, alors l'université vérifie chaque demande, en général sous quelques jours.",
+      "intro": "Un·e psychologue accepté·e voit les étudiant·es qui choisissent de partager leurs points du jour, alors l'équipe Unify vérifie chaque demande, en général sous quelques jours.",
       "organization": "Centre ou cabinet",
       "role": "Ton titre",
       "roleHint": "Par exemple : psychologue clinicien·ne.",
@@ -833,15 +833,18 @@
       "audit": "Journal d'audit",
       "universities": "Universités",
       "news": "Nouvelles",
+      "moderation": "Modération",
       "reports": "Signalements"
     },
     "applications": {
       "title": "Demandes",
+      "subtitle": "Comptes de club, d'administration et de psychologue, dans toutes les universités.",
       "open": "En attente",
       "decided": "Traitées",
       "emptyOpen": "Aucune demande en attente. Les nouvelles apparaîtront ici.",
       "emptyDecided": "Rien n'a encore été traité.",
       "byOn": "{{name}}, {{date}}",
+      "byOnAt": "{{name}}, {{university}}, {{date}}",
       "submitted": "Envoyée le {{date}}",
       "kind": {
         "club": "Club",
@@ -858,6 +861,7 @@
     "review": {
       "title": "Demande",
       "contact": "Contact",
+      "university": "Université",
       "name": "Nom",
       "role": "Rôle",
       "email": "E-mail",
@@ -894,7 +898,7 @@
     },
     "people": {
       "title": "Personnes",
-      "subtitle": "Invitations à rejoindre {{university}}.",
+      "subtitle": "Invitations et comptes, dans toutes les universités.",
       "invite": "Inviter un·e psychologue",
       "invitations": "Invitations",
       "empty": "Aucune invitation pour l'instant.",
@@ -910,7 +914,7 @@
     },
     "invite": {
       "title": "Inviter un·e psychologue",
-      "intro": "Les psychologues sont fournis par l'université, ils ne font donc pas de demande. Ils reçoivent une invitation par e-mail et ne voient que les étudiant·es qui ont choisi de partager leurs points santé.",
+      "intro": "Les psychologues peuvent faire une demande, ou tu peux en inviter un·e directement. Ils reçoivent une invitation par e-mail et ne voient que les étudiant·es qui ont choisi de partager leurs points santé.",
       "name": "Nom",
       "email": "E-mail",
       "submit": "Envoyer l'invitation",
@@ -988,8 +992,8 @@
       "slugHint": "Lettres minuscules, chiffres et tirets, par exemple isi ou enit.",
       "save": "Enregistrer l'université",
       "counts": "$t(admin.universities.admins, {\"count\": {{admins}} }), $t(admin.universities.students, {\"count\": {{students}} })",
-      "admins_one": "{{count}} admin",
-      "admins_other": "{{count}} admins",
+      "admins_one": "{{count}} compte administration",
+      "admins_other": "{{count}} comptes administration",
       "students_one": "{{count}} étudiant·e",
       "students_other": "{{count}} étudiant·es",
       "noDomains": "Aucun domaine pour l'instant, donc personne ne peut rejoindre.",
@@ -1018,7 +1022,7 @@
       "closeConfirmTitle": "Fermer ce compte définitivement ?",
       "closeConfirmBody": "La personne perd l'accès et c'est irréversible. Pour couper l'accès un temps, mets plutôt le compte en pause.",
       "closeConfirm": "Oui, le fermer",
-      "noActions": "Tu ne peux pas modifier ce compte. Seul le propriétaire modifie les comptes admin, et personne ne modifie le sien.",
+      "noActions": "Tu ne peux pas modifier ce compte : personne ne modifie le compte du propriétaire ni le sien, et un compte fermé le reste.",
       "status": {
         "active": "Actif",
         "pending": "En attente",
@@ -1033,7 +1037,7 @@
     },
     "news": {
       "title": "Nouvelles",
-      "subtitle": "Publie les nouvelles de {{university}} et garde les deux flux propres.",
+      "subtitle": "Publie les nouvelles de {{university}}. Les étudiant·es les voient dans Annonces.",
       "streams": "Flux",
       "administration": "Nouvelles de l'administration",
       "clubs": "Publications des clubs",
@@ -1056,6 +1060,9 @@
     },
     "moderation": {
       "title": "Modération",
+      "subtitle": "Publications, objets perdus et trouvés et dossiers partagés, dans toutes les universités.",
+      "postsTitle": "Publications",
+      "postsBody": "Masque les publications des clubs ou les nouvelles de l'administration qui enfreignent les règles. L'auteur voit ta raison.",
       "lostTitle": "Objets perdus et trouvés",
       "lostBody": "Retirez les annonces qui ne respectent pas les règles ou qui exposent les données privées de quelqu'un.",
       "foldersTitle": "Dossiers partagés",
@@ -1089,7 +1096,7 @@
   },
   "twoStep": {
     "title": "Active la connexion en deux étapes",
-    "body": "Les comptes admin veillent sur toute une université : la connexion demande donc un code d'application d'authentification en plus du mot de passe.",
+    "body": "Les comptes propriétaire et administration changent ce que voit toute une université : la connexion demande donc un code d'application d'authentification en plus du mot de passe.",
     "apps": "Il te faut une application d'authentification sur ton téléphone, comme Google Authenticator, Microsoft Authenticator, 2FAS ou Aegis.",
     "start": "Configurer",
     "qrLabel": "QR code pour ajouter Unify à ton application d'authentification",

@@ -18,9 +18,9 @@ Brief-pinned: Expo (latest SDK, currently 58) + Expo Router + TypeScript, Native
 
 - **Students** at Tunisian universities (primary). They sign up with a verified university email, use all five tabs, and pick an alias or their real name outside Health. They live between Arabic, French and English, mostly on Android phones *(inferred)*, often on campus Wi-Fi or mobile data.
 - **Clubs**: one account per club (a Clerk Organization). They post events (hackathons, competitions, workshops, shows) to the club stream, and students can follow them.
-- **Admins ("Administration")**: university staff who post the administration's news, approve accounts, moderate, and manage announcements. 2FA required. Never see health data.
+- **Administration** (role `admin`): a university's own account, like a club's, one or more per university. It posts the administration's news (Important, Opportunity, Deadline, Info) and moves maintenance reports along. 2FA required. Never sees health data. (Changed by the owner on 2026-12-01: it no longer approves accounts, moderates or reads the audit log. See HANDOFF, decision 36.)
 - **Psychologists**: university-provided. They see only opted-in students whose check-ins cross a threshold that the psychologist configures.
-- **Owner**: bootstraps the first admin for each university and is the root of the audit trail.
+- **Owner** (role `owner`): the Unify team, one or more accounts. Approves every club, administration and psychologist account, sends and withdraws invitations, pauses and closes accounts, moderates posts, lost-and-found and shared folders, manages universities, and reads the whole audit trail. 2FA required. Never sees health data.
 
 ## Product Purpose
 
@@ -34,12 +34,12 @@ Well-being is the core, and the privacy model is the mechanism: check-ins are pr
 
 - Daily rituals: checking announcements (exam dates, deadlines, opportunities), a short check-in (mood, sleep, stress), finding a study group before exams, reporting broken equipment, looking for a lost item.
 - Universities differ a lot in size and budget. The app must be low-cost, community-hostable (open-source Supabase, static web build), and maintainable by a 2–3 student team.
-- Trust layer: club and admin accounts are never self-service. A public application goes to a pending queue, an admin approves, rejects or asks for more information, and approval sends a Clerk invitation followed by forced password setup. Every privileged action writes an audit event, and the audit log is viewable for transparency.
+- Trust layer: club and admin accounts are never self-service. A public application goes to a pending queue, the owner (the Unify team) approves, rejects or asks for more information, and approval sends a Clerk invitation followed by forced password setup. Every privileged action writes an audit event, and the audit log is viewable for transparency.
 
 ## Capabilities and Constraints
 
 - Five tabs: Home, Health, Study, Campus, Announcements.
-- Account types at sign-up: Student (self-signup with a university email), Club and Administration (apply, the university verifies, then an invitation). Added by the owner on 2026-11-28; see docs/BRIEF.md → Owner additions.
+- Account types at sign-up: Student (self-signup with a university email), Club, Administration and Psychologist (apply, the Unify team verifies, then an invitation). Added by the owner on 2026-11-28; see docs/BRIEF.md → Owner additions.
 - Students follow clubs. Followed clubs' events lead Home's "Coming up" and get a "Following" filter in Announcements.
 - Health: daily check-in → personal weekly and monthly trends (visible only to the student) → opt-in consent → threshold set by the psychologist → psychologist dashboard with named flags and reach-out or booking.
 - The consent screen must state exactly: "If your check-ins suggest you're struggling, a university psychologist will see your name and summary and may reach out to you."

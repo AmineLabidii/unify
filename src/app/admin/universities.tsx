@@ -35,7 +35,7 @@ export default function Universities() {
   const isOwner = profile.data?.role === 'owner';
   const universities = useManagedUniversities(isOwner);
 
-  if (profile.data && !isOwner) return <Redirect href="/admin/applications" />;
+  if (profile.data && !isOwner) return <Redirect href="/admin/news" />;
 
   return (
     <Screen width="reading" keyboard>

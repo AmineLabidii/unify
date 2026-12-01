@@ -22,7 +22,7 @@ export default function AdminLayout() {
   );
 }
 
-/** Admins and the owner must have two-step sign-in on before the console opens. */
+/** The owner and administration accounts must have two-step sign-in on before the console opens. */
 function TwoStepGate({ children }: { children: ReactNode }) {
   const twoStep = useTwoStep();
   const [settingUp, setSettingUp] = useState(false);
@@ -35,8 +35,9 @@ function TwoStepGate({ children }: { children: ReactNode }) {
 }
 
 /**
- * The admin console: applications, people, audit log, plus universities for the owner (who
- * sees every university). No route here ever touches health data.
+ * The console. The owner (the Unify team) gets applications, moderation, people, universities and
+ * the audit log, for every university. A university's administration gets its news and the
+ * maintenance reports, at its own university. No route here ever touches health data.
  */
 function AdminTabs() {
   const { t } = useTranslation();
@@ -45,15 +46,18 @@ function AdminTabs() {
   const profile = useProfile();
   const isOwner = profile.data?.role === 'owner';
 
-  const meta: Record<string, TabMeta> = {
-    applications: { icon: 'clipboard', label: t('admin.tabs.applications') },
-    news: { icon: 'announcements', label: t('admin.tabs.news') },
-    // Campus maintenance is the university's admins' job; the owner gets Universities instead.
-    ...(isOwner ? {} : { reports: { icon: 'wrench' as const, label: t('admin.tabs.reports') } }),
-    people: { icon: 'users', label: t('admin.tabs.people') },
-    ...(isOwner ? { universities: { icon: 'campus' as const, label: t('admin.tabs.universities') } } : {}),
-    audit: { icon: 'scroll', label: t('admin.tabs.audit') },
-  };
+  const meta: Record<string, TabMeta> = isOwner
+    ? {
+        applications: { icon: 'clipboard', label: t('admin.tabs.applications') },
+        moderation: { icon: 'shield', label: t('admin.tabs.moderation') },
+        people: { icon: 'users', label: t('admin.tabs.people') },
+        universities: { icon: 'campus', label: t('admin.tabs.universities') },
+        audit: { icon: 'scroll', label: t('admin.tabs.audit') },
+      }
+    : {
+        news: { icon: 'announcements', label: t('admin.tabs.news') },
+        reports: { icon: 'wrench', label: t('admin.tabs.reports') },
+      };
 
   return (
     <Tabs
@@ -71,12 +75,13 @@ function AdminTabs() {
         />
       )}
     >
-      <Tabs.Screen name="applications" options={{ title: meta.applications?.label }} />
-      <Tabs.Screen name="news" options={{ title: meta.news?.label }} />
+      <Tabs.Screen name="applications" options={{ title: t('admin.tabs.applications') }} />
+      <Tabs.Screen name="news" options={{ title: t('admin.tabs.news') }} />
       <Tabs.Screen name="reports" options={{ title: t('admin.tabs.reports') }} />
-      <Tabs.Screen name="people" options={{ title: meta.people?.label }} />
+      <Tabs.Screen name="moderation" options={{ title: t('admin.tabs.moderation') }} />
+      <Tabs.Screen name="people" options={{ title: t('admin.tabs.people') }} />
       <Tabs.Screen name="universities" options={{ title: t('admin.tabs.universities') }} />
-      <Tabs.Screen name="audit" options={{ title: meta.audit?.label }} />
+      <Tabs.Screen name="audit" options={{ title: t('admin.tabs.audit') }} />
       <Tabs.Screen name="index" />
       <Tabs.Screen name="settings" options={{ title: t('settings.title') }} />
     </Tabs>

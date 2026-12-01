@@ -45,16 +45,18 @@ check('one open application per person', r.error?.includes('duplicate_applicatio
 r = await apply('leila.bensalah@gmail.com', { uni: ENIT });
 check('the same person may apply at another university', r.rows?.[0]?.r?.status === 'pending', r.error);
 
-r = await user('admin_isi', "select kind::text, organization_name, proof from account_applications where id = $1", [leila]);
-check("the university's admin reads the application and its credentials",
+r = await user('owner_1', "select kind::text, organization_name, proof from account_applications where id = $1", [leila]);
+check('the owner reads the application and its credentials',
   r.rows?.[0]?.kind === 'psychologist' && r.rows?.[0]?.proof?.includes('licence'), JSON.stringify(r));
-r = await user('admin_enit', 'select count(*)::int as n from account_applications where id = $1', [leila]);
-check("another university's admin cannot see it", r.rows?.[0]?.n === 0, JSON.stringify(r));
-r = await user('admin_enit', "select review_application($1, 'approved') as r", [leila]);
-check("and cannot approve it", r.error?.includes('not_allowed'), r.error);
-
+r = await user('admin_isi', 'select count(*)::int as n from account_applications where id = $1', [leila]);
+check("the university's administration cannot see it (the owner decides)", r.rows?.[0]?.n === 0, JSON.stringify(r));
 r = await user('admin_isi', "select review_application($1, 'approved') as r", [leila]);
-check('the admin approves it', r.rows?.[0]?.r?.status === 'approved', r.error);
+check('and cannot approve it', r.error?.includes('not_allowed'), r.error);
+r = await user('admin_enit', "select review_application($1, 'approved') as r", [leila]);
+check("nor can another university's administration", r.error?.includes('not_allowed'), r.error);
+
+r = await user('owner_1', "select review_application($1, 'approved') as r", [leila]);
+check('the owner approves it', r.rows?.[0]?.r?.status === 'approved', r.error);
 r = await db.query("select role::text, display_name, university_id from account_invitations where email = 'leila.bensalah@gmail.com' and status = 'approved'");
 check('approval makes a psychologist invitation in their name',
   r.rows?.[0]?.role === 'psychologist' && r.rows?.[0]?.display_name === 'Dr. Leila Ben Salah' && r.rows?.[0]?.university_id === ISI,

@@ -1,5 +1,5 @@
 // Lost-and-found photos: the poster sets the photo of their own post only, a file is readable
-// only while it is the current photo of a post you can see, and admins take photos down with a
+// only while it is the current photo of a post you can see, and the owner takes photos down with a
 // reason on the audit trail. (Storage's own policies run only on Supabase; these check the
 // column and the functions those policies call.) Run: npm run test:db
 import { createChecks, createDatabase } from './harness.mjs';
@@ -46,7 +46,7 @@ check('so it is still there', value(r, 'photo_path') === photo, JSON.stringify(r
 const sees = async (who, path = photo) => value(await user(who, 'select app.can_see_lost_photo($1) as ok', [path]), 'ok');
 check('the poster sees the photo', (await sees('student_1')) === true);
 check('so does another student at the university', (await sees('student_2')) === true);
-check('and an admin there', (await sees('admin_1')) === true);
+check("and the university's administration, like everyone there", (await sees('admin_1')) === true);
 check('a student at another university does not', (await sees('student_3')) === false);
 check('an admin at another university does not', (await sees('admin_2')) === false);
 r = await as('anon', {}, 'select app.can_see_lost_photo($1) as ok', [photo]);
@@ -58,33 +58,33 @@ check('only the poster may add or delete files in the post folder', (await owns(
 
 await user('student_1', "update lost_items set status = 'resolved', resolved_at = now() where id = $1", [bottle]);
 check('once resolved, other students no longer see the photo', (await sees('student_2')) === false);
-check('the poster and admins still do', (await sees('student_1')) === true && (await sees('admin_1')) === true);
+check('the poster still does; the administration no longer does (the owner moderates)', (await sees('student_1')) === true && (await sees('admin_1')) === false);
 await user('student_1', "update lost_items set status = 'open', resolved_at = null where id = $1", [bottle]);
 
 await db.exec("update user_profiles set status = 'suspended' where id = 'student_2'");
 check('a paused account sees nothing', (await sees('student_2')) === false);
 await db.exec("update user_profiles set status = 'active' where id = 'student_2'");
 
-// ── Admins take a photo down ─────────────────────────────────────────────────
+// ── The owner takes a photo down ─────────────────────────────────────────────
 const removePhoto = 'select remove_lost_item_photo($1, $2) as path';
 r = await user('student_2', removePhoto, [bottle, 'Not appropriate']);
 check('students cannot take photos down', r.error?.includes('not_found'), r.error);
+r = await user('admin_1', removePhoto, [bottle, 'Not appropriate']);
+check("the university's administration cannot either", r.error?.includes('not_found'), r.error);
 r = await user('admin_2', removePhoto, [bottle, 'Not appropriate']);
-check("admins at another university cannot", r.error?.includes('not_found'), r.error);
-r = await user('admin_1', removePhoto, [bottle, '  ']);
+check('nor can another university\'s administration', r.error?.includes('not_found'), r.error);
+r = await user('owner_1', removePhoto, [bottle, '  ']);
 check('a reason is required', r.error?.includes('note_required'), r.error);
-r = await user('admin_1', removePhoto, [bottle, 'Shows a student ID number']);
-check('an admin takes the photo down and gets its path to delete the file', value(r, 'path') === photo, r.error);
+r = await user('owner_1', removePhoto, [bottle, 'Shows a student ID number']);
+check('the owner takes the photo down and gets its path to delete the file', value(r, 'path') === photo, r.error);
 r = await db.query('select photo_path, title from lost_items where id = $1', [bottle]);
 check('the post stays, without the photo', value(r, 'photo_path') === null && value(r, 'title') === 'Blue water bottle', JSON.stringify(r.rows));
 check('nobody can read the old file any more, before it is even deleted',
   (await sees('student_1')) === false && (await sees('student_2')) === false && (await sees('admin_1')) === false);
-r = await user('admin_1', "select details from audit_events where action = 'lost_item.photo_removed'");
+r = await user('owner_1', "select details from audit_events where action = 'lost_item.photo_removed'");
 check('the removal and its reason are on the audit trail',
   r.rows?.length === 1 && r.rows[0].details.reason === 'Shows a student ID number' && r.rows[0].details.title === 'Blue water bottle', JSON.stringify(r));
-r = await user('admin_1', removePhoto, [bottle, 'Again']);
+r = await user('owner_1', removePhoto, [bottle, 'Again']);
 check('a post without a photo has nothing to take down', r.error?.includes('not_found'), r.error);
-r = await user('owner_1', 'select remove_lost_item_photo($1, $2)', [bottle, 'x']);
-check('the owner can moderate too, and gets the same answer on a post without a photo', r.error?.includes('not_found'), r.error);
 
 done();
